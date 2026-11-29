@@ -342,6 +342,48 @@ replaced simply no longer exists. `current` is false only for the second.
 4,488. `current` flips on the day, computed per request, with no deployment. If you filter or
 label by ward, read it; the sub-place harvest cell is unaffected.
 
+### If you store an `area_id`: two kinds of change, two different signals
+
+A host read the fields above, built the obvious rule from them — alert on a non-null
+`superseded_from`, treat `current: false` as act now — and then asked where the warning appears
+for the one layer it actually persists. The fields were not the problem. What was missing was
+which of them fires for which kind of change. **You need both, and neither is enough alone.**
+
+**1. A whole pack is replaced, and the `generation` name moves.** Cells are re-minted wholesale.
+Measured on one coordinate across South Africa's two loaded generations:
+
+| | `mdb-zaf-2020` | `stats-sa-2022` |
+| --- | --- | --- |
+| `SP` | `b82f101e…` Fort Glamorgan | `ca146e27…` Fort Glamorgan SP2 |
+| `MP` | `5fcd99c6…` East London | `4d434b04…` East London |
+| `ADM3` | `25a371ea…` Buffalo City | `25a371ea…` Buffalo City |
+
+A different `area_id` and a different name at both census levels; the municipality did not move.
+**Read the live generation before writing a stored row and refuse if it has moved.** That is the
+whole guard for this case and it is sufficient for it.
+
+**2. One layer is revised inside a generation, and then `generation` is silent.** This is the
+case that guard cannot see, and it is not hypothetical: on 4 November 2026 every South African
+ward `area_id` changed while `generation` stayed `stats-sa-2022`. **`superseded_from` on that
+layer's entry is the only signal**, it carries a date, and it arrives before the change — the
+retiring ward layer carried `superseded_from: "2026-11-04"` for thirteen days beforehand.
+
+**`superseded_by` without `superseded_from` is not a warning.** It means a newer vintage exists
+upstream and nothing more: a newer OpenStreetMap extract always exists, a newer GeoNames dump
+exists daily, and `current` stays true because only a dated change moves it. Alerting on
+`superseded_by` alone would alarm permanently on layers working exactly as intended — four of
+South Africa's are in that state right now.
+
+**And `superseded_from` is reachable only on the generation being replaced.** Ask for the
+generation your stored rows belong to, by name, not just the default: the layer that announces
+its own retirement is the layer that then goes, so the default carries no trace of it afterwards.
+A `superseded_by` seen on a non-default generation is the record of a replacement that has
+**already completed**, not a warning of one coming.
+
+**What this API undertakes:** a layer replaced in place, inside a generation, carries
+`superseded_from` ahead of the change. Nothing else would tell you, which is why it is written
+as a promise rather than left as a description of what happened once.
+
 
 ---
 
