@@ -1,0 +1,29 @@
+# THE PUBLISHED ARTEFACT IS LF, AND A WINDOWS CHECKOUT WOULD NOT BE.
+#
+# Every file here is written by scripts/publish-contract.sh in the source repository, which
+# writes LF. With `core.autocrlf=true` and no rule, the NEXT checkout of this repository turns
+# all of them into CRLF in the working copy -- git says so on every publish, twelve times:
+#
+#   warning: in the working copy of 'places.v1.yaml', LF will be replaced by CRLF the next
+#   time Git touches it
+#
+# WHAT THAT WOULD COST, measured in the publisher rather than guessed. The publish gate itself
+# is safe: it compares the tag's bytes against the SOURCE tree, so this working copy is not in
+# that comparison. The dry run is not safe. It compares THIS working copy against the source
+# tree, byte for byte through `cmp`, so against a CRLF checkout it reports every file as
+# "WOULD CHANGE" with a line count equal to the whole file -- while README.md, whose comparison
+# strips carriage returns, correctly reports "unchanged". A report that contradicts itself,
+# answering the one question a dry run exists to answer. The same fault, one repository over,
+# as the `invalid hostPort: 8080` the source repository's env templates produced on
+# 30 November 2026: a correct artefact, mangled by the carrier, and an answer that arrives
+# fully formed and means something else.
+#
+# Listed by class, as the source repository lists them, so each line is a decision rather than
+# a blanket. Every file tracked here is text; there are no binaries to protect.
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+LICENSE text eol=lf
+.nojekyll text eol=lf
+.gitattributes text eol=lf
