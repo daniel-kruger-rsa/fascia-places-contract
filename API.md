@@ -502,6 +502,11 @@ Response (values illustrative):
 
 ## `GET /v1/places/streets`
 
+
+**`total` is how many streets matched; `count` is how many this page holds.** `returned` is an unambiguous twin of `count`, and `truncated` states the relation.
+
+`count` has meant the page since this endpoint shipped and **keeps that meaning** — a wire field that changes meaning under a host is worse than one that was badly named. Prefer `total` and `returned`. Measured on `stats-sa-2022`: 203 streets in Delft SP match `q=st`, and this endpoint answered `count: 50` — the limit — with nothing to distinguish "exactly 50" from "50 of 203". The contract's own `FeatureCollection` has carried `count` *and* `total` from the start, so the convention existed here and this endpoint never followed it.
+
 Street name search. Streets are **labels**, like GeoNames: never harvest cells, never a membership key.
 
 | Query | Required | Notes |
@@ -727,6 +732,107 @@ Each neighbour carries its own measures, so a picker can rank candidates without
 One simplified polygon (highlight / fitBounds). FeatureCollection carries `generation`. Unknown id → empty FeatureCollection.
 
 Parent chain in the pack: subplace → mainplace → municipality → district → province; ward → municipality. Census and MDB layers come from different sources, so cross-source links are by point-on-surface containment.
+
+#### `?stats=` — the cell's measures, and you name the basis
+
+`stats` takes one or both of `within` and `intersects`, comma-separated. The single feature's `properties.stats` then carries the measures keyed by basis, with `bases` echoing what came back. **Omit the parameter and the response is unchanged** — byte for byte, checked with `cmp` against captures taken before the parameter existed.
+
+```
+GET /v1/places/area/4a737ee2-…/geojson?stats=within,intersects
+```
+
+```json
+"stats": {
+  "bases": ["within", "intersects"],
+  "within": {
+    "road_km": 29.8, "named_road_km": 17.1, "buildings": 1157,
+    "crowding_10m": 0.43, "building_candidates": 2,
+    "area_km2": 5, "land_class": "agricultural_holdings",
+    "centroid": { "lng": 27.954685, "lat": -25.995082 }
+  },
+  "intersects": { "streets": 28, "streets_with_length_inside": 15, "named_road_km": 17.04 }
+}
+```
+
+**Why you have to say which.** The two bases answer different questions and neither is the obvious default, so `stats` with no value — or with any other word — is a `400` that lists the accepted ones. Guessing would hand back a number whose meaning you did not choose.
+
+| | `within` | `intersects` |
+| --- | --- | --- |
+| measured | at ingest, over the features **assigned** to this cell | at request time, over the features whose **geometry touches** the polygon |
+| cost | one row lookup | a clip per intersecting street |
+| same as | the `stats` object on `/area/{area_id}`, field for field | nothing else in the contract |
+
+`within` is built from the same place in the server as `/area/{area_id}`, so the two cannot drift.
+
+**`intersects` reports no `road_km` and no structure count. Both absences are measurements, not oversights.**
+
+- **No `road_km`.** The stored `road_km` is measured over every OSM road in the cell, unnamed ones included. The streets layer holds only *named* streets, so nothing computed from it can see an unnamed road. On the cell above, stored `road_km` is 29.8 and every named street inside the same polygon totals 17.0. A field of that name here would invite that 43% to be read as missing coverage. **Compare `named_road_km` across the two bases; never `road_km` against anything on the `intersects` side.**
+- **No structure count.** A building is a centroid, and a centroid is inside the polygon or it is not, so the geometric test and the ingest's assignment cannot disagree — measured equal at 1,157. The geometric form would be a slower route to an identical answer: against 59,531,872 rows it runs 122 ms for a 5 km² cell and **145 seconds** for a province. Read structures from `within`.
+
+**The gap between `streets` and `streets_with_length_inside`** is roads that only touch the boundary while belonging to a neighbouring cell. Above, 28 streets intersect and 15 have length inside; the other 13 contribute 0.0 m. A bare 28 reads as "28 streets here" and 15 of them are, so both are given.
+
+**`intersects` has a ceiling and refuses by name above it**, with the street count in the message, rather than answering slowly — you cannot tell a slow answer from a hung one. An *area* ceiling was tried first and was wrong: the pack's largest cell is a 38,346 km² Karoo farm remainder holding 18 streets, while its busiest holds 500 and a province holds 76,304. Cost tracks the street count, not the size. No cell in the pack is near the ceiling; use `within` above cell level.
+
+#### `?fields=` — narrow the measures
+
+Comma-separated measure names. Requires `stats`; leave it off and each basis returns everything it holds. **`fields` without `stats` is a 400** — it narrows a request for measures and is not one, and a response with no measures would look exactly like a pack that holds none.
+
+```
+?stats=within&fields=buildings                 → {"buildings": 1157}
+?stats=within,intersects&fields=named_road_km  → within 17.1, intersects 17.04
+?stats=intersects&fields=streets               → {"streets": 28}
+```
+
+A measure comes back on each requested basis that can produce it. `named_road_km` is the only one on both, which is why it's the only one worth comparing across them.
+
+**A measure no requested basis can produce is a 400 that says where it *is* measured**, not a missing key — a client cannot tell a missing key from "this pack hasn't measured it":
+
+```
+?stats=intersects&fields=buildings
+400  fields: buildings is measured on within, not on intersects.
+     The basis you asked for holds: intersects -> streets, streets_with_length_inside, named_road_km.
+```
+
+**Narrowing decides what the expensive basis costs, which is the real point.** On `intersects`, `streets` is a count the spatial index answers — no clipping — so **`fields=streets` is exempt from the street ceiling**. Measured: a whole province answers in **469 ms** with `streets: 76304`, where asking for a clipped measure on the same polygon is refused. Ask for `streets_with_length_inside` or `named_road_km` and the ceiling is back, because that's the work it was measured against.
+
+**`?fields=population` is refused with its reason.** No pack holds it, and not because an ingest is pending — Stats SA publishes Census 2022 counts at ward level only, so a per-cell figure does not exist at the source. Returned as `null` it would read as "nobody lives here" or "not measured yet", and both are wrong. `buildings` is a measured structure count and is not a proxy for people.
+
+#### `?include=streets` — the collection, not the count
+
+**`stats` is for measures; `include` is for features. The split is not cosmetic.**
+
+| | measure (`stats`) | feature (`include`) |
+| --- | --- | --- |
+| has an id you can re-fetch | no | yes — `street_id` → `/street/{street_id}/geojson` |
+| size of the answer | fixed | grows with the cell |
+| needs `limit`, order, total | no | yes |
+| compared across generations by | subtraction | joining on the id |
+
+Anything whose answer can be unbounded belongs behind `include`, with a limit and a truthful total. `include` already existed on this API for `/point?include=building` — one convention, not two. Asking `include` for a measure, or `stats` for a collection, is a 400 either way.
+
+```
+?include=streets&limit=200&offset=0
+```
+
+```json
+"streets": {
+  "basis": "within", "total": 500, "returned": 200,
+  "limit": 200, "offset": 0, "truncated": true,
+  "items": [{ "street_id": "…", "name": "Aberdare Road", "highway": "residential", "length_m": 412 }]
+}
+```
+
+**`total` is what the cell has; `returned` is what this page holds**, and `truncated` states the relation so neither has to be guessed from whether `returned` happens to equal `limit`. `limit` maxes at 200, defaults to 50. Order is name then id, stable across pages. **Paging past the end returns `returned: 0` with the real `total`** — an empty page is not an empty cell.
+
+**The embedded collection is the ASSIGNED set and will not match the intersecting count.** On Delft SP, the busiest cell in the pack:
+
+| | |
+| --- | --- |
+| `include=streets` → `total` | **500** — streets whose cell this is |
+| `stats=intersects` → `streets` | **519** — streets whose geometry touches this polygon |
+
+The extra 19 are roads that touch the boundary while belonging next door. **Neither is wrong, and 500 is not a page of 519.** They answer "which streets are this cell's" and "how many streets touch this cell". The assigned set is also the indexed one, so it is bounded work.
+
 
 ---
 

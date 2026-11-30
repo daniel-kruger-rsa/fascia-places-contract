@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.34.3
+  version: 0.35.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -592,6 +592,16 @@ paths:
         sub-place and that cell's parent chain. Queries are normalised the way the ingest
         normalised names ("Main Rd" finds "Main Road").
         Responses carry attribution; the host must display it wherever a street name appears.
+
+        **`total` is how many streets matched; `count` is how many this page holds.** Both are
+        returned, with `returned` as an unambiguous twin of `count` and `truncated` stating the
+        relation.
+
+        `count` has meant the page since this endpoint shipped and keeps that meaning, because a
+        wire field that changes meaning under a host is worse than one that was badly named.
+        Prefer `total` and `returned`. Measured on `stats-sa-2022`: 203 streets in one cell match
+        `q=st`, where this endpoint answered `count: 50` — the limit — with nothing to
+        distinguish "exactly 50" from "50 of 203".
       parameters:
         - in: query
           name: q
@@ -1041,9 +1051,18 @@ paths:
     get:
       tags: [overlay]
       summary: One area as simplified GeoJSON (highlight / fitBounds)
+      description: |
+        With `stats`, the feature also carries the cell's measures on the basis or bases asked
+        for. **Without `stats` the response is unchanged**, so a client vendoring the previous
+        shape sees nothing new.
       parameters:
         - $ref: "#/components/parameters/areaId"
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/statsBases"
+        - $ref: "#/components/parameters/statsFields"
+        - $ref: "#/components/parameters/includeCollections"
+        - $ref: "#/components/parameters/includeLimit"
+        - $ref: "#/components/parameters/includeOffset"
       responses:
         "200":
           description: FeatureCollection with 0 or 1 feature
@@ -1051,6 +1070,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FeatureCollection"
+        "400":
+          description: |
+            `stats` named no basis or a word that is not one, or `stats=intersects` was asked
+            for an area with more streets in it than that basis will clip. The message says
+            which, and the figure it refused on.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "401": { $ref: "#/components/responses/Unauthorized" }
 
 components:
@@ -1064,6 +1092,129 @@ components:
         including dev stacks, so no key value is written down here.
 
   parameters:
+    statsFields:
+      in: query
+      name: fields
+      required: false
+      schema: { type: string, example: "buildings,named_road_km" }
+      description: |
+        Narrow `stats` to named measures. Comma-separated. Requires `stats`; omit it and each
+        basis returns every measure it holds. **`fields` without `stats` is a 400** — it narrows
+        a request for measures and is not one, and a response with no measures would be
+        indistinguishable from a pack that holds none.
+
+        A measure is returned on each requested basis that can produce it:
+
+        | | `within` | `intersects` |
+        | --- | --- | --- |
+        | `road_km` | yes | no, and deliberately — see `AreaStatsMeasured` |
+        | `named_road_km` | yes | yes |
+        | `buildings` | yes | no, identical by construction and far costlier |
+        | `crowding_10m`, `building_candidates` | yes | no |
+        | `area_km2`, `land_class`, `centroid` | yes | no |
+        | `streets`, `streets_with_length_inside` | no | yes |
+
+        `named_road_km` is the only measure on both, which is why it is the only one worth
+        comparing across them.
+
+        **A measure no requested basis can produce is a 400** naming where it IS measured and
+        listing what the requested basis holds — never a quietly missing key, which a client
+        cannot tell apart from "this pack has not measured it".
+
+        **Narrowing changes what the expensive basis costs, which is the point.** On
+        `intersects`, `streets` is a count the spatial index answers and needs no clipping, so
+        `fields=streets` is **not subject to the street ceiling**: measured at 469 ms for a
+        whole province, which the ceiling would otherwise have refused outright.
+        `streets_with_length_inside` and `named_road_km` each need every intersecting street
+        clipped to the polygon, so asking for either brings the ceiling back.
+
+        **`population` is refused with its reason, not returned as null.** No pack holds it, and
+        not because an ingest is pending: Stats SA publishes Census 2022 counts at ward level
+        only, so a per-cell figure does not exist at the source. A null would be read as "nobody
+        lives here" or "not measured yet" and both are wrong. `buildings` is a measured
+        structure count and is not a proxy for people.
+
+    includeCollections:
+      in: query
+      name: include
+      required: false
+      schema: { type: string, enum: [streets], example: streets }
+      description: |
+        Embed a collection of features on the feature's `properties`. Currently `streets`.
+        Omit it and none is embedded.
+
+        **`include` is for features; `stats` is for measures, and the split is not cosmetic.** A
+        measure is a number about the cell: no identity, fixed size, compared across generations
+        by subtraction. A feature has an `id` you can hand back to another endpoint
+        (`street_id` → `/v1/places/street/{street_id}/geojson`), its answer GROWS with the cell,
+        and it is compared across generations by joining on that id. Anything whose answer can
+        be unbounded belongs here, behind a limit and a truthful total — never inside `stats`.
+        Asking `include` for a measure, or `stats` for a collection, is a 400 either way.
+
+        **The embedded collection is the ASSIGNED set and will not match the intersecting
+        count.** `include=streets` returns the streets whose cell this is; `stats=intersects`
+        counts the streets whose geometry touches this polygon. On the busiest cell in
+        `stats-sa-2022` those are 500 and 519 — the extra 19 are roads that touch the boundary
+        while belonging next door. **Neither is wrong and neither is the other's page.** They
+        answer "which streets are this cell's" and "how many streets touch this cell". The
+        assigned set is also the indexed one, so it is bounded work.
+
+    includeLimit:
+      in: query
+      name: limit
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      description: |
+        How many features an embedded collection returns. Applies to `include`. Read `total` and
+        `truncated` on the envelope rather than assuming the page is the whole: the busiest cell
+        in the pack holds 500 streets and the maximum page is 200.
+
+    includeOffset:
+      in: query
+      name: offset
+      required: false
+      schema: { type: integer, minimum: 0, default: 0 }
+      description: |
+        Where an embedded collection's page starts, so `total` is actionable rather than
+        informational. Ordering is by name then id, which is stable across pages. Paging past
+        the end returns `returned: 0` with the **real** `total` — an empty page is not an empty
+        cell, and reporting 0 there would say the cell has no streets to a caller who merely
+        paged too far.
+
+    statsBases:
+      in: query
+      name: stats
+      required: false
+      schema: { type: string, example: "within,intersects" }
+      description: |
+        Ask for the cell's measures, naming the basis they are measured on. One or both of
+        `within` and `intersects`, comma-separated. Omit the parameter and no measures are
+        returned.
+
+        **The two bases answer different questions, which is why one of them has to be named.**
+
+        `within` is what an ingest measured over the features ASSIGNED to this cell, read from
+        a stored row. It is the same object `GET /v1/places/area/{area_id}` returns as `stats`,
+        built from one place in the server so the two cannot drift, and it costs one row
+        lookup.
+
+        `intersects` is measured at request time over the features whose GEOMETRY touches this
+        polygon. It reports `streets`, `streets_with_length_inside` and `named_road_km` — and
+        deliberately no `road_km` and no structure count. See `AreaStatsMeasured` for why each
+        of those is absent; both omissions are measurements rather than oversights.
+
+        **`stats` with no value, or with any other word, is a 400** that lists the accepted
+        ones. The bases are not interchangeable, so a request that did not say which it meant
+        has not asked a question yet, and guessing one would hand back a number whose meaning
+        the caller did not choose.
+
+        **`intersects` has a ceiling and says so when it hits it.** The basis clips every
+        intersecting street to the polygon, which is milliseconds for a cell and seconds for an
+        administrative container; above a server-side street count it is refused by name with
+        the count in the message, rather than served slowly. Measured against `stats-sa-2022`:
+        the busiest cell in the pack holds 500 streets and the largest, a 38,346 km² Karoo farm
+        remainder, holds 18, while a province holds 76,304. No cell is near the ceiling; use
+        `within` for anything above cell level.
     generation:
       in: query
       name: generation
@@ -1476,7 +1627,143 @@ components:
             $ref: "#/components/schemas/Attribution"
         features:
           type: array
-          items: { type: object }
+          items:
+            $ref: "#/components/schemas/Feature"
+
+    Feature:
+      type: object
+      description: |
+        A GeoJSON Feature. `properties` carries identity always; on
+        `/area/{area_id}/geojson` it also carries `stats` when the `stats` parameter was given
+        and `streets` when `include=streets` was. Neither appears otherwise.
+      properties:
+        type: { type: string, example: Feature }
+        id: { type: string, format: uuid }
+        geometry: { type: object }
+        properties:
+          type: object
+          properties:
+            area_id: { type: string, format: uuid }
+            name: { type: string }
+            kind: { type: string }
+            generation: { type: string }
+            stats:
+              $ref: "#/components/schemas/CellStats"
+            streets:
+              $ref: "#/components/schemas/StreetCollection"
+
+    StreetCollection:
+      type: object
+      description: |
+        An embedded collection of street features, from `include=streets`. **`total` is how many
+        the cell has; `returned` is how many are in this page.** Both are given, and
+        `truncated` states the relation, so neither has to be inferred from whether `returned`
+        happens to equal `limit` — a full page of exactly `limit` items is a legitimate answer
+        and says nothing about what follows it.
+      properties:
+        basis:
+          type: string
+          enum: [within]
+          description: |
+            Always `within`: these are the streets ASSIGNED to this cell. Not the intersecting
+            set, which `stats=intersects` counts and which is larger by the roads that touch
+            the boundary while belonging to a neighbour.
+        total: { type: integer, description: "Streets assigned to this cell, whatever this page holds." }
+        returned: { type: integer, description: "Features in this page." }
+        limit: { type: integer }
+        offset: { type: integer }
+        truncated:
+          type: boolean
+          description: "`offset + returned < total`. True means ask again with a higher `offset`."
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              street_id:
+                type: string
+                format: uuid
+                description: "Hand it to /v1/places/street/{street_id}/geojson for the line."
+              name: { type: string }
+              highway: { type: string, description: "The OSM class, e.g. residential, service." }
+              length_m: { type: integer, description: "Whole length of the street as stored, not the part inside this cell." }
+
+    CellStats:
+      type: object
+      description: |
+        The measures asked for by `stats`, keyed by basis. Present on
+        `/area/{area_id}/geojson` only when the parameter was given, on the one feature's
+        `properties`, because these are facts about that feature and not about the collection.
+      properties:
+        bases:
+          type: array
+          description: |
+            The bases actually returned, echoing the request with duplicates dropped and the
+            caller's order kept. Read this rather than inferring what you got from which keys
+            are present: a basis the pack has not measured is `null`, and unmeasured is a
+            different answer from not asked for.
+          items: { type: string, enum: [within, intersects] }
+        fields:
+          type: array
+          description: |
+            Present only when `fields` narrowed the request, echoing the measures asked for.
+            Absent means every measure each basis holds.
+          items: { type: string }
+        within:
+          type: object
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AreaStats"
+          description: |
+            Identical to the `stats` object on `GET /v1/places/area/{area_id}`, field for field
+            and rounding for rounding. `null` when no ingest has measured this cell.
+        intersects:
+          type: object
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AreaStatsMeasured"
+          description: "`null` when the streets layer is not in this pack."
+
+    AreaStatsMeasured:
+      type: object
+      description: |
+        Measured at request time over the features whose geometry touches the polygon, rather
+        than over the features an ingest assigned to the cell. Two fields a reader will look
+        for are deliberately absent, and both absences are measurements:
+
+        **No `road_km`.** `AreaStats.road_km` is measured at ingest over every OSM road in the
+        cell, unnamed ones included, straight from the extract. The streets layer holds only
+        NAMED streets, so nothing computed from it can see an unnamed road at all. For one
+        5 km² cell the stored `road_km` is 29.8 while every named street inside the same
+        polygon totals 17.0. A field of that name on this basis would invite the 43% difference
+        to be read as missing coverage, when it is the difference between "all roads" and
+        "roads with a name". Compare `named_road_km` across the two bases; never `road_km`
+        against anything here.
+
+        **No structure count.** A building is stored as a centroid, and a centroid is either
+        inside the polygon or it is not, so the geometric test and the ingest's assignment
+        cannot disagree — measured equal on a cell holding 1,157. Read structures from
+        `within`, where the same number costs one row lookup instead of a scan of every
+        building in the country.
+      properties:
+        streets:
+          type: integer
+          description: Streets whose geometry intersects this polygon at all, boundary included.
+        streets_with_length_inside:
+          type: integer
+          description: |
+            Of those, how many contribute more than half a metre of length inside. The gap
+            between this and `streets` is roads that merely touch the boundary while belonging
+            to a neighbouring cell: on one measured cell, 28 streets intersect and 15 have
+            length inside. A bare 28 reads as "28 streets here" and 15 of them are, so both
+            numbers are given and neither has to be guessed at.
+        named_road_km:
+          type: number
+          format: double
+          description: |
+            Kilometres of named street inside the polygon, each intersecting street clipped to
+            it before measuring. Comparable with `AreaStats.named_road_km`, not with
+            `AreaStats.road_km`.
 
     Error:
       type: object

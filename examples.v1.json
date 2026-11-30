@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.34.3",
+  "contract": "0.35.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -16,7 +16,7 @@
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.34.3",
+        "contract": "0.35.0",
         "attribution": [
           {
             "url": "https://www.statssa.gov.za/",
@@ -507,7 +507,7 @@
       "generated_from_public": true,
       "response": {
         "ok": true,
-        "build": "477ed299d4c2"
+        "build": "36793cd0b19e"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -1917,10 +1917,7 @@
         ]
       },
       "key_paths_unique_to_this_example": [
-        "features[].properties.adm",
-        "features[].properties.area_id",
-        "features[].properties.generation",
-        "total"
+        "features[].properties.adm"
       ]
     },
     "geonames": {
@@ -2245,6 +2242,10 @@
           }
         ],
         "count": 3,
+        "returned": 3,
+        "total": 981,
+        "limit": 3,
+        "truncated": true,
         "streets": [
           {
             "street_id": "5111107e-4a59-8fd8-0c39-4a49844a304a",
@@ -2381,6 +2382,8 @@
         ]
       },
       "key_paths_unique_to_this_example": [
+        "limit",
+        "returned",
         "streets",
         "streets[].bbox",
         "streets[].highway",
@@ -2396,7 +2399,8 @@
         "streets[].subplace.adm",
         "streets[].subplace.area_id",
         "streets[].subplace.kind",
-        "streets[].subplace.name"
+        "streets[].subplace.name",
+        "truncated"
       ]
     },
     "refused_no_pack": {
@@ -2739,6 +2743,554 @@
         "stats.road_km"
       ]
     },
+    "area_geojson_stats": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/area/beebf07f-fb11-cd92-7c66-0cd5b8b073f3/geojson?stats=within,intersects&include=streets&limit=3",
+        "needs_host_key": true
+      },
+      "why": "THE TWO BASES AND AN EMBEDDED COLLECTION IN ONE RESPONSE, which is the only place a host can see that they are different questions rather than two views of one. `stats.within` is measured at ingest over the features ASSIGNED to this cell; `stats.intersects` is measured at request time over the features whose GEOMETRY touches it; `properties.streets` is the assigned set as features, with `total` and `returned` kept apart. The intersecting count exceeds the collection's total by the roads that touch the boundary while belonging next door, and a transport that collapsed the two would be reporting one cell's streets as another's. THE CELL COMES FROM THE STREET SEARCH ABOVE, not from the area search, and that is a measurement rather than a preference: `areas/search?q=Parktown` returns two subplaces of that name in stats-sa-2022, 0.59 km2 and 3.86 km2, and the first hit is the small one with ZERO streets assigned or intersecting. Nationally only 9,850 of 24,743 subplaces hold a named street, so a cell picked by name is more likely than not to produce an empty collection -- an example whose `items` is `[]` documents the key and none of the shape. A cell taken from a street hit has at least one by construction.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "type": "FeatureCollection",
+        "generation": "stats-sa-2022",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    30.16553,
+                    -28.16147
+                  ],
+                  [
+                    30.16908,
+                    -28.16149
+                  ],
+                  [
+                    30.17223,
+                    -28.16231
+                  ],
+                  [
+                    30.18419,
+                    -28.16149
+                  ],
+                  [
+                    30.18697,
+                    -28.18099
+                  ],
+                  [
+                    30.18674,
+                    -28.18127
+                  ],
+                  [
+                    30.18459,
+                    -28.17993
+                  ],
+                  [
+                    30.18297,
+                    -28.18103
+                  ],
+                  [
+                    30.17021,
+                    -28.17843
+                  ],
+                  [
+                    30.16784,
+                    -28.18062
+                  ],
+                  [
+                    30.16364,
+                    -28.18649
+                  ],
+                  [
+                    30.16112,
+                    -28.18809
+                  ],
+                  [
+                    30.16192,
+                    -28.18905
+                  ],
+                  [
+                    30.16138,
+                    -28.19011
+                  ],
+                  [
+                    30.16168,
+                    -28.19068
+                  ],
+                  [
+                    30.16088,
+                    -28.19312
+                  ],
+                  [
+                    30.15995,
+                    -28.19226
+                  ],
+                  [
+                    30.15956,
+                    -28.19124
+                  ],
+                  [
+                    30.15933,
+                    -28.19136
+                  ],
+                  [
+                    30.15761,
+                    -28.18961
+                  ],
+                  [
+                    30.15344,
+                    -28.19199
+                  ],
+                  [
+                    30.15119,
+                    -28.19061
+                  ],
+                  [
+                    30.15019,
+                    -28.18862
+                  ],
+                  [
+                    30.15051,
+                    -28.18399
+                  ],
+                  [
+                    30.14865,
+                    -28.17966
+                  ],
+                  [
+                    30.14847,
+                    -28.17868
+                  ],
+                  [
+                    30.14878,
+                    -28.17655
+                  ],
+                  [
+                    30.15036,
+                    -28.17452
+                  ],
+                  [
+                    30.15565,
+                    -28.172
+                  ],
+                  [
+                    30.15825,
+                    -28.17003
+                  ],
+                  [
+                    30.15971,
+                    -28.16832
+                  ],
+                  [
+                    30.16271,
+                    -28.16309
+                  ],
+                  [
+                    30.16449,
+                    -28.16165
+                  ],
+                  [
+                    30.16539,
+                    -28.16128
+                  ],
+                  [
+                    30.16553,
+                    -28.16147
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "area_id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+              "name": "Glencoe SP",
+              "kind": "subplace",
+              "generation": "stats-sa-2022",
+              "stats": {
+                "bases": [
+                  "within",
+                  "intersects"
+                ],
+                "within": {
+                  "road_km": 54,
+                  "named_road_km": 43.8,
+                  "buildings": 2194,
+                  "crowding_10m": 0.48,
+                  "building_candidates": 2,
+                  "area_km2": 7.6,
+                  "land_class": "urban",
+                  "centroid": {
+                    "lng": 30.167602,
+                    "lat": -28.177466
+                  }
+                },
+                "intersects": {
+                  "streets": 49,
+                  "streets_with_length_inside": 44,
+                  "named_road_km": 43.75
+                }
+              },
+              "streets": {
+                "basis": "within",
+                "total": 44,
+                "returned": 3,
+                "limit": 3,
+                "offset": 0,
+                "truncated": true,
+                "items": [
+                  {
+                    "street_id": "562bff31-cd95-ba01-abb5-2d80f09e55e6",
+                    "name": "1st Avenue",
+                    "highway": "residential",
+                    "length_m": 262
+                  },
+                  {
+                    "street_id": "e70431da-3a2c-073e-8f46-018eeb771fac",
+                    "name": "1st Street",
+                    "highway": "residential",
+                    "length_m": 281
+                  },
+                  {
+                    "street_id": "fdb7a1d7-4395-a670-d81f-147ecbc710c3",
+                    "name": "2nd Avenue",
+                    "highway": "residential",
+                    "length_m": 431
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "source": "OpenStreetMap contributors",
+            "text": "© OpenStreetMap contributors",
+            "url": "https://www.openstreetmap.org/copyright",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "lines_streets",
+              "places_osm"
+            ]
+          },
+          {
+            "source": "Google Open Buildings",
+            "text": "© Google Open Buildings",
+            "url": "https://sites.research.google/gr/open-buildings/",
+            "license": "CC BY 4.0",
+            "layers": [
+              "counts_buildings"
+            ]
+          },
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.demarcation.org.za/",
+            "text": "Administrative boundaries: Municipal Demarcation Board, South Africa",
+            "source": "Municipal Demarcation Board",
+            "license": "MDB open data; attribute the Municipal Demarcation Board",
+            "layers": [
+              "polygons_adm",
+              "polygons_ward_mdb"
+            ]
+          },
+          {
+            "url": "https://www.geoboundaries.org/",
+            "text": "Boundaries via geoBoundaries (gbOpen), after OCHA ROSEA",
+            "source": "geoBoundaries",
+            "license": "CC BY 3.0 IGO",
+            "layers": [
+              "polygons_adm"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "features[].properties.stats.intersects.named_road_km",
+        "features[].properties.stats.intersects.streets_with_length_inside",
+        "features[].properties.stats.within",
+        "features[].properties.stats.within.area_km2",
+        "features[].properties.stats.within.building_candidates",
+        "features[].properties.stats.within.buildings",
+        "features[].properties.stats.within.centroid",
+        "features[].properties.stats.within.centroid.lat",
+        "features[].properties.stats.within.centroid.lng",
+        "features[].properties.stats.within.crowding_10m",
+        "features[].properties.stats.within.land_class",
+        "features[].properties.stats.within.named_road_km",
+        "features[].properties.stats.within.road_km",
+        "features[].properties.streets",
+        "features[].properties.streets.basis",
+        "features[].properties.streets.items",
+        "features[].properties.streets.items[].highway",
+        "features[].properties.streets.items[].length_m",
+        "features[].properties.streets.items[].name",
+        "features[].properties.streets.items[].street_id",
+        "features[].properties.streets.limit",
+        "features[].properties.streets.offset",
+        "features[].properties.streets.returned",
+        "features[].properties.streets.total",
+        "features[].properties.streets.truncated"
+      ]
+    },
+    "area_geojson_fields": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/area/beebf07f-fb11-cd92-7c66-0cd5b8b073f3/geojson?stats=intersects&fields=streets",
+        "needs_host_key": true
+      },
+      "why": "THE NARROWED FORM, which exists for a reason a host cannot see from the wide one: `fields=streets` asks for a count the spatial index answers, so it needs no clipping and is exempt from the ceiling the clipped measures are subject to -- a whole province answers in about 600 ms where a clipped measure on the same polygon is refused. This is also the only example carrying `stats.fields`, the echo of what was asked for, which a client should read instead of inferring what it got from which keys arrived.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "type": "FeatureCollection",
+        "generation": "stats-sa-2022",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    30.16553,
+                    -28.16147
+                  ],
+                  [
+                    30.16908,
+                    -28.16149
+                  ],
+                  [
+                    30.17223,
+                    -28.16231
+                  ],
+                  [
+                    30.18419,
+                    -28.16149
+                  ],
+                  [
+                    30.18697,
+                    -28.18099
+                  ],
+                  [
+                    30.18674,
+                    -28.18127
+                  ],
+                  [
+                    30.18459,
+                    -28.17993
+                  ],
+                  [
+                    30.18297,
+                    -28.18103
+                  ],
+                  [
+                    30.17021,
+                    -28.17843
+                  ],
+                  [
+                    30.16784,
+                    -28.18062
+                  ],
+                  [
+                    30.16364,
+                    -28.18649
+                  ],
+                  [
+                    30.16112,
+                    -28.18809
+                  ],
+                  [
+                    30.16192,
+                    -28.18905
+                  ],
+                  [
+                    30.16138,
+                    -28.19011
+                  ],
+                  [
+                    30.16168,
+                    -28.19068
+                  ],
+                  [
+                    30.16088,
+                    -28.19312
+                  ],
+                  [
+                    30.15995,
+                    -28.19226
+                  ],
+                  [
+                    30.15956,
+                    -28.19124
+                  ],
+                  [
+                    30.15933,
+                    -28.19136
+                  ],
+                  [
+                    30.15761,
+                    -28.18961
+                  ],
+                  [
+                    30.15344,
+                    -28.19199
+                  ],
+                  [
+                    30.15119,
+                    -28.19061
+                  ],
+                  [
+                    30.15019,
+                    -28.18862
+                  ],
+                  [
+                    30.15051,
+                    -28.18399
+                  ],
+                  [
+                    30.14865,
+                    -28.17966
+                  ],
+                  [
+                    30.14847,
+                    -28.17868
+                  ],
+                  [
+                    30.14878,
+                    -28.17655
+                  ],
+                  [
+                    30.15036,
+                    -28.17452
+                  ],
+                  [
+                    30.15565,
+                    -28.172
+                  ],
+                  [
+                    30.15825,
+                    -28.17003
+                  ],
+                  [
+                    30.15971,
+                    -28.16832
+                  ],
+                  [
+                    30.16271,
+                    -28.16309
+                  ],
+                  [
+                    30.16449,
+                    -28.16165
+                  ],
+                  [
+                    30.16539,
+                    -28.16128
+                  ],
+                  [
+                    30.16553,
+                    -28.16147
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "area_id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+              "name": "Glencoe SP",
+              "kind": "subplace",
+              "generation": "stats-sa-2022",
+              "stats": {
+                "bases": [
+                  "intersects"
+                ],
+                "fields": [
+                  "streets"
+                ],
+                "intersects": {
+                  "streets": 49
+                }
+              }
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "source": "OpenStreetMap contributors",
+            "text": "© OpenStreetMap contributors",
+            "url": "https://www.openstreetmap.org/copyright",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "lines_streets",
+              "places_osm"
+            ]
+          },
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.demarcation.org.za/",
+            "text": "Administrative boundaries: Municipal Demarcation Board, South Africa",
+            "source": "Municipal Demarcation Board",
+            "license": "MDB open data; attribute the Municipal Demarcation Board",
+            "layers": [
+              "polygons_adm",
+              "polygons_ward_mdb"
+            ]
+          },
+          {
+            "url": "https://www.geoboundaries.org/",
+            "text": "Boundaries via geoBoundaries (gbOpen), after OCHA ROSEA",
+            "source": "geoBoundaries",
+            "license": "CC BY 3.0 IGO",
+            "layers": [
+              "polygons_adm"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "features[].properties.stats.fields"
+      ]
+    },
     "locality_search_za": {
       "request": {
         "method": "GET",
@@ -2912,7 +3464,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.34.3, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.35.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -3014,6 +3566,36 @@
     "features[].properties.geoname_id",
     "features[].properties.kind",
     "features[].properties.name",
+    "features[].properties.stats",
+    "features[].properties.stats.bases",
+    "features[].properties.stats.fields",
+    "features[].properties.stats.intersects",
+    "features[].properties.stats.intersects.named_road_km",
+    "features[].properties.stats.intersects.streets",
+    "features[].properties.stats.intersects.streets_with_length_inside",
+    "features[].properties.stats.within",
+    "features[].properties.stats.within.area_km2",
+    "features[].properties.stats.within.building_candidates",
+    "features[].properties.stats.within.buildings",
+    "features[].properties.stats.within.centroid",
+    "features[].properties.stats.within.centroid.lat",
+    "features[].properties.stats.within.centroid.lng",
+    "features[].properties.stats.within.crowding_10m",
+    "features[].properties.stats.within.land_class",
+    "features[].properties.stats.within.named_road_km",
+    "features[].properties.stats.within.road_km",
+    "features[].properties.streets",
+    "features[].properties.streets.basis",
+    "features[].properties.streets.items",
+    "features[].properties.streets.items[].highway",
+    "features[].properties.streets.items[].length_m",
+    "features[].properties.streets.items[].name",
+    "features[].properties.streets.items[].street_id",
+    "features[].properties.streets.limit",
+    "features[].properties.streets.offset",
+    "features[].properties.streets.returned",
+    "features[].properties.streets.total",
+    "features[].properties.streets.truncated",
     "features[].type",
     "from",
     "generation",
@@ -3138,6 +3720,7 @@
     "layers[].superseded_from",
     "layers[].vintage",
     "layers[].vintage_source",
+    "limit",
     "lng",
     "loaded",
     "measured",
@@ -3206,6 +3789,7 @@
     "results[].to[].name",
     "results[].to[].share",
     "results[].verdict",
+    "returned",
     "source",
     "source_ref",
     "stack",
@@ -3274,6 +3858,7 @@
     "streets[].subplace.name",
     "to",
     "total",
+    "truncated",
     "type",
     "uncovered",
     "uncovered_totals",
