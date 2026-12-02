@@ -212,9 +212,32 @@ What this pack can and cannot answer for a country, as **data a host reads** rat
     "osm_housenumber":  { "value": 0.04,  "detail": { "buildings": 1200000, "with": 48000 } },
     "osm_entrance_ref": { "value": 0.001, "detail": { "entrances": 4200, "with_ref": 5 } }
   },
+  "cells_uncovered": null,
   "guidance": { "building_candidates": 3, "entrance_picker": false }
 }
 ```
+
+- **`cells_uncovered` is land we have no cell for at all, and it is deliberately not a measure.** Every entry in `measures` is a fraction of *our* cells or structures; this is square kilometres of land a **newer edition of the same custodian's boundary** delineates and our cells do not cover. Its denominator is not ours, which is why it sits outside `measures` — a km² figure run through a formatter built for fractions renders `12.13` as `1213%`. **`null` means not measured; it never means there is no gap.** A pack that measured and found none reports `km2: 0`.
+
+```json
+"cells_uncovered": {
+  "km2": 12.13,
+  "detail": {
+    "share": 0.015221,
+    "compared_with": "URA Master Plan 2025 Planning Area Boundary (No Sea)",
+    "measured": "2026-12-02",
+    "by_parent": [
+      { "name": "CHANGI BAY", "km2": 9.66 }, { "name": "CHANGI", "km2": 1.89 },
+      { "name": "WESTERN ISLANDS", "km2": 0.37 }, { "name": "PASIR RIS", "km2": 0.16 }
+    ],
+    "by_parent_km2": 12.08
+  }
+}
+```
+
+  **`by_parent` does not sum to `km2` and is not meant to** — it names the largest pieces, and `by_parent_km2` (12.08 of 12.13) is what they account for. Reconcile against that, never against `km2`.
+
+  **Read `by_parent`, not the national `share`.** Singapore's 1.52% hides the shape: 9.66 of the 12.13 km² is Changi Bay, a planning area we hold as 1.97 km² with a single subzone — so the land Master Plan 2025 assigns to it that we cannot answer for is nearly five times what we have. The other three are fringes. A coordinate in any of it answers `no_cell: { "reason": "outside_all_layers" }` on `/v1/places/point`.
 
 - **`buildings_any`** is the structural number: can a building be identified *at all*. **`osm_*`** are the quality-of-life numbers: entrances, floors, house numbers. They are reported separately on purpose — conflating them builds a feature that works in one country and is absent in another.
 - **`crowding_10m`** is the mean number of **other** structures whose centroid lies within 10 m of a structure's centroid, averaged over a sample per cell. It sizes a picker. It is **measured, not derived from density** — settlements cluster, so a density estimate understates a township threefold. Measured for ZA: median 0.47 across cells, 2.25 in Khayelitsha, 0.43 in Faerie Glen, 0.23 in the Johannesburg CBD.
@@ -696,6 +719,8 @@ Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
 Properties only, including `parent_ids` and `generation`. Unknown id → `{}`. Non-UUID → `400`.
 
+> **PASS `country` IF THE ID DID NOT COME FROM A `ZA` RESPONSE.** Every id in this API is scoped to a country, on the by-id paths as much as anywhere — `/area/{area_id}`, `/area/{area_id}/geojson`, `/area/{area_id}/neighbours`, `/street/{street_id}/geojson` and `/building/{building_id}` all resolve inside the country `country` names, default `ZA`. Omitted, a Singapore subzone id answers `200 {}` here, and **`/street/{street_id}/geojson` answers an empty FeatureCollection stamped with South Africa's `generation` and `attribution`** — the one case where believing the response is worse than getting nothing. The parameter has always worked; it was documented on none of these five paths until `0.37.0`, after a host followed a note of ours recommending it, could not find it in the published contract, and said so.
+
 When an ingest has measured the cell, the response also carries `stats` and the credits those measures require:
 
 ```json
@@ -821,9 +846,14 @@ Anything whose answer can be unbounded belongs behind `include`, with a limit an
 "streets": {
   "basis": "within", "total": 500, "returned": 200,
   "limit": 200, "offset": 0, "truncated": true,
-  "items": [{ "street_id": "…", "name": "Aberdare Road", "highway": "residential", "length_m": 412 }]
+  "items": [{ "street_id": "…", "name": "Aberdare Road", "highway": "residential", "length_m": 412,
+              "bbox": [18.642145, -34.027318, 18.648902, -34.023771] }]
 }
 ```
+
+- **`bbox` is `[west, south, east, north]` and it is the same box** — the same four numbers, from the same geometry, as `bbox` on a hit from `/v1/places/streets`, rounded by the same function. A renderer that handles one handles the other, and the two compare by equality rather than tolerance. Added `0.37.0`, because without it placing a cell's streets on a map meant **one `/street/{street_id}/geojson` per street — 500 on Delft SP** — and `/v1/places/geojson` serves area polygons by `kind`, so there is no street layer to ask for by viewport either.
+- **A box may be degenerate in one axis and that is not a defect.** A street drawn exactly north–south has `west == east`. Do not reject the item and do not widen the box. **The rule for an area is the opposite** — an area with no extent omits `bbox` and answers `lng`/`lat` — so a pipeline that learned the area rule and applied it here would drop real streets.
+- It is a box, not a line. `/street/{street_id}/geojson` is still the call for geometry; this is enough to decide **which** street to ask for, and to frame it.
 
 **`total` is what the cell has; `returned` is what this page holds**, and `truncated` states the relation so neither has to be guessed from whether `returned` happens to equal `limit`. `limit` maxes at 200, defaults to 50. Order is name then id, stable across pages. **Paging past the end returns `returned: 0` with the real `total`** — an empty page is not an empty cell.
 

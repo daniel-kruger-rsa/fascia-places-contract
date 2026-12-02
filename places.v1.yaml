@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.36.0
+  version: 0.37.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -178,6 +178,7 @@ paths:
           required: true
           schema: { type: string, format: uuid }
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/country"
       responses:
         "200":
           description: The structure, or {} when the id is unknown
@@ -243,11 +244,78 @@ paths:
                       buildings: { type: boolean, description: "Structures, so include=building can answer" }
                   measures:
                     type: object
+                    description: |
+                      Each one a fraction of this pack's own cells or structures — `buildings_any`
+                      is cells holding any structure, `osm_housenumber` is buildings carrying a
+                      number. One exception to read carefully: `crowding_10m` is a mean count of
+                      structures within ten metres, not a fraction, so do not format every member
+                      of this object the same way.
                     additionalProperties:
                       type: object
                       properties:
                         value: { type: number, nullable: true }
                         detail: { type: object }
+                  cells_uncovered:
+                    type: object
+                    nullable: true
+                    description: |
+                      Land this pack's cells do not cover, measured against a **newer edition of
+                      the same custodian's boundary**. It is deliberately not in `measures`,
+                      because its denominator is not ours: it is square kilometres of someone
+                      else's newer delineation, not a fraction of our cells.
+
+                      **`null` means not measured. It never means there is no gap** — a pack that
+                      measured and found none reports `km2: 0`. Those are different facts and only
+                      one of them is reassuring.
+
+                      Singapore is the case: its cells are Master Plan 2019 subzones, Master Plan
+                      2025 publishes no subzone layer to move to, and 12.13 km² of the land MP2025
+                      delineates falls inside none of our 332 subzones. A coordinate there answers
+                      `no_cell: { reason: "outside_all_layers" }` on /v1/places/point.
+                    properties:
+                      km2:
+                        type: number
+                        example: 12.13
+                        description: Square kilometres of the newer edition's land with no cell in this pack.
+                      detail:
+                        type: object
+                        description: |
+                          What the pack recorded about the comparison. `share` is `km2` over the
+                          newer edition's land area, `compared_with` names that edition,
+                          `measured` is the date it was computed, and `by_parent` breaks the total
+                          down by the parent area each piece falls in — **which is the part worth
+                          reading, because a national ratio hides a single area being mostly
+                          absent.**
+
+                          **`by_parent` DOES NOT SUM TO `km2` AND IS NOT MEANT TO.** It names the
+                          largest pieces, not every one; `by_parent_km2` is what it does account
+                          for, and the difference is spread across pieces too small to itemise.
+                          For Singapore that is 12.08 of 12.13 km². Reconcile against
+                          `by_parent_km2`, never against `km2`.
+                        properties:
+                          share: { type: number, example: 0.015221 }
+                          compared_with: { type: string, example: "URA Master Plan 2025 Planning Area Boundary (No Sea)" }
+                          measured: { type: string, example: "2026-12-02" }
+                          newer_edition_km2:
+                            type: number
+                            example: 796.9
+                            description: The land area of the edition compared against — the denominator behind `share`.
+                          method:
+                            type: string
+                            description: How the difference was computed, so the figure can be argued with rather than only believed.
+                          by_parent:
+                            type: array
+                            description: The largest pieces, each named by the parent area it falls in. Not exhaustive.
+                            items:
+                              type: object
+                              properties:
+                                name: { type: string, example: CHANGI BAY }
+                                km2: { type: number, example: 9.66 }
+                          by_parent_km2:
+                            type: number
+                            example: 12.08
+                            description: The total `by_parent` accounts for. Always ≤ `km2`; reconcile against this one.
+                          by_parent_note: { type: string }
                   guidance:
                     type: object
                     properties:
@@ -649,6 +717,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/areaId"
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/country"
       responses:
         "200":
           description: Neighbouring cells, each with its own measures
@@ -687,6 +756,7 @@ paths:
           required: true
           schema: { type: string, format: uuid }
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/country"
       responses:
         "200":
           description: MultiLineString FeatureCollection with attribution; unknown id gives an empty collection
@@ -1046,6 +1116,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/areaId"
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/country"
       responses:
         "200":
           description: Area or empty object
@@ -1068,6 +1139,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/areaId"
         - $ref: "#/components/parameters/generation"
+        - $ref: "#/components/parameters/country"
         - $ref: "#/components/parameters/statsBases"
         - $ref: "#/components/parameters/statsFields"
         - $ref: "#/components/parameters/includeCollections"
@@ -1247,6 +1319,16 @@ components:
       in: query
       name: country
       schema: { type: string, default: ZA }
+      description: |
+        Two-letter code. **Every id in this API is scoped to a country**, including on the by-id
+        paths, so `country` belongs on them too — an `area_id`, `street_id` or `building_id` is
+        resolved inside the country this names, and the default is `ZA`.
+
+        **Send it whenever the id did not come from a `ZA` response.** A Singapore subzone id asked
+        for without it is not refused: `/v1/places/area/{area_id}` answers `200 {}`, and
+        `/v1/places/street/{street_id}/geojson` answers an empty FeatureCollection **stamped with
+        South Africa's generation and credits**, which is a confident answer to a question nobody
+        asked. Both are measured, not hypothetical.
     west:
       in: query
       name: west
@@ -1720,6 +1802,29 @@ components:
               name: { type: string }
               highway: { type: string, description: "The OSM class, e.g. residential, service." }
               length_m: { type: integer, description: "Whole length of the street as stored, not the part inside this cell." }
+              bbox:
+                type: array
+                minItems: 4
+                maxItems: 4
+                items: { type: number }
+                description: |
+                  `[west, south, east, north]`, WGS84 — **the same four numbers, from the same
+                  geometry, as `bbox` on a hit from `/v1/places/streets`**, rounded the same way,
+                  so a host that handles one handles both and can compare them by equality.
+
+                  Added in `0.37.0` so a street can be placed on a map, and framed, **without one
+                  `/street/{street_id}/geojson` per street** — which is what a browse list built on
+                  this collection otherwise needs: 500 requests on the busiest cell in
+                  `stats-sa-2022`.
+
+                  **It may be degenerate in one axis and that is not a defect**: a street drawn
+                  exactly north–south has `west == east`. Do not reject the item and do not widen
+                  the box. The rule for an *area* is the opposite — an area with no extent omits
+                  `bbox` and answers `lng`/`lat` — because a point has no extent in either axis
+                  while a line has one in at least one.
+
+                  It is a box, not a line. For the geometry itself, `/street/{street_id}/geojson`
+                  is still the call; this is enough to decide **which** street to ask for.
 
     CellStats:
       type: object

@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.36.0",
+  "contract": "0.37.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -16,7 +16,7 @@
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.36.0",
+        "contract": "0.37.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -468,12 +468,14 @@
             }
           }
         },
+        "cells_uncovered": null,
         "guidance": {
           "building_candidates": 2,
           "entrance_picker": false
         }
       },
       "key_paths_unique_to_this_example": [
+        "cells_uncovered",
         "guidance",
         "guidance.building_candidates",
         "guidance.entrance_picker",
@@ -528,7 +530,7 @@
       "generated_from_public": true,
       "response": {
         "ok": true,
-        "build": "e7a6421f81e5"
+        "build": "27ac4ab148da"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -3188,19 +3190,37 @@
                     "street_id": "562bff31-cd95-ba01-abb5-2d80f09e55e6",
                     "name": "1st Avenue",
                     "highway": "residential",
-                    "length_m": 262
+                    "length_m": 262,
+                    "bbox": [
+                      30.169334,
+                      -28.16744,
+                      30.170646,
+                      -28.165436
+                    ]
                   },
                   {
                     "street_id": "e70431da-3a2c-073e-8f46-018eeb771fac",
                     "name": "1st Street",
                     "highway": "residential",
-                    "length_m": 281
+                    "length_m": 281,
+                    "bbox": [
+                      30.169405,
+                      -28.165436,
+                      30.171476,
+                      -28.163723
+                    ]
                   },
                   {
                     "street_id": "fdb7a1d7-4395-a670-d81f-147ecbc710c3",
                     "name": "2nd Avenue",
                     "highway": "residential",
-                    "length_m": 431
+                    "length_m": 431,
+                    "bbox": [
+                      30.170847,
+                      -28.167297,
+                      30.173297,
+                      -28.164068
+                    ]
                   }
                 ]
               }
@@ -3284,6 +3304,7 @@
         "features[].properties.streets",
         "features[].properties.streets.basis",
         "features[].properties.streets.items",
+        "features[].properties.streets.items[].bbox",
         "features[].properties.streets.items[].highway",
         "features[].properties.streets.items[].length_m",
         "features[].properties.streets.items[].name",
@@ -3705,7 +3726,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.36.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.37.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -3762,6 +3783,7 @@
     "building.confirm_required",
     "building.crowding_10m",
     "building_id",
+    "cells_uncovered",
     "codes",
     "codes.dc_mdb",
     "codes.dc_name",
@@ -3828,6 +3850,7 @@
     "features[].properties.streets",
     "features[].properties.streets.basis",
     "features[].properties.streets.items",
+    "features[].properties.streets.items[].bbox",
     "features[].properties.streets.items[].highway",
     "features[].properties.streets.items[].length_m",
     "features[].properties.streets.items[].name",
@@ -4112,9 +4135,23 @@
   ],
   "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. An empty list means the skip costs nothing.",
   "documented_properties_not_covered": [
+    "by_parent",
+    "by_parent_km2",
+    "by_parent_note",
+    "compared_with",
+    "km2",
+    "method",
+    "newer_edition_km2",
     "rejected"
   ],
   "_not_covered_why": {
+    "by_parent": "`cells_uncovered.detail.by_parent` breaks the total down by the parent area each piece falls in, largest first, and is NOT exhaustive. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "by_parent_km2": "`cells_uncovered.detail.by_parent_km2` is what that breakdown accounts for, which is the figure to reconcile against rather than `km2`. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "by_parent_note": "`cells_uncovered.detail.by_parent_note` says in prose that the breakdown is not exhaustive. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "compared_with": "`cells_uncovered.detail.compared_with` names the edition compared against. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "km2": "`cells_uncovered.km2` is the square kilometres of a newer edition's land that this pack has no cell for. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "method": "`cells_uncovered.detail.method` states how, so the number can be argued with rather than only believed. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
+    "newer_edition_km2": "`cells_uncovered.detail.newer_edition_km2` is the denominator behind `share`. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
     "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of one country. No locality layer is in production at all today, and the first country to get one will still have a single vintage until its next extract. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. Earliest it can be covered: one extract after a locality layer goes public. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
   }
 }
