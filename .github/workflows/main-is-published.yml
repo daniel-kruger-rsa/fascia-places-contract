@@ -1,0 +1,79 @@
+# IS main A PUBLISHED VERSION? ASKED IN THE REPOSITORY IT IS ABOUT, WITHIN SECONDS OF THE PUSH.
+#
+# Written by publish-contract.sh in the source repository. Do not edit it here and do not commit
+# anything else to this branch: Advance OS was told on 31 October 2026 that main is always the
+# newest published version, and their forwarding gate reads it to tell a field we retired from a
+# field their transport dropped. On 30 November 2026 a pull request merged here left main on an
+# untagged commit for six minutes and thirty-nine seconds, and nothing on either side was watching.
+# This file is the watching.
+#
+# THE RETRY IS THE PUBLISHER'S OWN RACE, NOT TIMIDITY. publish-contract.sh pushes main and THEN
+# tags that commit, so for a few seconds of every legitimate release HEAD is untagged and this
+# check would be correctly but uselessly red. Three minutes is long enough for the tag push to
+# land and short enough to catch a breach of the length actually measured.
+name: main is a published version
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-is-published
+  cancel-in-progress: false
+
+jobs:
+  head-is-the-newest-tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: HEAD is the newest published tag
+        run: |
+          set -uo pipefail
+          head="$(git rev-parse HEAD)"
+          tag=""
+          for attempt in $(seq 1 13); do
+            git fetch -q --tags --force origin 2>/dev/null || true
+            # rev-list RATHER THAN A PEELED ls-remote LINE. In a clone with tags fetched,
+            # `git rev-list -n 1` yields the COMMIT for an annotated tag and for a lightweight one
+            # alike, so the annotated-versus-lightweight distinction that cost a letter a
+            # correction on 29 November 2026 cannot arise here at all.
+            tag="$(git tag --list 'v*' | sort -V | tail -1)"
+            if [ -n "$tag" ] && [ "$(git rev-list -n 1 "$tag")" = "$head" ]; then
+              echo "ok   HEAD is $tag ($head)"
+              echo "     main is the newest published version; the promise holds."
+              exit 0
+            fi
+            [ "$attempt" = 13 ] && break
+            sleep 15
+          done
+          {
+            echo "main IS NOT A PUBLISHED VERSION on this repository, three minutes after a push."
+            echo
+            echo "  refs/heads/main   $head"
+            echo "  newest v* tag     ${tag:-NONE FOUND}"
+            if [ -n "$tag" ]; then
+              echo "  that tag's commit $(git rev-list -n 1 "$tag" 2>/dev/null || echo unreadable)"
+            fi
+            echo
+            echo "Advance OS reads this branch for the newest published contract. While it sits on"
+            echo "a commit no tag points at, a missing key path in their gate falls through to"
+            echo "LOST -- which accuses their own proxy of a fault that is ours."
+            echo
+            echo "Two ways this happens, and the fix differs:"
+            echo
+            echo "  something was committed here by hand   publish the next version, or reset main"
+            echo "                                         onto the newest tag. Do not leave it ahead."
+            echo "  a tag was pushed without main moving   finish the publish. The publisher pushes"
+            echo "                                         main first and tags that same commit."
+            echo
+            echo "Do not silence this by deleting the workflow. The branch is a promise to a host,"
+            echo "and this file is only written by a publish, so deleting it here comes back."
+          } >&2
+          exit 1

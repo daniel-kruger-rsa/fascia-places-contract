@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.35.0
+  version: 0.36.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -490,7 +490,13 @@ paths:
         - in: query
           name: kind
           schema: { type: string }
-          description: Filter to one layer (ADM1|ADM2|ADM3|ADM4|MP|SP or kind name). Omit for full stack. LOC never answers here, because a locality holds no polygon and so no coordinate is inside one.
+          description: |
+            Filter to one layer (ADM1|ADM2|ADM3|ADM4|MP|SP or kind name). Omit for full stack.
+            LOC never answers here, because a locality holds no polygon and so no coordinate is
+            inside one — and `kind=LOC` is therefore the simplest way to see what that looks like
+            on the wire: any coordinate the pack holds answers with
+            `no_cell: { reason: "kind_not_present_here", kind: "LOC" }` rather than a 400 or an
+            empty body. A level the pack does not hold answers the same way.
         - in: query
           name: include
           schema: { type: string, example: building }
@@ -500,7 +506,11 @@ paths:
             no building data is returned: a structure is closer to a home than a cell is.
       responses:
         "200":
-          description: Smallest area + layers + stack + nearest GeoNames place. Miss returns lat/lng/place only.
+          description: |
+            Smallest area + layers + stack + nearest GeoNames place. When no cell is returned the
+            response carries `no_cell` saying why, alongside the coordinates, `place`, `nearby`,
+            `street` and the credits — read that rather than inferring a miss from a missing
+            `area_id`.
           content:
             application/json:
               schema:
@@ -1552,6 +1562,29 @@ components:
                   - type: object
                     properties:
                       adm: { type: string, example: SP }
+            no_cell:
+              type: object
+              description: |
+                Present only when no cell is returned, and then it is the statement of that fact
+                rather than something to infer from the absence of `area_id`, `layers` and
+                `stack`. `if (no_cell)` is the whole test. Note that `place` may still be set:
+                GeoNames is searched to 8 km, so a response with `no_cell` can carry a place
+                several kilometres away — read `place.meters` before rendering it as an answer.
+                The two reasons are different events and a host should render them differently.
+              properties:
+                reason:
+                  type: string
+                  enum: [outside_all_layers, kind_not_present_here]
+                  description: |
+                    `outside_all_layers` — no polygon of any kind in this generation contains the
+                    coordinate. This is "outside coverage".
+                    `kind_not_present_here` — the pack does contain this coordinate, but not at
+                    the layer `kind` asked for. This is NOT outside coverage: a ward query inside
+                    a municipality with no ward polygon answers this way.
+                kind:
+                  type: string
+                  example: ward
+                  description: Present only with `kind_not_present_here` — the layer that was asked for.
 
     HarvestCell:
       type: object

@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.35.0",
+  "contract": "0.36.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -16,16 +16,15 @@
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.35.0",
+        "contract": "0.36.0",
         "attribution": [
           {
-            "url": "https://www.statssa.gov.za/",
-            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
-            "source": "Statistics South Africa",
-            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
-            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
+            "license": "CC BY 4.0",
             "layers": [
-              "places_census"
+              "counts_buildings"
             ]
           },
           {
@@ -36,6 +35,16 @@
             "layers": [
               "lines_streets",
               "places_osm"
+            ]
+          },
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
             ]
           },
           {
@@ -64,15 +73,6 @@
             "license": "CC BY 3.0 IGO",
             "layers": [
               "polygons_adm"
-            ]
-          },
-          {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
-            "url": "https://sites.research.google/gr/open-buildings/",
-            "license": "CC BY 4.0",
-            "layers": [
-              "counts_buildings"
             ]
           }
         ]
@@ -127,6 +127,27 @@
           }
         ],
         "countries": [
+          {
+            "country": "SG",
+            "default": "sg-mp-2019",
+            "loaded": true,
+            "generations": [
+              {
+                "generation": "sg-mp-2019",
+                "loaded_at": "2026-12-02T14:25:31.414Z",
+                "layers": [
+                  "counts_buildings",
+                  "coverage",
+                  "derived",
+                  "lines_streets",
+                  "places_osm",
+                  "points_geonames",
+                  "polygons_ura_mp"
+                ],
+                "default": true
+              }
+            ]
+          },
           {
             "country": "ZA",
             "default": "stats-sa-2022",
@@ -507,7 +528,7 @@
       "generated_from_public": true,
       "response": {
         "ok": true,
-        "build": "36793cd0b19e"
+        "build": "e7a6421f81e5"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -866,9 +887,9 @@
         },
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -916,6 +937,224 @@
         ]
       },
       "key_paths_unique_to_this_example": []
+    },
+    "point_outside_cells": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/point?lng=18.00&lat=-34.60&country=ZA",
+        "needs_host_key": true
+      },
+      "why": "A coordinate with NO cell, which until 0.36.0 no example showed -- so the one response shape a host must handle defensively was the one this file never published. It carries `no_cell.reason = outside_all_layers`, and it is chosen offshore of Cape Point rather than over a land gap so that the reason is unambiguous: there is no polygon of any kind there, in a pack whose land coverage is complete. A host was told in prose to treat an absent cell as outside coverage; this is the same statement on the wire.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "lng": 18,
+        "lat": -34.6,
+        "generation": "stats-sa-2022",
+        "place": null,
+        "nearby": [],
+        "street": null,
+        "no_cell": {
+          "reason": "outside_all_layers"
+        },
+        "attribution": [
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
+            ]
+          },
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "places_osm"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.demarcation.org.za/",
+            "text": "Administrative boundaries: Municipal Demarcation Board, South Africa",
+            "source": "Municipal Demarcation Board",
+            "license": "MDB open data; attribute the Municipal Demarcation Board",
+            "layers": [
+              "polygons_adm",
+              "polygons_ward_mdb"
+            ]
+          },
+          {
+            "url": "https://www.geoboundaries.org/",
+            "text": "Boundaries via geoBoundaries (gbOpen), after OCHA ROSEA",
+            "source": "geoBoundaries",
+            "license": "CC BY 3.0 IGO",
+            "layers": [
+              "polygons_adm"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": []
+    },
+    "point_layer_absent": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/point?lng=27.9&lat=-33.03&country=ZA&kind=LOC",
+        "needs_host_key": true
+      },
+      "why": "The OTHER miss, and the one a host is most likely to mishandle: the pack holds this coordinate -- it is the same Igoda point as the `point` example, which resolves six tiers -- and holds nothing at the layer asked for, so the answer is `no_cell.reason = kind_not_present_here` with `no_cell.kind` echoing LOC. It is NOT outside coverage, and rendering it as such is the mistake this example exists to prevent. LOC is the reliable way to reach it, because a locality holds no polygon and so no coordinate is ever inside one -- which this file first recorded as a reason the field COULD NOT be covered, before a probe against production answered it in one call.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "lng": 27.9,
+        "lat": -33.03,
+        "generation": "stats-sa-2022",
+        "no_cell": {
+          "reason": "kind_not_present_here",
+          "kind": "LOC"
+        },
+        "place": {
+          "geoname_id": "940401",
+          "name": "West Bank",
+          "feature_class": "P",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "05",
+          "lng": 27.90745,
+          "lat": -33.03443,
+          "meters": 852
+        },
+        "nearby": [
+          {
+            "geoname_id": "940401",
+            "name": "West Bank",
+            "feature_class": "P",
+            "feature_code": "PPLX",
+            "capital_of": null,
+            "admin1": "05",
+            "lng": 27.90745,
+            "lat": -33.03443,
+            "meters": 852
+          },
+          {
+            "geoname_id": "1015245",
+            "name": "Buffalo Harbor",
+            "feature_class": "P",
+            "feature_code": "PPLX",
+            "capital_of": null,
+            "admin1": "05",
+            "lng": 27.90985,
+            "lat": -33.03109,
+            "meters": 928
+          },
+          {
+            "geoname_id": "1002743",
+            "name": "Gately",
+            "feature_class": "P",
+            "feature_code": "PPLX",
+            "capital_of": null,
+            "admin1": "05",
+            "lng": 27.88317,
+            "lat": -33.03136,
+            "meters": 1579
+          },
+          {
+            "geoname_id": "1006984",
+            "name": "East London",
+            "feature_class": "P",
+            "feature_code": "PPLA2",
+            "capital_of": "district",
+            "admin1": "05",
+            "lng": 27.91162,
+            "lat": -33.01529,
+            "meters": 1960
+          },
+          {
+            "geoname_id": "963502",
+            "name": "Quigney",
+            "feature_class": "P",
+            "feature_code": "PPLX",
+            "capital_of": null,
+            "admin1": "05",
+            "lng": 27.91601,
+            "lat": -33.01623,
+            "meters": 2138
+          }
+        ],
+        "street": {
+          "street_id": "61173860-8a0c-3bd9-f2cf-34b867ef662a",
+          "name": "Jonker Crescent",
+          "highway": "residential",
+          "sp_area_id": "ca146e27-8221-608f-5f5d-48f192c00339",
+          "meters": 0
+        },
+        "attribution": [
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "lines_streets",
+              "places_osm"
+            ]
+          },
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.demarcation.org.za/",
+            "text": "Administrative boundaries: Municipal Demarcation Board, South Africa",
+            "source": "Municipal Demarcation Board",
+            "license": "MDB open data; attribute the Municipal Demarcation Board",
+            "layers": [
+              "polygons_adm",
+              "polygons_ward_mdb"
+            ]
+          },
+          {
+            "url": "https://www.geoboundaries.org/",
+            "text": "Boundaries via geoBoundaries (gbOpen), after OCHA ROSEA",
+            "source": "geoBoundaries",
+            "license": "CC BY 3.0 IGO",
+            "layers": [
+              "polygons_adm"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "no_cell.kind"
+      ]
     },
     "point_with_building": {
       "request": {
@@ -1269,9 +1508,9 @@
         },
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -1317,9 +1556,9 @@
             ]
           },
           {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
             "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
             "license": "CC BY 4.0",
             "layers": [
               "counts_buildings"
@@ -2109,9 +2348,9 @@
         },
         "attribution": [
           {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
             "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
             "license": "CC BY 4.0",
             "layers": [
               "counts_buildings"
@@ -2152,9 +2391,9 @@
         },
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -2162,9 +2401,9 @@
             ]
           },
           {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
             "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
             "license": "CC BY 4.0",
             "layers": [
               "counts_buildings"
@@ -2232,9 +2471,9 @@
         "generation": "stats-sa-2022",
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets"
@@ -2415,9 +2654,10 @@
       "response": {
         "error": {
           "code": "no_pack_for_country",
-          "message": "no pack for country IN; this deployment serves ZA",
+          "message": "no pack for country IN; this deployment serves SG, ZA",
           "country": "IN",
           "countries": [
+            "SG",
             "ZA"
           ]
         },
@@ -2437,9 +2677,10 @@
       "response": {
         "error": {
           "code": "no_pack_for_country",
-          "message": "no pack for country IN; this deployment serves ZA",
+          "message": "no pack for country IN; this deployment serves SG, ZA",
           "country": "IN",
           "countries": [
+            "SG",
             "ZA"
           ]
         },
@@ -2671,9 +2912,9 @@
         },
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -2681,9 +2922,9 @@
             ]
           },
           {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
             "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
             "license": "CC BY 4.0",
             "layers": [
               "counts_buildings"
@@ -2968,9 +3209,9 @@
         ],
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -2978,9 +3219,9 @@
             ]
           },
           {
-            "source": "Google Open Buildings",
-            "text": "© Google Open Buildings",
             "url": "https://sites.research.google/gr/open-buildings/",
+            "text": "© Google Open Buildings",
+            "source": "Google Open Buildings",
             "license": "CC BY 4.0",
             "layers": [
               "counts_buildings"
@@ -3238,9 +3479,9 @@
         ],
         "attribution": [
           {
-            "source": "OpenStreetMap contributors",
-            "text": "© OpenStreetMap contributors",
             "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
             "license": "Open Database License (ODbL) 1.0",
             "layers": [
               "lines_streets",
@@ -3360,7 +3601,7 @@
         "needs_host_key": true
       },
       "why": "The same shape from a pack whose official tiers differ: India fills one place level below ADM3, so this locality's parent chain is shorter than the South African one above. From the dev deployment, because India is not in production -- so a host that cannot reach that deployment should skip it and read `locality_search_za` instead. It stays after South Africa made it non-essential, for two reasons: the second-deployment mechanism has to keep running to keep working, and the mark is the COMMON case there and the uncommon case here -- 18,672 of the 34,424 localities in the India pack this generator reads carry it, against 2,134 of South Africa's 9,215 -- so a host sizing a gate on it from South Africa alone would be measuring the rarer half.",
-      "generated_from": "http://127.0.0.1:8099",
+      "generated_from": "http://172.23.20.91:8099",
       "generated_from_public": false,
       "response": [
         {
@@ -3460,11 +3701,11 @@
   "generated_elsewhere": [
     {
       "example": "locality_search_in",
-      "generated_from": "http://127.0.0.1:8099",
+      "generated_from": "http://172.23.20.91:8099",
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.35.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.36.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean rather than on the URL, which for a non-public deployment is a loopback address that means nothing from where you are reading it. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -3766,6 +4007,9 @@
     "nearby[].lng",
     "nearby[].meters",
     "nearby[].name",
+    "no_cell",
+    "no_cell.kind",
+    "no_cell.reason",
     "ok",
     "parent_ids",
     "place",
@@ -3868,11 +4112,9 @@
   ],
   "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. An empty list means the skip costs nothing.",
   "documented_properties_not_covered": [
-    "reason",
     "rejected"
   ],
   "_not_covered_why": {
-    "reason": "`rejected[].reason` cannot be covered while `rejected` is not -- same cause, listed separately because a host searching this list for one field should not have to know it is a child of the other.",
-    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of one country. No locality layer is in production at all today, and the first country to get one will still have a single vintage until its next extract. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. Earliest it can be covered: one extract after a locality layer goes public. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it."
+    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of one country. No locality layer is in production at all today, and the first country to get one will still have a single vintage until its next extract. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. Earliest it can be covered: one extract after a locality layer goes public. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
   }
 }
