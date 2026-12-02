@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.37.0
+  version: 0.37.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1327,8 +1327,15 @@ components:
         **Send it whenever the id did not come from a `ZA` response.** A Singapore subzone id asked
         for without it is not refused: `/v1/places/area/{area_id}` answers `200 {}`, and
         `/v1/places/street/{street_id}/geojson` answers an empty FeatureCollection **stamped with
-        South Africa's generation and credits**, which is a confident answer to a question nobody
-        asked. Both are measured, not hypothetical.
+        South Africa's generation** — the default country's, not the one the id belongs to — which is
+        a confident answer to a question nobody asked. Both are measured, not hypothetical.
+
+        **Its `attribution` is the default pack's too, and that matters less than it sounds:** for
+        streets both packs credit OpenStreetMap contributors under ODbL 1.0, so the identical credit
+        comes back either way and **no credit is misstated today**. A pack whose streets came from
+        another source would misstate one, which is why the generation stamp is still the thing to
+        avoid. `0.37.0` said "generation and credits" and was wrong about the second half; corrected
+        in `0.37.1` after checking the values rather than reasoning about them.
     west:
       in: query
       name: west
