@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.39.0
+  version: 0.39.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -213,8 +213,13 @@ paths:
                       our arithmetic on it.
 
                       `null` means **no layer in this pack declares a scale**, which is not a
-                      statement that the boundaries are accurate. South Africa, Singapore and
-                      Zimbabwe all answer `null` today. Treat `null` as "unknown", never as "fine".
+                      statement that the boundaries are accurate. **South Africa and Singapore
+                      both answer `null` today, and those are the two countries this deployment
+                      serves.** Zimbabwe cannot answer at all: that pack is loaded in development
+                      only, so asking for it returns `404` `no_pack_for_country`. India's is the
+                      only pack that declares a scale, and it is not in production either -- so on
+                      this deployment every answer is `null`. Treat `null` as "unknown", never as
+                      "fine". **Corrected in 0.39.1**, which said Zimbabwe answered `null`.
                     properties:
                       layer:
                         type: string
