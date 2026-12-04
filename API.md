@@ -88,8 +88,8 @@ Both `404`s assert no generation: `x-places-generation` is absent, and `no_pack_
 
 ```json
 { "error": { "code": "no_pack_for_country",
-             "message": "no pack for country IN; this deployment serves ZA",
-             "country": "IN", "countries": ["ZA"] },
+             "message": "no pack for country IN; this deployment serves SG, ZA",
+             "country": "IN", "countries": ["SG", "ZA"] },
   "generation": null }
 ```
 
@@ -108,9 +108,9 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 | ADM1 | `province` | `province` | geoBoundaries / MDB · SOI ABDB | Admin |
 | ADM2 | `district` | `district` | geoBoundaries / MDB · SOI ABDB | Admin |
 | ADM3 | `municipality` | `subdistrict` | geoBoundaries / MDB · SOI ABDB | Admin — **the same level, a different thing** |
-| ADM4 | `ward` | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider |
+| ADM4 | `ward` | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider. That pack is loaded in development only; this deployment serves South Africa and Singapore |
 | MP | `mainplace` | — *(none; see below)* | Stats SA Census 2011 | Place |
-| SP | `subplace` | `subplace` (a village) | Stats SA Census 2011 · SOI ABDB | **Harvest cell in South Africa, India and Singapore** — but not everywhere; see `cell_kind` below |
+| SP | `subplace` | `subplace` (a village) | Stats SA Census 2011 · SOI ABDB | **Harvest cell in South Africa and Singapore, the two countries this deployment serves** — India's pack declares it too but is not in production. Not every pack's floor; read `cell_kind` below |
 | GN | `geoname` | — | GeoNames (feature class P) | Label / search — **not** a harvest cell. Hits carry `capital_of`: `national`, `province`, `district`, `municipality` or `null` |
 | LOC | — | `locality` | OpenStreetMap (ODbL) | **Unofficial cell** — named by OSM, by no government. No polygon, so containment never reaches one and it never answers `/point`; reached by name. **South Africa's pack holds 9,215 of them since 29 October 2026**, 2,134 carrying `codes.same_name_as_parent`; a pack that holds none answers `200` with an empty array rather than `400`, so a fallback onto this tier can still be written and tested against a country that has no localities. A locality carries `lng`/`lat` and **no `bbox`**, and its identity is `codes.osm_type` plus `codes.osm_id`, never its name |
 | ST | `street` | — | OpenStreetMap (ODbL) | Label / search — **not** a harvest cell. One row per street per SP |
@@ -118,7 +118,7 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 
 `kind` query params accept either the code (`SP`) or the name (`subplace`). **An `adm` code resolves to whichever word that country's pack uses**, so `kind=ADM3` finds municipalities in South Africa and sub-districts in India without the caller knowing which. A literal word that the country does not use returns nothing rather than an error, the same as a bbox over the sea.
 
-**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country: `subplace` in South Africa, India and Singapore, **`ward` in Zimbabwe**, whose finest official tier is ADM3 and which has nothing below it from any provider. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
+**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country. **South Africa and Singapore both answer `subplace`, and those are the two countries this deployment serves.** India's pack declares `subplace` as well, and Zimbabwe's declares **`ward`** — its finest official tier is ADM3, with nothing below it from any provider — but neither pack is in production, so a call for either country is `404` `no_pack_for_country` and never a cell kind. **Corrected in `0.39.2`**, which named four countries as though each answered. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
 
 **Until `0.38.0` the default was the literal `subplace` and that was a wrong answer, not a missing one.** `/harvest` and `/geojson` asked without `kind` resolved to `subplace`, so for a pack whose cells are called something else they answered `200` with an empty list — which reads as an empty region rather than as a question that does not fit the pack. The default is now the pack's own floor. `kind=subplace` still works exactly as it did and is simply empty where there is no sub-place tier.
 
@@ -315,7 +315,7 @@ Pin this on the host, with the country. When it changes, refresh cached `area_id
 
 **`attribution` is this country's display duty** — the credits whose sources require acknowledgement, each with the wording that source has approved, and empty where no source asks for one. Build the licence screen from it at boot; see [Attribution is not optional](#attribution-is-not-optional).
 
-**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming: `subplace` for South Africa, India and Singapore, **`ward` for Zimbabwe**. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
+**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming. **South Africa and Singapore both answer `subplace`, and those are the two countries this deployment serves** — measured on 4 December 2026. India's pack declares `subplace` too and Zimbabwe's declares **`ward`**, and neither is in production, so neither is readable from here: `/v1/places/generations` lists what a deployment actually holds. **Corrected in `0.39.2`**, which listed all four countries without saying two of them answer `404`. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
 
 `null` means this deployment has no declaration for that country, which is **not** the same as the field being absent: a country can be configured and hold nothing. On `null`, send no `kind` and take the default. **Do not substitute `subplace`** — that is exactly what this API did until `0.38.0`, and it is why `/harvest` answered `200` with an empty list for a country whose cells are called something else.
 

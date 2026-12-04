@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.39.1
+  version: 0.39.2
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -27,8 +27,12 @@ info:
     claim about what is loaded.
     HARVEST CELLS ARE NOT ALWAYS SUBPLACES, and this line said they were until 0.38.0. Which
     `kind` a pack's harvest cells are is per country and is reported as `cell_kind` on
-    /v1/places/generation: `subplace` for South Africa, India and Singapore, `ward` for Zimbabwe,
-    whose finest official tier is ADM3 and which has nothing below it from any provider. Ask for
+    /v1/places/generation. **This deployment serves South Africa and Singapore, and both answer
+    `subplace`.** India's pack declares `subplace` as well and Zimbabwe's declares a `ward` --
+    whose finest official tier is ADM3, with nothing below it from any provider -- but neither
+    pack is in production, so a call naming either country is `404` `no_pack_for_country` rather
+    than any `cell_kind` at all. Read /v1/places/generations for what is held. **Corrected in
+    0.39.2**, which named four countries as though a host could read a cell kind for each. Ask for
     the role with `kind=cell` and you get whichever it is; the old literal `kind=subplace` still
     works and is simply empty for a country that has no sub-place tier. Omitting `kind` on
     /harvest and /geojson now takes the pack's own floor rather than the word `subplace`, which
@@ -174,9 +178,15 @@ paths:
                     example: subplace
                     description: |
                       Which `kind` this pack's harvest cells are. **New in 0.38.0.** Read it at
-                      boot instead of assuming: `subplace` for South Africa, India and Singapore,
-                      `ward` for Zimbabwe, whose finest official tier is ADM3 and which has
-                      nothing below it from any provider.
+                      boot instead of assuming.
+
+                      **South Africa and Singapore both answer `subplace`, and those are the two
+                      countries this deployment serves.** India's pack declares `subplace` too,
+                      and Zimbabwe's declares `ward` — its finest official tier is ADM3 and no
+                      provider publishes anything below it — but neither pack is in production,
+                      so neither answers this field at all: a call for either country is `404`
+                      `no_pack_for_country`. **Corrected in 0.39.2**, which listed all four as
+                      though a cell kind were readable for each.
 
                       **This is what makes `kind=cell` safe to rely on** — you can see what the
                       alias will give you rather than trusting it to mean what you hope.
@@ -1145,8 +1155,11 @@ paths:
           schema: { type: string, example: cell }
           description: |
             One layer, or `cell` for this pack's harvest-cell level whatever it is called.
-            **Omitted, you get the pack's own floor** — `subplace` for South Africa, India and
-            Singapore, `ward` for Zimbabwe. Until 0.38.0 the default was the literal `subplace`,
+            **Omitted, you get the pack's own floor** — `subplace` for South Africa and
+            Singapore, the two countries this deployment serves. India's pack declares `subplace`
+            and Zimbabwe's declares `ward`; neither is in production, so neither floor is
+            reachable here. **Corrected in 0.39.2.** Until 0.38.0 the default was the literal
+            `subplace`,
             so this endpoint answered `200` with an empty list for a pack whose cells are called
             anything else, which reads as an empty region rather than as a wrong question.
             Read `cell_kind` on /v1/places/generation to see which you will get.
