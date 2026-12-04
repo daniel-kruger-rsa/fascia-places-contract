@@ -108,15 +108,19 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 | ADM1 | `province` | `province` | geoBoundaries / MDB · SOI ABDB | Admin |
 | ADM2 | `district` | `district` | geoBoundaries / MDB · SOI ABDB | Admin |
 | ADM3 | `municipality` | `subdistrict` | geoBoundaries / MDB · SOI ABDB | Admin — **the same level, a different thing** |
-| ADM4 | `ward` | — | geoBoundaries / MDB | Admin |
+| ADM4 | `ward` | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider |
 | MP | `mainplace` | — *(none; see below)* | Stats SA Census 2011 | Place |
-| SP | `subplace` | `subplace` (a village) | Stats SA Census 2011 · SOI ABDB | **Harvest cell** |
+| SP | `subplace` | `subplace` (a village) | Stats SA Census 2011 · SOI ABDB | **Harvest cell in South Africa, India and Singapore** — but not everywhere; see `cell_kind` below |
 | GN | `geoname` | — | GeoNames (feature class P) | Label / search — **not** a harvest cell. Hits carry `capital_of`: `national`, `province`, `district`, `municipality` or `null` |
 | LOC | — | `locality` | OpenStreetMap (ODbL) | **Unofficial cell** — named by OSM, by no government. No polygon, so containment never reaches one and it never answers `/point`; reached by name. **South Africa's pack holds 9,215 of them since 29 October 2026**, 2,134 carrying `codes.same_name_as_parent`; a pack that holds none answers `200` with an empty array rather than `400`, so a fallback onto this tier can still be written and tested against a country that has no localities. A locality carries `lng`/`lat` and **no `bbox`**, and its identity is `codes.osm_type` plus `codes.osm_id`, never its name |
 | ST | `street` | — | OpenStreetMap (ODbL) | Label / search — **not** a harvest cell. One row per street per SP |
 
 
 `kind` query params accept either the code (`SP`) or the name (`subplace`). **An `adm` code resolves to whichever word that country's pack uses**, so `kind=ADM3` finds municipalities in South Africa and sub-districts in India without the caller knowing which. A literal word that the country does not use returns nothing rather than an error, the same as a bbox over the sea.
+
+**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country: `subplace` in South Africa, India and Singapore, **`ward` in Zimbabwe**, whose finest official tier is ADM3 and which has nothing below it from any provider. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
+
+**Until `0.38.0` the default was the literal `subplace` and that was a wrong answer, not a missing one.** `/harvest` and `/geojson` asked without `kind` resolved to `subplace`, so for a pack whose cells are called something else they answered `200` with an empty list — which reads as an empty region rather than as a question that does not fit the pack. The default is now the pack's own floor. `kind=subplace` still works exactly as it did and is simply empty where there is no sub-place tier.
 
 **A country may hold no cell at a level, and that is not a gap in the pack.** `ADM4`, `MP`, `GN`
 and `ST` are all absent from the India pack; `LOC` is absent from South Africa's. A layer a pack
@@ -301,6 +305,7 @@ Takes `country` (default: the deployment's default country).
 
 ```json
 { "country": "ZA", "generation": "mdb-zaf-2020", "loaded": true, "contract": "0.21.0",
+  "cell_kind": "subplace", "geometry_scale": null,
   "attribution": [ { "source": "Statistics South Africa", "statement": "…", "…": "…" } ] }
 ```
 
@@ -309,6 +314,30 @@ Pin this on the host, with the country. When it changes, refresh cached `area_id
 **`contract` is the version of [the published contract](https://github.com/daniel-kruger-rsa/fascia-places-contract) this deployment implements.** Compare it at boot against the version you vendored. Below your floor deserves its own failure reason — *the server is older than this app expects* — and never a sentence about geography: a rollback past your floor would otherwise serve you a contract you did not pin, with every call looking fine. It is also on every response that carries `x-places-generation`, as `x-places-contract`.
 
 **`attribution` is this country's display duty** — the credits whose sources require acknowledgement, each with the wording that source has approved, and empty where no source asks for one. Build the licence screen from it at boot; see [Attribution is not optional](#attribution-is-not-optional).
+
+**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming: `subplace` for South Africa, India and Singapore, **`ward` for Zimbabwe**. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
+
+`null` means this deployment has no declaration for that country, which is **not** the same as the field being absent: a country can be configured and hold nothing. On `null`, send no `kind` and take the default. **Do not substitute `subplace`** — that is exactly what this API did until `0.38.0`, and it is why `/harvest` answered `200` with an empty list for a country whose cells are called something else.
+
+**`geometry_scale` is at what map scale this pack's cell boundaries were drawn, as the custodian states it. New in `0.39.0`.** Read it at boot, for the same reason as `cell_kind`: an outline does not say how accurate it is, and sometimes the accuracy is of the same order as the cell.
+
+```json
+{ "country": "IN", "generation": "in-abdb-2025", "cell_kind": "subplace",
+  "geometry_scale": {
+    "layer": "polygons_soi_abdb",
+    "scale": "1:1000000",
+    "stated_by": "custodian",
+    "stated_on": "2026-12-02",
+    "superseded": { "scale": "1:50000", "accuracy_m": 12.5, "source": "…" } } }
+```
+
+**Why you want this.** Answering a letter about something else, Survey of India volunteered that the boundary layer behind the India pack is at **1:1,000,000**. A median cell in that pack is 4.81 km². The band of doubt such a ratio implies is a few hundred metres — so **more than half of a typical cell lies inside the uncertainty of its own edge, and roughly one cell in eight is smaller than that uncertainty altogether.** A `/point` answer against such a cell is less a wrong answer than a question the data cannot be asked. If you resolve coordinates to cells and act on the result, this is the field that tells you when not to.
+
+**No derived number is served.** The metres implied by a ratio depend on a map convention *you* choose: 0.25 mm of map gives ±250 m at 1:1,000,000, and the conventional 0.5 mm gives ±500 m. That choice is yours to defend, so you get the ratio the custodian stated rather than our arithmetic on it.
+
+**`superseded` carries figures the custodian published earlier and has since overridden** — for India, the ISO 19115 record's 1:50,000 and ±12.5 m. They travel along rather than being hidden, so that anyone comparing the two finds both. **Do not use them.** Where a custodian's answer and their own published metadata disagree, the answer governs.
+
+`null` means **no layer in this pack declares a scale**. It is not a statement that the boundaries are accurate. South Africa, Singapore and Zimbabwe all answer `null` today. Treat `null` as *unknown*, never as *fine*.
 
 **This is the capability probe, so read `loaded` with the generation.** A country that is configured but not yet ingested answers with its own generation — correctly — and holds nothing. A probe that treated a generation coming back as "ready" would un-hide every Places surface while every read returned empty: a flag that reports ready while nothing works, which is worse than no flag. `loaded: false` is the state to wait on. `GET /v1/places/generations` carries the same field per country, for a host that wants the whole picture.
 
@@ -684,7 +713,7 @@ Do not put thousands of UUIDs on a GET query string. If a server-side remainder 
 | Query | Required | Notes |
 |---|---|---|
 | `west` `south` `east` `north` | yes | bbox |
-| `kind` | no | default `subplace` |
+| `kind` | no | default: **this pack's harvest cell** (`cell_kind` on `/v1/places/generation`). Pass `cell` for the same thing explicitly. Was the literal `subplace` before `0.38.0` |
 | `covered` | no | comma-separated UUID `area_id`s, **at most 200** — more is `400`; non-UUIDs are `400` |
 | `summary` | no | `1` / `true` → counts only |
 | `country` | no | default `ZA` |
@@ -703,7 +732,7 @@ Zoom → kind ladder (host-enforced): ADM1/ADM2 at country zoom; SP only when cl
 
 | Query | Default |
 |---|---|
-| `kind` | `subplace` |
+| `kind` | **this pack's harvest cell** — `subplace` for ZA/IN/SG, `ward` for ZW. Pass `cell` for it explicitly. Was the literal `subplace` before `0.38.0` |
 | `west` `south` `east` `north` | **required** for `ward`, `mainplace`, `subplace` (`400` without). Optional for `province`, `district`, `municipality`, which may be fetched pack-wide. |
 | `limit` | 2500 (max 8000) |
 | `simplify` | 0.0006 degrees |

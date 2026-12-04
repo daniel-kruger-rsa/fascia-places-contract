@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.37.1
+  version: 0.39.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -25,7 +25,14 @@ info:
     about a hand-maintained claim, caught by re-measuring before sending a host the correction.
     A generation example elsewhere in this document is an example of the parameter, never a
     claim about what is loaded.
-    Harvest cells are subplaces. GeoNames are labels/search only.
+    HARVEST CELLS ARE NOT ALWAYS SUBPLACES, and this line said they were until 0.38.0. Which
+    `kind` a pack's harvest cells are is per country and is reported as `cell_kind` on
+    /v1/places/generation: `subplace` for South Africa, India and Singapore, `ward` for Zimbabwe,
+    whose finest official tier is ADM3 and which has nothing below it from any provider. Ask for
+    the role with `kind=cell` and you get whichever it is; the old literal `kind=subplace` still
+    works and is simply empty for a country that has no sub-place tier. Omitting `kind` on
+    /harvest and /geojson now takes the pack's own floor rather than the word `subplace`, which
+    is the one behaviour change in 0.38.0. GeoNames are labels/search only.
     Levels are compared with `adm` (ADM1..ADM4, MP, SP, LOC), never with `kind`. A `kind` is the
     word a source uses for a level, and it differs by country: South Africa's ADM3 is a
     municipality, India's is a subdistrict. A `kind=` parameter accepts either, and an adm
@@ -161,6 +168,87 @@ paths:
                       bare JSON array and have nowhere to carry a credit at all.
                     items:
                       $ref: "#/components/schemas/Attribution"
+                  cell_kind:
+                    type: string
+                    nullable: true
+                    example: subplace
+                    description: |
+                      Which `kind` this pack's harvest cells are. **New in 0.38.0.** Read it at
+                      boot instead of assuming: `subplace` for South Africa, India and Singapore,
+                      `ward` for Zimbabwe, whose finest official tier is ADM3 and which has
+                      nothing below it from any provider.
+
+                      **This is what makes `kind=cell` safe to rely on** — you can see what the
+                      alias will give you rather than trusting it to mean what you hope.
+
+                      `null` means this deployment has no declaration for the country, which is
+                      not the same as absent. A country can be configured and hold no cells. On
+                      `null`, pass no `kind` and take the default. **Do not substitute
+                      `subplace`** — that is exactly what this API did until 0.38.0, and it is why
+                      /harvest answered `200` with an empty list for Zimbabwe instead of saying
+                      the question did not fit the pack.
+                  geometry_scale:
+                    type: object
+                    nullable: true
+                    description: |
+                      At what map scale this pack's cell boundaries were drawn, as the custodian
+                      states it. **New in 0.39.0.** Read it at boot, for the same reason as
+                      `cell_kind`: an outline does not say how accurate it is, and the accuracy is
+                      sometimes of the same order as the cell.
+
+                      **Why this exists.** Answering a letter about something else, Survey of India
+                      volunteered that the boundary layer behind the Indian pack is at
+                      **1:1,000,000**. A median cell in that pack is 4.81 km². The band of doubt a
+                      ratio like that implies is a few hundred metres, so more than half of a
+                      typical cell lies inside the uncertainty of its own edge, and roughly one
+                      cell in eight is smaller than that uncertainty. A point query against such a
+                      cell is not so much wrong as a question the data cannot answer. **A host
+                      resolving coordinates to cells needs to know that before it believes an
+                      answer**, and until 0.39.0 nothing told it.
+
+                      **No derived number is served here.** The uncertainty in metres implied by a
+                      ratio depends on a map convention you choose — 0.25 mm of map gives ±250 m at
+                      1:1,000,000, the conventional 0.5 mm gives ±500 m. That choice is the
+                      reader's to defend, so you are handed the ratio the custodian stated and not
+                      our arithmetic on it.
+
+                      `null` means **no layer in this pack declares a scale**, which is not a
+                      statement that the boundaries are accurate. South Africa, Singapore and
+                      Zimbabwe all answer `null` today. Treat `null` as "unknown", never as "fine".
+                    properties:
+                      layer:
+                        type: string
+                        example: polygons_soi_abdb
+                        description: Which provenance layer the scale describes.
+                      scale:
+                        type: string
+                        example: "1:1000000"
+                        description: |
+                          The ratio, as the custodian stated it. Operative: where a custodian's
+                          answer and their own published metadata disagree, the answer governs.
+                      stated_by:
+                        type: string
+                        example: custodian
+                        description: |
+                          Who stated it. Only `custodian` appears today, and the field exists so
+                          that an unattributed number can never be mistaken for a sourced one — a
+                          scale recorded with nobody's name on it is not served at all.
+                      stated_on:
+                        type: string
+                        format: date
+                        example: "2026-12-02"
+                        description: The date the custodian stated it, where known.
+                      superseded:
+                        type: object
+                        description: |
+                          Figures the custodian published earlier and has since overridden, carried
+                          along rather than hidden so that anyone comparing the two finds both.
+                          **Do not use these.** For India this is the ISO 19115 record's 1:50,000
+                          and ±12.5 m, which their December statement superseded.
+                        properties:
+                          scale: { type: string, example: "1:50000" }
+                          accuracy_m: { type: number, example: 12.5 }
+                          source: { type: string }
         "400": { $ref: "#/components/responses/BadRequest" }
         "404": { $ref: "#/components/responses/NoPackForCountry" }
 
@@ -1049,7 +1137,14 @@ paths:
         - $ref: "#/components/parameters/north"
         - in: query
           name: kind
-          schema: { type: string, default: subplace }
+          schema: { type: string, example: cell }
+          description: |
+            One layer, or `cell` for this pack's harvest-cell level whatever it is called.
+            **Omitted, you get the pack's own floor** — `subplace` for South Africa, India and
+            Singapore, `ward` for Zimbabwe. Until 0.38.0 the default was the literal `subplace`,
+            so this endpoint answered `200` with an empty list for a pack whose cells are called
+            anything else, which reads as an empty region rather than as a wrong question.
+            Read `cell_kind` on /v1/places/generation to see which you will get.
         - in: query
           name: covered
           schema: { type: string }
@@ -1084,7 +1179,11 @@ paths:
       parameters:
         - in: query
           name: kind
-          schema: { type: string, default: subplace }
+          schema: { type: string, example: cell }
+          description: |
+            One layer, or `cell` for this pack's harvest-cell level whatever it is called.
+            Omitted, you get the pack's own floor rather than the literal `subplace` — see
+            /harvest and `cell_kind` on /v1/places/generation. **New in 0.38.0.**
         - $ref: "#/components/parameters/westOpt"
         - $ref: "#/components/parameters/southOpt"
         - $ref: "#/components/parameters/eastOpt"
