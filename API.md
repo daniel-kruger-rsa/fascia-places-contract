@@ -178,6 +178,7 @@ https://raw.githubusercontent.com/daniel-kruger-rsa/fascia-places-contract/<tag>
 | **Carries the contract version** in `contract` | Drift between the tag you pinned and the version we serve becomes a signal rather than something noticed later |
 | Lists **`key_paths_covered`** | Every key path across every example, flattened, so the assertion can be a set comparison instead of a tree walk |
 | Says what it **does not** cover | An optional field only appears when the data warrants it, so coverage is a property of the calls in the file. A field no example exercises is one this cannot protect, and that is stated rather than left to be discovered |
+| Says what a **skip** costs, and what that cannot tell you | Every example lists `key_paths_unique_to_this_example`, the key paths it and no other produces, so a gate can print what it just stopped testing beside the reason. **An empty list means nothing is lost by skipping that example ALONE -- not that the skip is free:** a path two examples produce is unique to neither and sits on neither list. Most paths here have more than one producer, and the file publishes both counts. To price a SET of skips, assert against the paths of the examples you KEEP |
 
 **Point it at your deployed component, not your source.** This is the whole of the incident above:
 source was correct for three days while the thing serving members was not, and every check either
