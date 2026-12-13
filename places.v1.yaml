@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.39.3
+  version: 0.40.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -49,8 +49,10 @@ info:
     an inference. Every level is listed for every country, so the presence of an entry says
     nothing; `held` is the boolean. Until 0.34.0 the only signal was whether an entry carried a
     `vintage`, which worked for South Africa and inverted for India, whose pack recorded no
-    vintages at all: all ten levels came back bare and five of them held 79,082 cells. An empty
-    array is not the test either -- a name search over a level a country does fill returns an
+    vintages at all: all ten levels came back bare and five of them held 79,082 cells. There were
+    ten levels then; there are THIRTEEN from 0.40.0, which added `state`, `county` and `tract` for
+    the United States. The sentence keeps its own figure because it records what a host saw on
+    4 November 2026. An empty array is not the test either -- a name search over a level a country does fill returns an
     empty array whenever nothing matches the string.
 
     This paragraph said "LOC from South Africa's" until 0.34.0, and that stopped being true on
@@ -66,6 +68,12 @@ info:
     MAIN place hangs, and its median area is larger than one. Logic of the form "register at
     MP, SP is too fine" inverts between the two packs, because in India MP is empty and SP
     is the settlement.
+
+    AND SP WILL HANG OFF THREE DIFFERENT PARENTS once the United States pack lands, which is
+    wider than the two-pack spread above rather than an instance of it: a `mainplace` in South
+    Africa, ADM3 in India, and ADM2 -- a county -- in the United States, higher than either.
+    The code still means the same thing in all three, which is the point of it; what differs is
+    how far below the top of the stack that floor sits. The table in API.md carries the figures.
 
     Every response carries the header x-places-generation, except the two that assert no
     generation because none applies: a 404 for a country with no pack, and a 404 for a path that
@@ -264,6 +272,160 @@ paths:
                           scale: { type: string, example: "1:50000" }
                           accuracy_m: { type: number, example: 12.5 }
                           source: { type: string }
+                  boundary_provenance:
+                    type: array
+                    description: |
+                      Who determines each layer's boundaries, and where this pack obtained its
+                      copy of them. One entry per layer that records all three. **New in 0.40.0.**
+
+                      **AN EMPTY ARRAY MEANS "NOT RECORDED YET" AND NEVER MEANS "STRAIGHT FROM THE
+                      CUSTODIAN".** These values are written when a pack is loaded, and a pack
+                      loaded before `0.40.0` carries none of them until it is brought up to date.
+                      South Africa and Singapore were brought up to date on 13 December 2026 and
+                      answer three entries and one; a pack added later may answer `[]` for a
+                      while, and that is the case this paragraph is for. A single layer is left
+                      out on the same principle: a layer recording only part of a chain is omitted
+                      rather than served half-answered, because a missing `obtained_from` reads as
+                      directness. **Treat an absence as a question unanswered on the wire, not as
+                      an answer.**
+
+                      **WHY THIS IS NOT A DUPLICATE OF `attribution`.** That array is the display
+                      duty: it names who you must credit, it is not ordered by authority, and it
+                      does not claim to be. South Africa's `polygons_adm` credits two bodies
+                      because CC BY requires crediting the licensor — and nothing in it tells you
+                      that the first, the Municipal Demarcation Board, determines those boundaries
+                      under its own Act and publishes ward determinations in Provincial Gazettes,
+                      while the second republishes a copy and disclaims that the copy is valid.
+
+                      **`from_determining_body: false` DOES NOT MEAN THE DATA IS WRONG.** It means
+                      the copy served here is not the determining body's own record of it, so
+                      **where the two differ, theirs governs.** That is not hypothetical: the South
+                      African administrative copy holds 4,392 wards where the Board published
+                      4,468.
+
+                      **What this field does NOT say**, and will not: whether a layer is a legal
+                      boundary. Custodians differ on that question and most do not answer it — the
+                      U.S. Census Bureau states its cells are not a determination of jurisdictional
+                      authority, South Africa's Board states the opposite about its own, and three
+                      others say nothing of the kind. Those are their positions to state, not ours
+                      to infer, and the same discipline keeps `geometry_scale` serving a stated
+                      ratio rather than our arithmetic on it. **Every value here is instead a fact
+                      about this service's own pipeline:** who publishes the determination, and how
+                      many hands our copy passed through.
+
+                      **Always present, always an array.** `[]` means no layer of this pack records
+                      a chain, which is a statement you can act on; a field that vanished would
+                      leave you unable to tell that from a deployment that does not know the
+                      question.
+
+                      **A PARTIAL CHAIN IS NOT SERVED AT ALL.** A layer naming the determining body
+                      and not the route is left out entirely, because a missing `obtained_from`
+                      reads as "straight from the custodian" — the one wrong answer this field
+                      exists to prevent. The flag is strictly boolean: a quoted `"false"` is
+                      ignored rather than read as true.
+                    items:
+                      type: object
+                      properties:
+                        layer:
+                          type: string
+                          example: polygons_adm
+                          description: Which provenance layer the chain is about.
+                        determined_by:
+                          type: string
+                          example: Municipal Demarcation Board
+                          description: |
+                            The body that determines these boundaries, in its own name. Not
+                            necessarily the body you obtained them from, and not necessarily the
+                            first entry in `attribution`.
+                        obtained_from:
+                          type: string
+                          example: geoBoundaries gbOpen ZAF simplified, by way of OCHA ROSEA
+                          description: |
+                            Where this pack's copy actually came from, naming every hand it passed
+                            through that we know of.
+                        from_determining_body:
+                          type: boolean
+                          description: |
+                            Whether `obtained_from` IS the body in `determined_by`, or its own
+                            publishing channel. `false` says a copy stands between them.
+                      required: [layer, determined_by, obtained_from, from_determining_body]
+                  no_rights_claimed:
+                    type: array
+                    description: |
+                      Layers of this pack whose custodian states that **no rights are claimed** in
+                      the material — one entry per layer, each carrying the statement, who made it,
+                      when, and where it was read. **New in 0.40.0.**
+
+                      **Read it beside `attribution`, because `attribution` cannot say this.** That
+                      array is the display duty, built from layers that record a credit, so a layer
+                      with no rights holder contributes nothing to it. That is correct and it is
+                      also unreadable: a gap in the duty looks identical whether nothing is owed or
+                      nobody recorded what is. One of those means your licence screen is complete
+                      and the other means it is wrong.
+
+                      **Always present, always an array.** `[]` means this pack claims no such
+                      layer, which is a statement you can act on; a field that vanished when there
+                      was nothing to say would leave you unable to tell that from a deployment
+                      that does not know the question.
+
+                      **What it does NOT say.** It does not say "public domain", and neither does
+                      the pack behind it. Whether a work is free of copyright is a question that
+                      has different answers in different jurisdictions — 17 U.S.C. 105 is about
+                      United States copyright and nothing else — and that is not ours to answer on
+                      a custodian's behalf. You are handed who said what, when, and where you can
+                      read it yourself. **The legal conclusion is yours to draw.**
+
+                      **An unattributed claim is not served at all.** A layer recording the
+                      statement with nobody named as having made it is left out of this array
+                      rather than published with blanks, the same rule `geometry_scale` applies to
+                      a bare `scale`. The reason is identical: a figure or a claim with nobody's
+                      name on it is ours, and publishing it under a custodian's field name makes it
+                      look like theirs.
+
+                      **A LAYER MAY APPEAR HERE AND STILL OWE YOU A CREDIT, and the first real
+                      source read on this question does exactly that.** The U.S. Census Bureau
+                      states, in the metadata inside every TIGER/Line shapefile, that the products
+                      are *not copyrighted* and that *acknowledgement must be given to the U.S.
+                      Census Bureau as the source* — both halves, in one sentence. So a layer can
+                      be listed in this array and also contribute a credit to `attribution`, and
+                      that is not a contradiction: an acknowledgement can be asked for without a
+                      copyright behind it. **Render both.** This array is not a licence and not an
+                      exemption; it is a record of what a custodian said about their own material.
+
+                      **Why it arrived with no data behind it.** Nothing in production or
+                      development populates this today; every pack served has a rights holder
+                      behind every layer. It exists because the first pack that will not is being
+                      built — census.gov carries no copyright, licence or reuse statement for the
+                      TIGER/Line downloads on any page, and the statement quoted above was found
+                      inside the data product rather than on the site — and the alternative was
+                      discovering the gap with a pack loaded and a host's licence screen already
+                      built.
+                    items:
+                      type: object
+                      properties:
+                        layer:
+                          type: string
+                          example: polygons_tiger
+                          description: Which provenance layer the statement is about.
+                        stated:
+                          type: string
+                          description: |
+                            The custodian's own words. Never a flag, and never our paraphrase: a
+                            pack recording a bare `true` here is ignored by the reader.
+                        stated_by:
+                          type: string
+                          description: Who made the statement.
+                        stated_on:
+                          type: string
+                          format: date
+                          example: "2026-12-16"
+                          description: |
+                            The date they made it. A custodian's position can change — Survey of
+                            India superseded their own stated map scale within weeks — so this is
+                            what makes the claim checkable later.
+                        url:
+                          type: string
+                          description: Where it was read, so you can read it yourself.
         "400": { $ref: "#/components/responses/BadRequest" }
         "404": { $ref: "#/components/responses/NoPackForCountry" }
 
@@ -531,7 +693,7 @@ paths:
         - $ref: "#/components/parameters/generation"
       responses:
         "200":
-          description: All ten levels, each with `held`, and with its vintage where the pack records one
+          description: All thirteen levels, each with `held`, and with its vintage where the pack records one
           content:
             application/json:
               schema:
@@ -553,17 +715,27 @@ paths:
                             Whether this pack holds any cell at this level. **New in 0.34.0.**
                             Always present, on every entry, for every country.
 
-                            **This list is the whole vocabulary, not the pack.** All ten levels
-                            are returned for every country, so an entry existing tells you
+                            **This list is the whole vocabulary, not the pack.** All thirteen
+                            levels are returned for every country, so an entry existing tells you
                             nothing — `held` is the answer. A level with `held: false` answers
                             `200` with an empty array on the endpoints that draw it.
+
+                            **The count moved from ten to thirteen in 0.40.0** and this is the
+                            field that makes that safe: `state`, `county` and `tract` arrived for
+                            a United States pack, and every country that is not the United States
+                            gets them with `held: false`. If you obeyed the paragraph above and
+                            read `held`, nothing changes for you. If you counted the entries, or
+                            kept a list of the levels you know, that breaks here — which is what
+                            this field was released to prevent in 0.34.0.
 
                             **Do not infer this from `vintage` any more, and do not infer it
                             from an empty array.** Before this field the only signal was whether
                             an entry carried a `vintage`, which is correct for South Africa —
-                            nine of ten levels carry one — and inverted for India, whose pack
-                            recorded no vintages at all: all ten levels came back bare while
-                            five of them held 79,082 cells. A check built against one country
+                            nine of the ten levels there then were carried one — and inverted for
+                            India, whose pack recorded no vintages at all: all ten came back bare
+                            while five of them held 79,082 cells. Both figures are as of
+                            4 November 2026, when there were ten; they are left as measured
+                            rather than restated against thirteen. A check built against one country
                             and reused for the other reported every Indian level absent. An
                             empty array is no better: a name search over a level a country does
                             fill returns an empty array whenever nothing matches the string.
@@ -1192,8 +1364,12 @@ paths:
       tags: [overlay]
       summary: Viewport polygons for one layer
       description: |
-        Bbox is required for ward, mainplace and subplace (400 without). Province, district and
-        municipality may be fetched pack-wide. Feature properties carry area_id, name, kind, adm, generation.
+        Bbox is required for ward, mainplace, subplace and tract (400 without). Province, state,
+        district, county and municipality may be fetched pack-wide — though `limit` caps at 8,000
+        and defaults to 2,500, so a level with more cells than that is truncated rather than
+        refused: 4,392 South African wards and 3,143 United States counties both exceed the
+        default. `tract` is on the required list because 84,414 of them cover the United States,
+        which no `limit` this endpoint accepts could return. Feature properties carry area_id, name, kind, adm, generation.
       parameters:
         - in: query
           name: kind
@@ -1513,21 +1689,35 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, district, municipality, subdistrict, ward, mainplace, subplace, locality]
+          enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
           description: |
             The word the source itself uses, which differs by country at the same level:
             South Africa's ADM3 is a `municipality`, India's is a `subdistrict` (a taluk,
             tehsil or mandal), and the two are nothing alike as things. **Branch on `adm`,
             not on `kind`** — adm is the comparable level, kind is local vocabulary and the
-            list grows as countries are added.
+            list grows as countries are added. **It grew in 0.40.0**: `state` at ADM1,
+            `county` at ADM2 and `tract` at `SP`, for a United States pack. The enum above
+            is the whole vocabulary, not one country's; a word a pack does not use simply
+            never appears in its rows.
 
             **And `adm` being comparable does not make the tiers equivalent.** `SP` is the
             finest official cell a country publishes, not "a subdivision of a settlement".
             South Africa fills two levels below ADM3 — `mainplace`, then `subplace` inside
             it — and India fills one, the revenue village, which is therefore `SP`. An
             Indian `subplace` hangs directly off ADM3, where a South African *main* place
-            hangs, and is larger than one by median area. Read `/v1/places/layers` for what
-            a country holds; `MP` is empty for India and `LOC` for South Africa.
+            hangs, and is larger than one by median area. A United States `tract` will hang
+            off ADM2, a county, which is higher than either. Read `/v1/places/layers` for
+            what a country holds.
+
+            **A CORRECTION, and it is older than this release.** This paragraph ended
+            "`MP` is empty for India and `LOC` for South Africa" from 0.27.0 until 0.40.0.
+            The second half stopped being true on 29 October 2026, when South Africa began
+            serving 9,215 localities. `0.34.0` announced that correction and made it in the
+            `info.description` copy of this sentence while this one, in the schema, kept the
+            false clause — so a host reading the field's own documentation was told the
+            opposite of a host reading the preamble. `MP` being empty for India is still
+            true and is better read off `/v1/places/layers` than off this line, which is why
+            the examples are gone rather than updated.
         country: { type: string, example: ZA }
         codes: { type: object }
         parent_ids:
@@ -1567,7 +1757,7 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, district, municipality, subdistrict, ward, mainplace, subplace, locality]
+          enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
         adm: { type: string, example: SP }
         country: { type: string, example: ZA }
         generation: { type: string }
