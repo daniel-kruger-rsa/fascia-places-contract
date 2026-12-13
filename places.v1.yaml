@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.40.0
+  version: 0.40.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -312,6 +312,24 @@ paths:
                       ratio rather than our arithmetic on it. **Every value here is instead a fact
                       about this service's own pipeline:** who publishes the determination, and how
                       many hands our copy passed through.
+
+                      **NOR DOES IT SAY WHICH EDITION OR VINTAGE A LAYER IS, and `obtained_from`
+                      is not a dateline.** It describes the route this pack's copy travelled, and
+                      a route may name a release or a supply date because that is how the route is
+                      identified -- "the mirror of the Census 2011 release", "supplied 29 September
+                      2026". Neither is a claim about what the cells are of. **The edition is
+                      `attribution` to state and `vintage` to date**; where this field and those
+                      appear to disagree, those are the answer and this one is wrong.
+
+                      **We published exactly that disagreement.** From about 11:20 to 12:57 SAST
+                      on 13 December 2026, South Africa's `places_census` entry named a third
+                      party's mirror of the Census 2011 release, with `from_determining_body:
+                      false`, for cells that are the Census 2022 placenames Stats SA supplied to us
+                      direct. The same response's `attribution` said 2022 throughout, correctly. A
+                      host read the two against each other within hours and asked which was true;
+                      `attribution` was. `0.40.1` corrects the served value and the published
+                      example. **If you stored a boundary chain for South Africa on 13 December
+                      2026, re-read it.**
 
                       **Always present, always an array.** `[]` means no layer of this pack records
                       a chain, which is a statement you can act on; a field that vanished would
