@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.40.1",
+  "contract": "0.41.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -16,7 +16,7 @@
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.40.1",
+        "contract": "0.41.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -122,7 +122,7 @@
         "generations": [
           {
             "generation": "stats-sa-2022",
-            "loaded_at": "2026-10-27T08:38:16.348Z",
+            "loaded_at": "2026-12-13T12:59:23.746Z",
             "layers": [
               "counts_buildings",
               "coverage",
@@ -180,7 +180,7 @@
             "generations": [
               {
                 "generation": "stats-sa-2022",
-                "loaded_at": "2026-10-27T08:38:16.348Z",
+                "loaded_at": "2026-12-13T12:59:23.746Z",
                 "layers": [
                   "counts_buildings",
                   "coverage",
@@ -585,7 +585,7 @@
       "generated_from_public": true,
       "response": {
         "ok": true,
-        "build": "146473b44b08"
+        "build": "37e4bd4b3d6e"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -2961,6 +2961,8 @@
           "crowding_10m": 0.53,
           "building_candidates": 2,
           "area_km2": 0.6,
+          "area_m2": 592580,
+          "perimeter_m": 4368,
           "land_class": "urban",
           "centroid": {
             "lng": 28.245887,
@@ -3030,6 +3032,7 @@
       "key_paths_unique_to_this_example": [
         "stats",
         "stats.area_km2",
+        "stats.area_m2",
         "stats.building_candidates",
         "stats.buildings",
         "stats.centroid",
@@ -3038,6 +3041,7 @@
         "stats.crowding_10m",
         "stats.land_class",
         "stats.named_road_km",
+        "stats.perimeter_m",
         "stats.road_km"
       ]
     },
@@ -3221,6 +3225,8 @@
                   "crowding_10m": 0.48,
                   "building_candidates": 2,
                   "area_km2": 7.6,
+                  "area_m2": 7566762,
+                  "perimeter_m": 13248,
                   "land_class": "urban",
                   "centroid": {
                     "lng": 30.167602,
@@ -3347,6 +3353,7 @@
         "features[].properties.stats.intersects.streets_with_length_inside",
         "features[].properties.stats.within",
         "features[].properties.stats.within.area_km2",
+        "features[].properties.stats.within.area_m2",
         "features[].properties.stats.within.building_candidates",
         "features[].properties.stats.within.buildings",
         "features[].properties.stats.within.centroid",
@@ -3355,6 +3362,7 @@
         "features[].properties.stats.within.crowding_10m",
         "features[].properties.stats.within.land_class",
         "features[].properties.stats.within.named_road_km",
+        "features[].properties.stats.within.perimeter_m",
         "features[].properties.stats.within.road_km",
         "features[].properties.streets",
         "features[].properties.streets.basis",
@@ -3739,7 +3747,7 @@
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.40.1",
+        "contract": "0.41.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -3846,7 +3854,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.40.1, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.41.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -3964,6 +3972,7 @@
     "features[].properties.stats.intersects.streets_with_length_inside",
     "features[].properties.stats.within",
     "features[].properties.stats.within.area_km2",
+    "features[].properties.stats.within.area_m2",
     "features[].properties.stats.within.building_candidates",
     "features[].properties.stats.within.buildings",
     "features[].properties.stats.within.centroid",
@@ -3972,6 +3981,7 @@
     "features[].properties.stats.within.crowding_10m",
     "features[].properties.stats.within.land_class",
     "features[].properties.stats.within.named_road_km",
+    "features[].properties.stats.within.perimeter_m",
     "features[].properties.stats.within.road_km",
     "features[].properties.streets",
     "features[].properties.streets.basis",
@@ -4228,6 +4238,7 @@
     "stack[].parent_ids",
     "stats",
     "stats.area_km2",
+    "stats.area_m2",
     "stats.building_candidates",
     "stats.buildings",
     "stats.centroid",
@@ -4236,6 +4247,7 @@
     "stats.crowding_10m",
     "stats.land_class",
     "stats.named_road_km",
+    "stats.perimeter_m",
     "stats.road_km",
     "street",
     "street.highway",
@@ -4269,7 +4281,7 @@
     "uncovered_totals.named_road_km",
     "uncovered_totals.road_km"
   ],
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 420 key paths in this file, 183 have exactly one producer and are attributable this way; the other 237 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 424 key paths in this file, 187 have exactly one producer and are attributable this way; the other 237 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "by_parent",
     "by_parent_km2",

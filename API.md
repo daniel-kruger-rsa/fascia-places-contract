@@ -149,7 +149,13 @@ code:
 | ZA `mainplace` | 13,698 | 3.23 | `municipality` (ADM3) |
 | ZA `subplace` | 24,743 | 1.93 | `mainplace` |
 | IN `subplace` (a village) | 44,262 | 4.81 | `subdistrict` (ADM3) |
-| US `tract` | 84,414 | not measured | `county` (ADM2) |
+| US `tract` | 84,414 | 4.52 | `county` (ADM2) |
+
+**A UNITED STATES TRACT AND AN INDIAN VILLAGE ARE THE SAME SIZE**, 4.52 km² against 4.81, and
+there is no United States data behind that row — `country=US` answers `404`. It is here because the
+pair is the useful thing to know: the two packs put a cell of almost identical area behind very
+different drawings, and `geometry_scale` below is the field that tells them apart. **Cell size and
+boundary confidence are independent, and only one of them is in this table.**
 
 A village hangs **directly off ADM3**, which is where a South African *main* place hangs, and by
 median area it is larger than one. If your logic is "register at `MP`, `SP` is too fine", that
@@ -349,6 +355,27 @@ Pin this on the host, with the country. When it changes, refresh cached `area_id
 **Why you want this.** Answering a letter about something else, Survey of India volunteered that the boundary layer behind the India pack is at **1:1,000,000**. A median cell in that pack is 4.81 km². The band of doubt such a ratio implies is a few hundred metres — so **more than half of a typical cell lies inside the uncertainty of its own edge, and roughly one cell in eight is smaller than that uncertainty altogether.** A `/point` answer against such a cell is less a wrong answer than a question the data cannot be asked. If you resolve coordinates to cells and act on the result, this is the field that tells you when not to.
 
 **No derived number is served.** The metres implied by a ratio depend on a map convention *you* choose: 0.25 mm of map gives ±250 m at 1:1,000,000, and the conventional 0.5 mm gives ±500 m. That choice is yours to defend, so you get the ratio the custodian stated rather than our arithmetic on it.
+
+### And from `0.41.0`, the per-cell half of that question
+
+**`geometry_scale` tells you a pack may not be answerable. `perimeter_m` tells you whether the cell you actually got is.** It is on `/v1/places/area/{id}` beside `area_m2`, and the two together give you the formula:
+
+```
+share = min(1, perimeter_m * w / area_m2)
+```
+
+the fraction of that cell lying inside a band `w` metres wide either side of its own boundary. Exact for a thin strip, pessimistic for a compact one, which is the direction to err in. **Measured through this API on two cells of one Indian pack:**
+
+| cell | `area_m2` | `perimeter_m` | share at ±250 m |
+|---|---:|---:|---:|
+| Pune (M Corp) | 510,884,370 | 171,710 | **8.4%** — a cell you can act on |
+| Pachambe Punarvasan Khershet (N.V.) | 7,120 | 335 | **100%** — a cell smaller than the doubt about its own edge |
+
+**That is the whole point: one pack, one stated scale, and two cells on opposite sides of usable.** Before this field a host could only refuse the country or trust all of it.
+
+**Use `area_m2` and never `area_km2` as the denominator.** `area_km2` is rounded to 0.1 for reading, which is 100,000 m² of granularity — the second cell above serves `area_km2: 0`. The first version of this change published the formula over `area_km2`, and the cells it exists to flag are exactly the ones that make it divide by zero.
+
+**`w` is yours and it comes from `geometry_scale`, read once at boot.** Where `geometry_scale` is `null` — **South Africa and Singapore, both of them, today** — no custodian has stated a scale, nothing is known about positional accuracy in either direction, and **you do not have a band.** Do not borrow India's. Run 250 m over South Africa's 24,743 sub-places and the median share comes out at **92.5%** with 11,139 cells swallowed whole, entirely because they are small (median 1.93 km²) and not because anyone has suggested their boundaries are uncertain by 250 m. The smaller cells always look worse on a band that was never theirs.
 
 **`superseded` carries figures the custodian published earlier and has since overridden** — for India, the ISO 19115 record's 1:50,000 and ±12.5 m. They travel along rather than being hidden, so that anyone comparing the two finds both. **Do not use them.** Where a custodian's answer and their own published metadata disagree, the answer governs.
 

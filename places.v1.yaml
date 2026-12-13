@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.40.1
+  version: 0.41.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2019,7 +2019,66 @@ components:
         road_km: { type: number, nullable: true, description: "All street-like OSM ways in the cell, named or not" }
         named_road_km: { type: number, nullable: true }
         buildings: { type: integer, nullable: true, description: "Google Open Buildings structures whose centroid falls in the cell" }
-        area_km2: { type: number, nullable: true }
+        area_km2:
+          type: number
+          nullable: true
+          description: |
+            This cell's area in square kilometres, **rounded to 0.1 for reading**, which it has
+            been since the field existed. **DO NOT USE IT AS A DENOMINATOR.** 0.1 km2 is 100,000
+            m2 of granularity: India's smallest village is 0.007 km2 and this field serves it as
+            `0`. Use `area_m2` for any arithmetic.
+        area_m2:
+          type: integer
+          nullable: true
+          example: 510900000
+          description: |
+            The same area, in square metres, **not rounded for display**. **New in 0.41.0**, and
+            it exists so that `perimeter_m` has a denominator that survives a small cell -- see
+            that field for what the pair is for. `null` exactly where `area_km2` is `null`.
+        perimeter_m:
+          type: integer
+          nullable: true
+          example: 10638
+          description: |
+            This cell's boundary length in metres, on the WGS84 spheroid, rounded to the metre.
+            **New in 0.41.0.**
+
+            **IT IS HERE TO BE DIVIDED INTO, and it answers "can this cell be asked a
+            containment question at all".** Given a band of doubt `w` metres wide either side of
+            the boundary, the share of the cell lying inside the uncertainty of its own edge is
+
+                share = min(1, perimeter_m * w / area_m2)
+
+            Exact for a thin strip, pessimistic for a compact one, which is the direction to err
+            in. Where that share approaches 1 the cell is smaller than the uncertainty of its own
+            outline, and a `/v1/places/point` answer against it is less a wrong answer than a
+            question the data cannot be asked.
+
+            **`w` IS NOT IN THIS OBJECT AND MUST NOT BE GUESSED. Read it from `geometry_scale` on
+            `/v1/places/generation`, once at boot.** The band is a property of the pack -- of what
+            its custodian has said about how the boundaries were drawn -- and the exposure is a
+            property of the cell. Only the second one is per-cell, which is why only the second
+            one is here.
+
+            **AND WHERE `geometry_scale` IS `null`, THERE IS NO BAND AND YOU DO NOT HAVE ONE.**
+            South Africa and Singapore both answer `null`: no custodian of those layers has stated
+            a scale, so nothing is known about their positional accuracy in either direction. **A
+            number invented for them produces an alarming result that means nothing.** Measured,
+            so that the trap is concrete rather than theoretical: run the formula over South
+            Africa's 24,743 sub-places with India's 250 m and the median comes out at **92.5%**,
+            with 11,139 cells swallowed whole -- entirely because they are small, and not because
+            anybody has suggested their boundaries are uncertain by 250 m. India's own layer, which
+            does have a stated ratio, comes out at **55.4%** with 4,977 of 44,262 swallowed. The
+            smaller cells look worse on a band that was never theirs.
+
+            **USE `area_m2` AND NEVER `area_km2` IN THAT FORMULA.** `area_km2` is rounded to 0.1
+            for reading. The first version of this field published the formula over it, and the
+            cells this field exists to flag -- the ones too small to be asked a containment
+            question -- are exactly the ones that make it divide by zero. India's smallest village
+            is 0.007 km2, so `area_km2` serves `0` and `area_m2` serves `7000`.
+
+            **`null` means not measured**, which happens for a cell with no geometry: India's pack
+            stores ADM1-ADM3 without any, and 396 of its areas carry null here for that reason.
         crowding_10m:
           type: number
           nullable: true
