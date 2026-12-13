@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.41.0
+  version: 0.41.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -27,12 +27,14 @@ info:
     claim about what is loaded.
     HARVEST CELLS ARE NOT ALWAYS SUBPLACES, and this line said they were until 0.38.0. Which
     `kind` a pack's harvest cells are is per country and is reported as `cell_kind` on
-    /v1/places/generation. **This deployment serves South Africa and Singapore, and both answer
-    `subplace`.** India's pack declares `subplace` as well and Zimbabwe's declares a `ward` --
-    whose finest official tier is ADM3, with nothing below it from any provider -- but neither
-    pack is in production, so a call naming either country is `404` `no_pack_for_country` rather
-    than any `cell_kind` at all. Read /v1/places/generations for what is held. **Corrected in
-    0.39.2**, which named four countries as though a host could read a cell kind for each. Ask for
+    /v1/places/generation. **TO LEARN WHICH PACKS A DEPLOYMENT HOLDS, READ /v1/places/generations, WHICH ANSWERS FROM
+    THE DATA. THIS DOCUMENT DOES NOT CARRY THAT LIST.** A country it does not list is
+    `404` `no_pack_for_country`, and that is the only reliable way to ask. The packs written so
+    far declare `subplace` for South Africa, Singapore and India, and `ward` for Zimbabwe --
+    whose finest official tier is ADM3, with nothing below it from any provider -- but a
+    declaration is a property of a pack and says nothing about whether it is loaded anywhere.
+    **Corrected in 0.39.2**, which named four countries as though a host could read a cell kind
+    for each, and **again in 0.41.1**, which stopped naming a roster at all. Ask for
     the role with `kind=cell` and you get whichever it is; the old literal `kind=subplace` still
     works and is simply empty for a country that has no sub-place tier. Omitting `kind` on
     /harvest and /geojson now takes the pack's own floor rather than the word `subplace`, which
@@ -188,13 +190,18 @@ paths:
                       Which `kind` this pack's harvest cells are. **New in 0.38.0.** Read it at
                       boot instead of assuming.
 
-                      **South Africa and Singapore both answer `subplace`, and those are the two
-                      countries this deployment serves.** India's pack declares `subplace` too,
-                      and Zimbabwe's declares `ward` — its finest official tier is ADM3 and no
-                      provider publishes anything below it — but neither pack is in production,
-                      so neither answers this field at all: a call for either country is `404`
-                      `no_pack_for_country`. **Corrected in 0.39.2**, which listed all four as
-                      though a cell kind were readable for each.
+                      **READ /v1/places/generations FOR WHICH PACKS A DEPLOYMENT HOLDS. THIS DOCUMENT DOES
+                      NOT CARRY THAT LIST.** A country that endpoint does not list answers
+                      `404` `no_pack_for_country` to this field and to every other.
+
+                      The packs written so far declare `subplace` for South Africa, Singapore and
+                      India, and `ward` for Zimbabwe — its finest official tier is ADM3 and no
+                      provider publishes anything below it. **A declaration is a property of a
+                      pack, not of a deployment**, so none of that tells you what is loaded.
+                      **Corrected in 0.39.2**, which listed all four as though a cell kind were
+                      readable for each, and **again in 0.41.1**: the correction had replaced one
+                      roster with a shorter one, and a roster in a published document is wrong on
+                      the day a pack is deployed, by whoever deploys it, with nothing to catch it.
 
                       **This is what makes `kind=cell` safe to rely on** — you can see what the
                       alias will give you rather than trusting it to mean what you hope.
@@ -231,13 +238,21 @@ paths:
                       our arithmetic on it.
 
                       `null` means **no layer in this pack declares a scale**, which is not a
-                      statement that the boundaries are accurate. **South Africa and Singapore
-                      both answer `null` today, and those are the two countries this deployment
-                      serves.** Zimbabwe cannot answer at all: that pack is loaded in development
-                      only, so asking for it returns `404` `no_pack_for_country`. India's is the
-                      only pack that declares a scale, and it is not in production either -- so on
-                      this deployment every answer is `null`. Treat `null` as "unknown", never as
-                      "fine". **Corrected in 0.39.1**, which said Zimbabwe answered `null`.
+                      statement that the boundaries are accurate. **Treat `null` as "unknown",
+                      never as "fine".** South Africa's and Singapore's custodians have stated no
+                      scale, so those packs answer `null`; India's ABDB layer is the only one of
+                      the four that declares one, at `1:1000000`. **Read /v1/places/generations for which of
+                      those packs a deployment holds; this document does not carry that list**, and
+                      expect this field to become non-null for a country without any change to
+                      this document, because a custodian's statement is pack data and not
+                      contract text.
+
+                      **SO DO NOT ASSUME THIS FIELD IS ALWAYS `null`.** Until 0.41.1 this paragraph
+                      asserted exactly that of the then-current deployment, which made it a fact
+                      with a shelf life sitting in a published document a host vendors by tag.
+                      Handle a populated object from the day you read this field, not from the day
+                      a country appears. **Corrected in 0.39.1**, which said Zimbabwe answered
+                      `null`, and in 0.41.1, which removed the roster and the claim built on it.
                     properties:
                       layer:
                         type: string
@@ -1345,10 +1360,11 @@ paths:
           schema: { type: string, example: cell }
           description: |
             One layer, or `cell` for this pack's harvest-cell level whatever it is called.
-            **Omitted, you get the pack's own floor** — `subplace` for South Africa and
-            Singapore, the two countries this deployment serves. India's pack declares `subplace`
-            and Zimbabwe's declares `ward`; neither is in production, so neither floor is
-            reachable here. **Corrected in 0.39.2.** Until 0.38.0 the default was the literal
+            **Omitted, you get the pack's own floor** — `subplace` for South Africa, Singapore
+            and India, `ward` for Zimbabwe. **Read /v1/places/generations for which of those a
+            deployment holds; it is not listed here**, and read `cell_kind` on /v1/places/generation
+            for the floor you will actually get. **Corrected in 0.39.2**, and the roster it left
+            behind removed in **0.41.1**. Until 0.38.0 the default was the literal
             `subplace`,
             so this endpoint answered `200` with an empty list for a pack whose cells are called
             anything else, which reads as an empty region rather than as a wrong question.
