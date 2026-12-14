@@ -322,7 +322,7 @@ A generation appears here once an ingest has written its `pack_meta` row.
 
 ### `GET /v1/places/generation`
 
-Takes `country` (default: the deployment's default country).
+Takes `country` (default: the deployment's default country) and `generation` (default: that country's default generation).
 
 ```json
 { "country": "ZA", "generation": "mdb-zaf-2020", "loaded": true, "contract": "0.21.0",
@@ -331,6 +331,8 @@ Takes `country` (default: the deployment's default country).
 ```
 
 Pin this on the host, with the country. When it changes, refresh cached `area_id`s. A country with no pack gets `404 no_pack_for_country`, not the default country's generation.
+
+**`generation` works here from `0.42.0`, and before that it was accepted and ignored.** A query string accepts anything, so the parameter was never refused -- it was read by nothing. `?country=ZA&generation=mdb-zaf-2020` answered `200` naming `stats-sa-2022`, with that generation's `boundary_provenance`, `geometry_scale`, `attribution` and `cell_kind`; `?country=ZA&generation=totally-made-up` answered `200` with the same body, where every other endpoint refuses an unknown generation with `400` naming it. **So the one endpoint whose job is to say which pack answered was the one endpoint you could not ask about a pack.** A host on a non-default generation was handed a provenance chain and a stated map scale belonging to different boundaries, under the name of the generation it asked about. **If you have ever called this path with `?generation=`, re-read it** and compare the `generation` in the response against what you asked for. Reported by a host on 13 December 2026, from this document and the contract -- both of which said the path takes `country`, which was true and was the smaller half of it.
 
 **`contract` is the version of [the published contract](https://github.com/daniel-kruger-rsa/fascia-places-contract) this deployment implements.** Compare it at boot against the version you vendored. Below your floor deserves its own failure reason — *the server is older than this app expects* — and never a sentence about geography: a rollback past your floor would otherwise serve you a contract you did not pin, with every call looking fine. It is also on every response that carries `x-places-generation`, as `x-places-contract`.
 

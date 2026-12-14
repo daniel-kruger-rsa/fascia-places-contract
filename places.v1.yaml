@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.41.1
+  version: 0.42.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -143,8 +143,23 @@ paths:
         whose pack has not been ingested: it answers with its own generation, correctly, and holds
         nothing. A probe reading the generation alone would report ready while every read came back
         empty, so read `loaded` with it.
+
+        **`generation` works here from 0.42.0, and before that it was accepted and ignored.** This
+        path has always taken the parameter — it is a query string, and nothing rejected it — and
+        until 0.42.0 it answered about the country's default generation whatever you asked for.
+        `?country=ZA&generation=<another loaded generation>` returned `200` naming the default, with
+        that default's `boundary_provenance` and `geometry_scale`; an unknown generation returned
+        `200` the same way, where every other endpoint refuses one by name. **So the one endpoint
+        that says which pack answered was the one endpoint you could not ask about a pack**, and a
+        host holding a non-default generation read a confident provenance chain belonging to
+        different boundaries.
+
+        **If you read this path for anything other than a country's default before 0.42.0, re-read
+        it.** Check `generation` in the response against what you asked for: that comparison is now
+        meaningful and before was not. An unknown generation is now `400` naming it, as elsewhere.
       parameters:
         - $ref: "#/components/parameters/country"
+        - $ref: "#/components/parameters/generation"
       responses:
         "200":
           description: Generation id hosts must pin, with the country it belongs to
