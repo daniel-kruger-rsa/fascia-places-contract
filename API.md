@@ -407,15 +407,54 @@ the fraction of that cell lying inside a band `w` metres wide either side of its
     { "layer": "polygons_adm",
       "determined_by": "Municipal Demarcation Board",
       "obtained_from": "geoBoundaries gbOpen ZAF simplified, by way of OCHA ROSEA",
-      "from_determining_body": false } ] },
+      "from_determining_body": false,
+      "kinds": ["district", "municipality", "province"] },
     { "layer": "polygons_ward_mdb",
       "determined_by": "Municipal Demarcation Board",
       "obtained_from": "spatialhub-mdb-sa.opendata.arcgis.com, the Municipal Demarcation Board's own data portal",
-      "from_determining_body": true } ] }
+      "from_determining_body": true,
+      "kinds": ["ward"] } ] }
 ```
 
-**Both examples above are live: that is what South Africa serves**, measured 13 December 2026,
-along with a third entry for `places_census`. Singapore serves one entry.
+**Both entries above are live: that is what South Africa's `stats-sa-2022` serves**, measured
+13 December 2026, along with a third entry for `places_census`. Singapore serves one entry. The
+`kinds` arrays were measured off the loaded pack in development on 14 December 2026 and are shown
+as the `facts` verb records them; **until that verb has run against a pack, every layer of it
+answers `kinds: null`.** (The two objects in this example were printed with mismatched brackets in
+every version of this file before `0.43.0`. The values were right and the JSON would not parse.)
+
+**`kinds` says WHICH CELLS each chain describes, so you can read provenance per cell instead of per
+pack. New in `0.43.0`.** The key is always present. Each value is either an array of `kind` values —
+the same vocabulary `GET /v1/places/layers` and every cell's own `kind` field use — or `null`.
+
+**This is the key that makes the rest of the entry usable.** Before it, a response carrying three
+chains gave you no way to tell which chain described the cell in front of you, and for South Africa
+that is not a theoretical gap: within the one generation above, **the wards come from the Board that
+gazettes them and the provinces come from a republisher's copy**, `true` and `false` on the same
+response. A host that read the first entry and stopped would conclude none of these boundaries are
+the authority's own; one that read the last would conclude all of them are. Join a cell's `kind` to
+these arrays and you get the one chain that applies to it.
+
+**`null` means not recorded. It never means "no tiers".** The arrays are measured off a fully loaded
+pack rather than declared, so a pack loaded before `0.43.0` answers `null` here while every other
+key on the entry is populated — exactly as `[]` on the array itself means "not recorded yet" rather
+than "nothing to record". **An empty array is never served:** no boundary layer draws no tiers, so a
+measurement that came back empty is a measurement that failed, and a failed measurement reads as
+absence like any other. If you need the answer for a pack serving `null`, ask us rather than
+inferring one from the layer name.
+
+**Do not resolve a tier list per country, or copy one between generations.** South Africa's two
+loaded generations attribute the **same tier to different layers**: `ward` belongs to
+`polygons_ward_mdb` in `stats-sa-2022` and to `polygons_adm` in `mdb-zaf-2020`, because the ward
+ingest replaces the republished wards in one generation and does not run for the other. Those two
+layers' chains are each other's inverse on `from_determining_body`, so getting this the wrong way
+round does not degrade the answer — it reverses it. **Read `kinds` from the same response as the
+generation you asked about**, which is also why `?generation=` had to start working first
+(`0.42.0`).
+
+**No tier is claimed by two layers of one generation.** If you ever see one, that is a defect on our
+side and worth telling us about: it means a host joining on `kind` is handed two chains for one
+cell, which for the case above means being told both things at once.
 
 **An empty array means "not recorded yet", and it never means "straight from the custodian".** These
 values are written when a pack is loaded, so a pack loaded before `0.40.0` carries none of them

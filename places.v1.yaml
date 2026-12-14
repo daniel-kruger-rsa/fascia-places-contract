@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.42.0
+  version: 0.43.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -396,7 +396,47 @@ paths:
                           description: |
                             Whether `obtained_from` IS the body in `determined_by`, or its own
                             publishing channel. `false` says a copy stands between them.
-                      required: [layer, determined_by, obtained_from, from_determining_body]
+                        kinds:
+                          type: array
+                          nullable: true
+                          example: [ward]
+                          description: |
+                            **Which `kind` values this layer actually drew. New in 0.43.0.** This
+                            is what makes the rest of the entry usable **per cell** instead of per
+                            pack: read `kind` on a cell, find the entry whose `kinds` contains it,
+                            and that entry is the chain for that boundary.
+
+                            **Before this, a pack with more than one boundary layer could not be
+                            attributed at all.** South Africa answers three entries from two
+                            determining bodies by three routes, and nothing on the wire said which
+                            of them drew the cell you were holding. A host could display the whole
+                            array or none of it.
+
+                            **THE SAME `kind` IS DIFFERENT LAYERS IN DIFFERENT GENERATIONS, AND
+                            THIS IS THE FIELD THAT SAYS SO.** South Africa's `ward` tier comes
+                            from `polygons_adm` in `mdb-zaf-2020` -- 4,392 cells, a republisher's
+                            copy, `from_determining_body: false` -- and from `polygons_ward_mdb`
+                            in `stats-sa-2022`, 4,485 cells straight from the Municipal
+                            Demarcation Board's own portal, `from_determining_body: true`. **So do
+                            not learn the mapping from one generation and apply it to another**,
+                            and do not infer it from the layer names: the two answers are opposite
+                            on the only value here a rights review turns on.
+
+                            **`null` MEANS NOT RECORDED. IT NEVER MEANS "THIS LAYER DREW NO
+                            TIERS".** The values are measured off a fully loaded pack rather than
+                            declared, so a pack loaded before `0.43.0`, or one whose measurement
+                            has not been run yet, answers `null` here with every other key on the
+                            entry populated. **Treat `null` as a question unanswered on the wire**
+                            -- the same reading an empty `boundary_provenance` asks for.
+
+                            **An empty array is never served.** No boundary layer draws nothing, so
+                            `[]` could only be a measurement that failed, and the writer refuses to
+                            record one rather than publishing it.
+
+                            Sorted, and strictly an array of non-empty strings: a recorded value of
+                            any other shape answers `null`, on the same principle that keeps
+                            `from_determining_body` strictly boolean.
+                      required: [layer, determined_by, obtained_from, from_determining_body, kinds]
                   no_rights_claimed:
                     type: array
                     description: |
