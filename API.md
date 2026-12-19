@@ -26,7 +26,28 @@ Unknown or missing key → `401 { "error": { "code": "unauthorized" } }`. Keys a
 
 Every read accepts an optional **`generation`** parameter, resolved **within the country asked for**. Omit it and you get that country's default (`GET /v1/places/generation?country=ZA`); name one that country's pack does not hold and the answer is `400 bad_request` — including when the generation exists for another country, because a generation of one pack is not a generation of another. `x-places-generation` reports the generation the response was served from. This is what makes a cutover possible: load the new generation beside the old, compare, then move `PACK_GENERATION`.
 
-Common validation, all `400 bad_request`: `country` must be a two-letter code (default: the deployment's default country, `ZA` in production); `kind` must be one of the layer codes or names; a bbox must have all four edges, `west < east`, `south < north`, within WGS84 range.
+Common validation, all `400 bad_request`: `country` must be a two-letter code; `kind` must be one of the layer codes or names; a bbox must have all four edges, `west < east`, `south < north`, within WGS84 range.
+
+#### What `country` does when you leave it out — rewritten in `0.46.0`
+
+**It is never a guess any more, and what happens depends on what else the request names.**
+
+| the request names | leaving out `country` |
+| --- | --- |
+| an id — `area_id`, `building_id`, `street_id` | **the pack holding that id answers.** It is read from the row, not assumed |
+| a `generation` | **the country that generation belongs to.** `?generation=sg-mp-2019` is Singapore |
+| a coordinate — `/v1/places/point` | **`400`, unless a `generation` is named.** From `0.46.0` this path requires the request to name the pack — by `country`, or by `generation`, which implies its country |
+| neither — the search and bbox paths | the deployment's default country, which you read from `default_country` on `/v1/places/generations` |
+
+**Passing `country` is always correct and always refuses exactly as before.** On the by-id paths it is now redundant rather than required. If you added it to work around the caveat in `0.44.0`, that code is redundant, not wrong.
+
+**`/point` accepts either `country` or `generation`.** The requirement is that the request name the pack, not that one particular parameter be present. `country` is the ordinary way to say it. The contract does **not** mark `country` as `required` on that path, deliberately: OpenAPI 3.0 cannot express a choice between two parameters, and marking it required would assert that a valid request is invalid.
+
+**Why `/point` refuses instead of searching every pack.** A coordinate lies in exactly one country and the caller knows which. Searching would answer, but a cross-border coordinate would migrate between packs on a boundary edition with nothing in the response saying so — an answer the caller cannot check. An id that resolves in one pack *is* the answer; a coordinate that resolves in one pack is a guess that looks like one.
+
+**What this replaced, because the failure was a success.** Until `0.46.0` an id was resolved inside the default country's generation. Ask for a United States `area_id` without `country=US` and `/area/{id}` answered `200 {}`, `/geojson` an empty `FeatureCollection`, and `/neighbours` `200` with `generation: stats-sa-2022`, South African credits and `count: 0` — and `count: 0` is documented here as a cell with no neighbours, so **nothing on the wire distinguished the two readings.** `0.44.0` published that as a caveat and told hosts to pass `country` on every by-id path; this version retracts the caveat. The same call now answers `census-tiger-2026` with `count: 6`.
+
+**And it was broken inside one country too.** An id from a non-default generation was looked up in the default one, so a `mdb-zaf-2020` cell asked for without a generation answered `200 {}` — and `mdb-zaf-2020` is described below as the only route from a 2020 ward id to its successor, so the one documented use of the non-default pack was the case that silently returned nothing.
 
 ### A cell may have no geometry, and `within` says so rather than going quiet
 

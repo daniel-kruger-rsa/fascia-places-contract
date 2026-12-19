@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.45.0
+  version: 0.46.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -950,7 +950,36 @@ paths:
       parameters:
         - $ref: "#/components/parameters/lng"
         - $ref: "#/components/parameters/lat"
-        - $ref: "#/components/parameters/country"
+        # NOT THE SHARED country PARAMETER, because on this path it carries a different rule and
+        # a different description. It is NOT marked `required`, and that is deliberate rather than
+        # an oversight: what this path requires is that the PACK be named, by `country` or by
+        # `generation`, and OpenAPI 3.0 cannot say "one of these two". Marking `country` required
+        # would be the more convenient lie -- it would make a generated client force the common
+        # case -- but a request naming only `generation` is valid here and answers 200, so the
+        # machine contract would be asserting that a valid request is invalid. This document says
+        # elsewhere that where its prose and the schema disagree the schema wins; that is only
+        # safe while the schema is true.
+        - in: query
+          name: country
+          schema: { type: string, example: ZA }
+          description: |
+            Two-letter code. **From `0.46.0` this path refuses with `400` unless the request names
+            the pack -- by `country`, or by `generation`, which implies its country.** A coordinate
+            lies in exactly one country and this API will not choose one for you; the codes this
+            deployment serves are on `/v1/places/generations`. `country` is the ordinary way to say
+            it. **`required` is not set on this parameter, and the reason is not that it is
+            optional:** the requirement is a choice between two parameters, which this version of
+            OpenAPI has no way to express, and a schema that over-constrains is still a schema that
+            is wrong.
+
+            **Until `0.46.0` this was optional and resolved against a configured default country.**
+            That answered a coordinate in any other country served with
+            `no_cell: { reason: "outside_all_layers" }` — a statement that the point lies outside
+            every layer served, made about a point this deployment holds a cell for. It is refused
+            rather than searched across packs because a cross-border coordinate would migrate
+            between packs on a boundary edition with nothing in the response saying so, which the
+            caller cannot check. The by-id paths DO search, because an id that resolves in one
+            pack is the answer rather than a guess at one.
         - $ref: "#/components/parameters/generation"
         - in: query
           name: kind
@@ -1754,24 +1783,45 @@ components:
     country:
       in: query
       name: country
-      schema: { type: string, default: ZA }
+      schema: { type: string }
       description: |
-        Two-letter code. **Every id in this API is scoped to a country**, including on the by-id
-        paths, so `country` belongs on them too — an `area_id`, `street_id` or `building_id` is
-        resolved inside the country this names, and the default is `ZA`.
+        Two-letter code. **What happens when you leave it out depends on what else the request
+        names, and from `0.46.0` it is never a guess.**
 
-        **Send it whenever the id did not come from a `ZA` response.** A Singapore subzone id asked
-        for without it is not refused: `/v1/places/area/{area_id}` answers `200 {}`, and
-        `/v1/places/street/{street_id}/geojson` answers an empty FeatureCollection **stamped with
-        South Africa's generation** — the default country's, not the one the id belongs to — which is
-        a confident answer to a question nobody asked. Both are measured, not hypothetical.
+        **On a by-id path you no longer need it.** `/v1/places/area/{area_id}`,
+        `/area/{area_id}/geojson`, `/area/{area_id}/neighbours`, `/building/{building_id}` and
+        `/street/{street_id}/geojson` read which pack holds the id and answer from that pack. An id
+        in this API is derived from its source's own identifier, so it names its pack without help.
+        Passing `country` is still correct and still refuses exactly as before — it is now
+        redundant rather than required.
 
-        **Its `attribution` is the default pack's too, and that matters less than it sounds:** for
+        **On `/v1/places/point` the request must name the pack and is `400` if it names neither
+        this nor `generation`.** A coordinate lies in exactly one country and this API will not
+        choose one for you. Every other path that takes this parameter answers a question that is
+        complete without a country; a longitude and a latitude are not.
+
+        **A `generation` names its own country.** `?generation=sg-mp-2019` with no `country` is read
+        as Singapore. Naming both is fine; naming a `country` that contradicts the `generation` is
+        refused, as it always was.
+
+        **Where neither an id nor a generation is given** — the search and bbox paths — a
+        deployment-configured default country applies. Read it from `default_country` on
+        `/v1/places/generations` rather than assuming which one it is.
+
+        **WHAT THIS REPLACES, because a client may still carry a workaround for it.** Until
+        `0.46.0` an id was resolved inside the DEFAULT country's generation. A Singapore subzone id
+        asked for without `country` answered `200 {}`; a street id answered an empty
+        FeatureCollection **stamped with the default country's generation**, not the one the id
+        belongs to — a confident answer to a question nobody asked. Both were measured, not
+        hypothetical. **It was also wrong within one country**: an id from a non-default generation
+        of the same country was looked up in the default one and answered `200 {}` as well.
+
+        **One thing that was never misstated, and the reason is luck rather than design:** for
         streets both packs credit OpenStreetMap contributors under ODbL 1.0, so the identical credit
-        comes back either way and **no credit is misstated today**. A pack whose streets came from
-        another source would misstate one, which is why the generation stamp is still the thing to
-        avoid. `0.37.0` said "generation and credits" and was wrong about the second half; corrected
-        in `0.37.1` after checking the values rather than reasoning about them.
+        came back either way and **no credit was ever wrong**. A pack whose streets came from
+        another source would have misstated one. `0.37.0` said "generation and credits" and was
+        wrong about the second half; corrected in `0.37.1` after checking the values rather than
+        reasoning about them.
     west:
       in: query
       name: west
