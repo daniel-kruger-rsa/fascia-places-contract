@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.44.1
+  version: 0.44.2
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -29,12 +29,14 @@ info:
     `kind` a pack's harvest cells are is per country and is reported as `cell_kind` on
     /v1/places/generation. **TO LEARN WHICH PACKS A DEPLOYMENT HOLDS, READ /v1/places/generations, WHICH ANSWERS FROM
     THE DATA. THIS DOCUMENT DOES NOT CARRY THAT LIST.** A country it does not list is
-    `404` `no_pack_for_country`, and that is the only reliable way to ask. The packs written so
-    far declare `subplace` for South Africa, Singapore and India, and `ward` for Zimbabwe --
-    whose finest official tier is ADM3, with nothing below it from any provider -- but a
-    declaration is a property of a pack and says nothing about whether it is loaded anywhere.
+    `404` `no_pack_for_country`, and that is the only reliable way to ask. A pack declares which
+    `kind` its harvest cells are, that declaration is a property of the pack and not of any
+    deployment, and `cell_kind` on /v1/places/generation reports the one you will actually get.
     **Corrected in 0.39.2**, which named four countries as though a host could read a cell kind
-    for each, and **again in 0.41.1**, which stopped naming a roster at all. Ask for
+    for each; **again in 0.41.1**, which was meant to stop naming a roster at all; and **again in
+    0.44.2**, because that removal missed three copies of it -- here, on the `cell_kind` field and
+    on the `kind` parameter -- every one of which still named four countries, none of them the
+    United States, on the day the United States pack went into production. Ask for
     the role with `kind=cell` and you get whichever it is; the old literal `kind=subplace` still
     works and is simply empty for a country that has no sub-place tier. Omitting `kind` on
     /harvest and /geojson now takes the pack's own floor rather than the word `subplace`, which
@@ -71,11 +73,13 @@ info:
     MP, SP is too fine" inverts between the two packs, because in India MP is empty and SP
     is the settlement.
 
-    AND SP WILL HANG OFF THREE DIFFERENT PARENTS once the United States pack lands, which is
+    AND SP HANGS OFF THREE DIFFERENT PARENTS, which is
     wider than the two-pack spread above rather than an instance of it: a `mainplace` in South
     Africa, ADM3 in India, and ADM2 -- a county -- in the United States, higher than either.
     The code still means the same thing in all three, which is the point of it; what differs is
     how far below the top of the stack that floor sits. The table in API.md carries the figures.
+    **Corrected in 0.44.2**: this read "WILL HANG ... once the United States pack lands" from
+    0.40.0, and the pack landed in 0.44.0.
 
     Every response carries the header x-places-generation, except the two that assert no
     generation because none applies: a 404 for a country with no pack, and a 404 for a path that
@@ -209,14 +213,20 @@ paths:
                       NOT CARRY THAT LIST.** A country that endpoint does not list answers
                       `404` `no_pack_for_country` to this field and to every other.
 
-                      The packs written so far declare `subplace` for South Africa, Singapore and
-                      India, and `ward` for Zimbabwe — its finest official tier is ADM3 and no
-                      provider publishes anything below it. **A declaration is a property of a
-                      pack, not of a deployment**, so none of that tells you what is loaded.
+                      **A declaration is a property of a pack, not of a deployment**, so it tells
+                      you nothing about what is loaded. This field is what tells you.
                       **Corrected in 0.39.2**, which listed all four as though a cell kind were
                       readable for each, and **again in 0.41.1**: the correction had replaced one
                       roster with a shorter one, and a roster in a published document is wrong on
                       the day a pack is deployed, by whoever deploys it, with nothing to catch it.
+                      **That sentence was right and the roster it describes was still here.**
+                      0.41.1 removed one copy and left three, this among them; all three named
+                      South Africa, Singapore, India and Zimbabwe, and none named the United
+                      States, from the deployment of that pack on 18 December 2026 until 0.44.2.
+                      A host read this field, measured it against a note of ours that said the
+                      contract had been corrected, and told us. **The sweeps that produced 0.44.0
+                      and 0.44.1 searched API.md and never searched this file**, which is the
+                      process fault rather than the roster.
 
                       **This is what makes `kind=cell` safe to rely on** — you can see what the
                       alias will give you rather than trusting it to mean what you hope.
@@ -1415,11 +1425,11 @@ paths:
           schema: { type: string, example: cell }
           description: |
             One layer, or `cell` for this pack's harvest-cell level whatever it is called.
-            **Omitted, you get the pack's own floor** — `subplace` for South Africa, Singapore
-            and India, `ward` for Zimbabwe. **Read /v1/places/generations for which of those a
-            deployment holds; it is not listed here**, and read `cell_kind` on /v1/places/generation
-            for the floor you will actually get. **Corrected in 0.39.2**, and the roster it left
-            behind removed in **0.41.1**. Until 0.38.0 the default was the literal
+            **Omitted, you get the pack's own floor**, which differs by country. **Read
+            /v1/places/generations for which packs a deployment holds; it is not listed here**,
+            and read `cell_kind` on /v1/places/generation for the floor you will actually get.
+            **Corrected in 0.39.2**, the roster it left behind removed in **0.41.1** from one
+            place of four, and the copy that stood here removed in **0.44.2**. Until 0.38.0 the default was the literal
             `subplace`,
             so this endpoint answered `200` with an empty list for a pack whose cells are called
             anything else, which reads as an empty region rather than as a wrong question.
@@ -1456,8 +1466,8 @@ paths:
         Bbox is required for ward, mainplace, subplace and tract (400 without). Province, state,
         district, county and municipality may be fetched pack-wide — though `limit` caps at 8,000
         and defaults to 2,500, so a level with more cells than that is truncated rather than
-        refused: 4,392 South African wards and 3,143 United States counties both exceed the
-        default. `tract` is on the required list because 84,414 of them cover the United States,
+        refused: 4,392 South African wards and 3,144 United States counties both exceed the
+        default. `tract` is on the required list because 84,415 of them cover the United States,
         which no `limit` this endpoint accepts could return. Feature properties carry area_id, name, kind, adm, generation.
       parameters:
         - in: query
@@ -1794,7 +1804,7 @@ components:
             South Africa fills two levels below ADM3 — `mainplace`, then `subplace` inside
             it — and India fills one, the revenue village, which is therefore `SP`. An
             Indian `subplace` hangs directly off ADM3, where a South African *main* place
-            hangs, and is larger than one by median area. A United States `tract` will hang
+            hangs, and is larger than one by median area. A United States `tract` hangs
             off ADM2, a county, which is higher than either. Read `/v1/places/layers` for
             what a country holds.
 
