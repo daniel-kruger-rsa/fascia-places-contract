@@ -43,6 +43,8 @@ Common validation, all `400 bad_request`: `country` must be a two-letter code; `
 
 **`/point` accepts either `country` or `generation`.** The requirement is that the request name the pack, not that one particular parameter be present. `country` is the ordinary way to say it. The contract does **not** mark `country` as `required` on that path, deliberately: OpenAPI 3.0 cannot express a choice between two parameters, and marking it required would assert that a valid request is invalid.
 
+**DO NOT REPLACE THIS REFUSAL WITH A DEFAULT OF YOUR OWN.** The `400` can only fire on a request that names no pack, so a `country` default in your client wrapper guarantees every request names one and **the instrument that catches the mistake can never fire for you**. A coordinate in the wrong country then comes back `no_cell: outside_all_layers` with nothing on the wire saying why -- strictly worse than the server-side default removed in `0.46.0`, because that one was at least visible in our access logs and a client-side one is visible nowhere. Pass the country the caller actually meant, or pass `generation`. This is written down because defaulting the parameter is the natural thing to do when one starts refusing, and a host who did it told us so after taking theirs out.
+
 **Why `/point` refuses instead of searching every pack.** A coordinate lies in exactly one country and the caller knows which. Searching would answer, but a cross-border coordinate would migrate between packs on a boundary edition with nothing in the response saying so — an answer the caller cannot check. An id that resolves in one pack *is* the answer; a coordinate that resolves in one pack is a guess that looks like one.
 
 **What this replaced, because the failure was a success.** Until `0.46.0` an id was resolved inside the default country's generation. Ask for a United States `area_id` without `country=US` and `/area/{id}` answered `200 {}`, `/geojson` an empty `FeatureCollection`, and `/neighbours` `200` with `generation: stats-sa-2022`, South African credits and `count: 0` — and `count: 0` is documented here as a cell with no neighbours, so **nothing on the wire distinguished the two readings.** `0.44.0` published that as a caveat and told hosts to pass `country` on every by-id path; this version retracts the caveat. The same call now answers `census-tiger-2026` with `count: 6`.
@@ -641,7 +643,8 @@ Resolve a click / GPS fix. **The primary verb for a host.**
 |---|---|---|
 | `lng` | yes | WGS84 |
 | `lat` | yes | WGS84 |
-| `country` | no | default `ZA` |
+| `country` | **yes, unless `generation` is given** | Two-letter code. From `0.46.0` this path is `400` unless the request names the pack, by `country` or by `generation`. **No default** — a coordinate lies in one country and this path will not choose one |
+| `generation` | no | Names a pack, and so implies its country. Satisfies the requirement above on its own |
 | `kind` | no | One layer. Omit for full stack |
 
 **Full stack (no `kind`):** smallest containing polygon (usually SP) plus every layer that contains the point, plus nearest GeoNames place.
@@ -701,7 +704,7 @@ GeoNames name search (labels, not harvest cells). Host then calls `/point` on th
 | Query | Required |
 |---|---|
 | `q` | yes, min 2 chars |
-| `country` | no, default `ZA` |
+| `country` | no — falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 
 ---
 
@@ -881,7 +884,7 @@ Up to **200** `area_id`s per call; re-link in batches. Results come back in the 
 
 ## `GET /v1/places/geonames`
 
-Viewport GeoNames dots. Bbox required. `limit` default 250, max 500. Optional `country` (default `ZA`).
+Viewport GeoNames dots. Bbox required. `limit` default 250, max 500. Optional `country`; omitted, it falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default for it.
 
 Returns a point FeatureCollection with `generation`, `kind: "geoname"`, `adm: "GN"`, `count`.
 
@@ -910,7 +913,7 @@ Do not put thousands of UUIDs on a GET query string. If a server-side remainder 
 | `kind` | no | default: **this pack's harvest cell** (`cell_kind` on `/v1/places/generation`). Pass `cell` for the same thing explicitly. Was the literal `subplace` before `0.38.0` |
 | `covered` | no | comma-separated UUID `area_id`s, **at most 200** — more is `400`; non-UUIDs are `400` |
 | `summary` | no | `1` / `true` → counts only |
-| `country` | no | default `ZA` |
+| `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 
 **List:** `[{ "area_id", "name", "kind", "country", "generation" }]` (max 5000, ordered by name). Persist `area_id` **with** `generation`.
 
@@ -942,7 +945,11 @@ Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
 Properties only, including `parent_ids` and `generation`. Unknown id → `{}`. Non-UUID → `400`.
 
-> **PASS `country` IF THE ID DID NOT COME FROM A `ZA` RESPONSE.** Every id in this API is scoped to a country, on the by-id paths as much as anywhere — `/area/{area_id}`, `/area/{area_id}/geojson`, `/area/{area_id}/neighbours`, `/street/{street_id}/geojson` and `/building/{building_id}` all resolve inside the country `country` names, default `ZA`. Omitted, a Singapore subzone id answers `200 {}` here, and **`/street/{street_id}/geojson` answers an empty FeatureCollection stamped with South Africa's `generation`** — the default country's, not the one the id belongs to — which is the one case where believing the response is worse than getting nothing. Its `attribution` is the default pack's too, but for streets both packs credit OpenStreetMap under ODbL 1.0, so **no credit is misstated today**; a pack whose streets came from another source would misstate one. The parameter has always worked; it was documented on none of these five paths until `0.37.0`, after a host followed a note of ours recommending it, could not find it in the published contract, and said so.
+> **AN ID IS READ IN ITS OWN PACK, FROM `0.46.0`. THIS NOTE USED TO SAY THE OPPOSITE AND IS CORRECTED IN `0.46.1`.** Every id in this API is scoped to a country, and from `0.46.0` the five by-id paths — `/area/{area_id}`, `/area/{area_id}/geojson`, `/area/{area_id}/neighbours`, `/street/{street_id}/geojson` and `/building/{building_id}` — resolve that country **from the row**, so omitting `country` resolves the id correctly. Passing it is redundant rather than required, and still refuses exactly as before. `country` is needed only to disambiguate an id two served countries both hold, which no id is today, because each is derived from its own source's identifiers.
+>
+> **WHAT THIS PARAGRAPH SAID UNTIL `0.46.1`, AND WHY IT IS QUOTED RATHER THAN DELETED.** It told hosts to pass `country` if the id did not come from a `ZA` response, because those paths resolved inside the default country: omitted, a Singapore subzone id answered `200 {}`, and `/street/{street_id}/geojson` answered an empty `FeatureCollection` stamped with South Africa's `generation`. That was true, and `0.44.0` published it as a caveat. **`0.46.0` fixed the defect and retracted the caveat at the top of this document — and left this paragraph standing**, so for one version this file told a host at line 54 that the caveat was retracted and here that it applied. A host following this paragraph wrote a workaround it no longer needed; the code is redundant, not wrong, and nothing it produced was incorrect. A host found the same class of error in the covering note for `0.46.0` -- it claimed the contract marks `country` as `required` on `/point`, which it deliberately does not -- and looking for other copies of that claim is what sent us here.
+>
+> The parameter has always worked; it was documented on none of these five paths until `0.37.0`, after a host followed a note of ours recommending it, could not find it in the published contract, and said so.
 
 When an ingest has measured the cell, the response also carries `stats` and the credits those measures require:
 
