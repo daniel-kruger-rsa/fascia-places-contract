@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.44.2
+  version: 0.44.3
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1602,11 +1602,23 @@ components:
         `streets_with_length_inside` and `named_road_km` each need every intersecting street
         clipped to the polygon, so asking for either brings the ceiling back.
 
-        **`population` is refused with its reason, not returned as null.** No pack holds it, and
-        not because an ingest is pending: Stats SA publishes Census 2022 counts at ward level
-        only, so a per-cell figure does not exist at the source. A null would be read as "nobody
-        lives here" or "not measured yet" and both are wrong. `buildings` is a measured
-        structure count and is not a proxy for people.
+        **`population` is refused with its reason, not returned as null, AND THE REASON DEPENDS ON
+        THE COUNTRY.** A null would be read as "nobody lives here" or "not measured yet" and both
+        are wrong. `buildings` is a measured structure count and is not a proxy for people.
+
+        For **South Africa** the figure cannot exist at the source: Stats SA publishes Census 2022
+        counts at ward level only, not sub-place and not SAL. For the **United States** the source
+        is not the obstacle -- the Census Bureau publishes `P1_001N` per tract, the tract is this
+        pack's harvest cell, and 83,531 of the 84,415 tracts served join to a published count by
+        GEOID; what is missing is the ingest and the column. The 884 that do not join are
+        Connecticut, whose eight counties were replaced by nine councils of governments after
+        2020. Everywhere else: no ingest writes the column.
+
+        **Corrected in 0.44.3.** This was one sentence naming Stats SA and it was returned to every
+        caller whatever country they asked about, so a United States tract was told what Stats SA
+        publishes as the reason its own count could not exist. **0.44.2 corrected six passages in
+        this file by searching it for rosters and tenses; this one is a refusal message, which is a
+        published claim too and was not in that sweep.**
 
     includeCollections:
       in: query

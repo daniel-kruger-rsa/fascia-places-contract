@@ -1012,7 +1012,13 @@ A measure comes back on each requested basis that can produce it. `named_road_km
 
 **Narrowing decides what the expensive basis costs, which is the real point.** On `intersects`, `streets` is a count the spatial index answers — no clipping — so **`fields=streets` is exempt from the street ceiling**. Measured: a whole province answers in **469 ms** with `streets: 76304`, where asking for a clipped measure on the same polygon is refused. Ask for `streets_with_length_inside` or `named_road_km` and the ceiling is back, because that's the work it was measured against.
 
-**`?fields=population` is refused with its reason.** No pack holds it, and not because an ingest is pending — Stats SA publishes Census 2022 counts at ward level only, so a per-cell figure does not exist at the source. Returned as `null` it would read as "nobody lives here" or "not measured yet", and both are wrong. `buildings` is a measured structure count and is not a proxy for people.
+**`?fields=population` is refused with its reason, and the reason now depends on the country you asked about.** Returned as `null` it would read as "nobody lives here" or "not measured yet", and both are wrong. `buildings` is a measured structure count and is not a proxy for people.
+
+- **South Africa**: the figure cannot exist at the source. Stats SA publishes Census 2022 counts at ward level only — not sub-place, not SAL — so there is no per-cell figure to request.
+- **United States**: the source is not the obstacle. The Census Bureau publishes `P1_001N` per tract, the tract is this pack's harvest cell, and **83,531 of the 84,415 tracts served join to a published count by GEOID**. What is missing is the ingest and the column. The 884 that do not join are Connecticut, whose eight counties were replaced by nine councils of governments after 2020: this pack carries the 2026 boundaries and the 2020 census is published on the old ones.
+- **Anywhere else**: no ingest writes the column and the column does not exist.
+
+**Corrected in 0.44.3**: this read as one universal sentence naming Stats SA, so a United States tract was told what Stats SA publishes as the reason its own count could not exist. It was true of South Africa and of nowhere else served.
 
 #### `?include=streets` — the collection, not the count
 
