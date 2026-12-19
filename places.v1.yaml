@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.44.3
+  version: 0.45.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -598,6 +598,28 @@ paths:
                       absent layer and an empty layer are identical in those responses. Every
                       key is present either way, including for a country that is configured but
                       has never been ingested, where all of them read false.
+
+                      **THE LAST THREE ARE MEASURES, NOT SOURCE LAYERS, AND THEY DO NOT IMPLY ONE
+                      ANOTHER. New in 0.45.0.** `buildings`, `population` and `housing_units`
+                      answer three different questions -- how many structures, how many people, how
+                      many dwellings -- and they are **complements rather than a ladder**. They
+                      come from unrelated custodians and unrelated methods, so which of them a
+                      given pack holds is not predictable from the others and is not stated here:
+                      **read these three booleans for the country you are asking about.** That is
+                      the whole purpose of their being in this response.
+
+                      There is a pack served today that holds a measured structure count and no
+                      population at all, and another that holds census population and housing
+                      units and **no structure count whatever, because its footprint source does
+                      not cover the country**. Neither is a gap waiting to be filled by the other.
+
+                      So logic of the form "no `buildings`, estimate from `population`" or "no
+                      `population`, estimate from `buildings`" is **exactly inverted in one of the
+                      two countries**. The United States has no footprint source because the
+                      layer behind `buildings` does not cover the country; South Africa cannot have
+                      a per-cell population because Census 2022 is published above the harvest
+                      cell. Neither is a pending ingest, and READING THIS OBJECT IS HOW YOU TELL
+                      "never" FROM "not yet" -- a null on a cell cannot.
                     properties:
                       cells: { type: boolean, description: "Polygon layers, so /areas/search and /point can answer" }
                       geonames: { type: boolean, description: "GeoNames points, so /search can answer" }
@@ -605,6 +627,8 @@ paths:
                       cell_stats: { type: boolean, description: "Per-cell measures, the stats object on /area/{id}" }
                       neighbours: { type: boolean, description: "Adjacency, so /area/{id}/neighbours can answer" }
                       buildings: { type: boolean, description: "Structures, so include=building can answer" }
+                      population: { type: boolean, description: "A per-cell population count, so ?fields=population can answer. New in 0.45.0" }
+                      housing_units: { type: boolean, description: "A per-cell dwelling count, so ?fields=housing_units can answer. New in 0.45.0" }
                   measures:
                     type: object
                     description: |
@@ -1602,8 +1626,16 @@ components:
         `streets_with_length_inside` and `named_road_km` each need every intersecting street
         clipped to the polygon, so asking for either brings the ceiling back.
 
-        **`population` is refused with its reason, not returned as null, AND THE REASON DEPENDS ON
-        THE COUNTRY.** A null would be read as "nobody lives here" or "not measured yet" and both
+        **`population` AND `housing_units` ARE SERVED WHERE A PACK HOLDS THEM AND REFUSED WITH A
+        REASON WHERE IT DOES NOT. New in 0.45.0**, which is the version that made either of them a
+        value rather than always a refusal: the United States answers both from the 2020 Decennial
+        Census, which publishes them per tract, and the tract is that pack's harvest cell.
+        **`layers.population` and `layers.housing_units` on /v1/places/coverage say which countries
+        answer**, and reading them is how a host tells a country that will never answer from a cell
+        that happens to be null.
+
+        **Where a pack does not hold the measure the reason still depends on the country**, and the
+        paragraph below is what it used to say to all of them. A null would be read as "nobody lives here" or "not measured yet" and both
         are wrong. `buildings` is a measured structure count and is not a proxy for people.
 
         For **South Africa** the figure cannot exist at the source: Stats SA publishes Census 2022
@@ -2112,6 +2144,65 @@ components:
         road_km: { type: number, nullable: true, description: "All street-like OSM ways in the cell, named or not" }
         named_road_km: { type: number, nullable: true }
         buildings: { type: integer, nullable: true, description: "Google Open Buildings structures whose centroid falls in the cell" }
+        population:
+          type: integer
+          nullable: true
+          example: 4114
+          description: |
+            **People in this cell. New in 0.45.0.** Served only where a pack's census publishes a
+            count AT the harvest cell; `population_method` always travels with it and says which
+            census and which vintage.
+
+            **READ `layers.population` ON /v1/places/coverage BEFORE YOU BRANCH ON A NULL HERE.** A
+            null on one cell cannot tell you "this country will never answer" from "this cell has
+            no count", and those need different code. Where a country does not answer at all,
+            `?fields=population` is refused with the reason instead.
+
+            **A ZERO IS A MEASUREMENT AND IS NOT A NULL.** 559 United States tracts have a
+            population of zero -- water, parks, airports, industrial land -- and that is a fact
+            about the tract. `null` is the absence of a count.
+
+            **IT IS NOT A STRUCTURE COUNT AND `buildings` IS NOT A POPULATION PROXY**: the two are
+            held by different countries and neither implies the other. See `housing_units`.
+        population_method:
+          type: string
+          nullable: true
+          example: census_dhc_2020_tract
+          description: |
+            **How the population figure was arrived at, and it is served whenever `population` is,
+            including when you narrow with `?fields=population`. New in 0.45.0.**
+
+            `census_dhc_2020_tract` is a published count from the 2020 Decennial Census
+            Demographic and Housing Characteristics file, joined to the cell by GEOID: measured,
+            not apportioned. A future value may name an estimate instead -- South Africa's can only
+            ever be a ward figure apportioned downward -- and **a host that renders a population
+            without reading this field cannot tell a census count from an estimate.**
+        housing_units:
+          type: integer
+          nullable: true
+          example: 1793
+          description: |
+            **Dwellings in this cell. New in 0.45.0.** A housing unit is a dwelling, not a
+            building: one tower is one structure and several hundred units.
+            `housing_units_method` always travels with it, and `layers.housing_units` on
+            /v1/places/coverage says whether a country answers at all.
+
+            **IT IS NOT A SUBSTITUTE FOR `population` AND NOT A SUBSTITUTE FOR `buildings`.**
+            Measured on 19 December 2026 across the 83,531 United States tracts that carry both:
+            **73 hold people and zero housing units** -- group quarters, which is what prisons,
+            dormitories and barracks are -- and **22 hold housing units and zero people**, which is
+            vacant or seasonal stock. So each substitution returns a zero where the other measure
+            returns a number, and the median of 2.35 people per unit hides both tails.
+        housing_units_method:
+          type: string
+          nullable: true
+          example: census_dhc_2020_tract
+          description: |
+            **How the dwelling count was arrived at, served whenever `housing_units` is. New in
+            0.45.0.** A separate field from `population_method` because the two will not always
+            agree: a dwelling count may be obtainable as a measurement where a population count can
+            only be an estimate, confidentiality binding on person-level attributes before it binds
+            on structure counts.
         area_km2:
           type: number
           nullable: true

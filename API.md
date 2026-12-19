@@ -170,12 +170,25 @@ median was neither measured nor guessed at — a figure with no stated provenanc
 worse half of that contradiction. The population figure that decided the floor is unchanged:
 331,449,281 people, a median of 3,761 per tract.
 
-**The cell count moved by one, and the direction is worth knowing before you reconcile against a
-published total.** The Census Bureau's own count for the 50 states and DC is **84,414**, which is
-what this table carried until `0.44.0`. We load **84,415** from the Bureau's own files, measured on
-every run and identical on our development stack and in production, from downloads with matching
-hashes. **We do not know which is right and this document does not guess.** The number above is
-what we serve, because that is the only number this table can honestly carry.
+**The cell count moved by one, and `0.45.0` can say why.** The Census Bureau's own count for the
+50 states and DC is **84,414**, which is what this table carried until `0.44.0`. We load **84,415**
+from the Bureau's own files, measured on every run and identical on our development stack and in
+production, from downloads with matching hashes.
+
+**Both are right, for different vintages, and the whole difference is Connecticut.** Measured on
+19 December 2026 by joining every tract we serve to the 2020 Decennial Census by GEOID:
+
+| | this pack (2026) | 2020 census |
+| --- | --- | --- |
+| total | 84,415 | 84,414 |
+| Connecticut | 884 | 883 |
+| everywhere else | **83,531** | **83,531** |
+
+Outside Connecticut the two are not merely the same size — they are the **same GEOIDs**, tract for
+tract. Connecticut's eight counties were replaced by nine councils of governments after 2020, and
+the state went from 883 tracts to 884 with them. **Earlier versions of this paragraph said "we do
+not know which is right and this document does not guess", which was the honest answer until the
+join was measured.** The number above is still what we serve.
 
 **NU** on MP/SP names = Stats SA **Non-Urban** (farm/rural remainder), not a suburb.
 
@@ -1012,13 +1025,31 @@ A measure comes back on each requested basis that can produce it. `named_road_km
 
 **Narrowing decides what the expensive basis costs, which is the real point.** On `intersects`, `streets` is a count the spatial index answers — no clipping — so **`fields=streets` is exempt from the street ceiling**. Measured: a whole province answers in **469 ms** with `streets: 76304`, where asking for a clipped measure on the same polygon is refused. Ask for `streets_with_length_inside` or `named_road_km` and the ceiling is back, because that's the work it was measured against.
 
-**`?fields=population` is refused with its reason, and the reason now depends on the country you asked about.** Returned as `null` it would read as "nobody lives here" or "not measured yet", and both are wrong. `buildings` is a measured structure count and is not a proxy for people.
+#### `?fields=population` and `?fields=housing_units` — people and dwellings
 
-- **South Africa**: the figure cannot exist at the source. Stats SA publishes Census 2022 counts at ward level only — not sub-place, not SAL — so there is no per-cell figure to request.
-- **United States**: the source is not the obstacle. The Census Bureau publishes `P1_001N` per tract, the tract is this pack's harvest cell, and **83,531 of the 84,415 tracts served join to a published count by GEOID**. What is missing is the ingest and the column. The 884 that do not join are Connecticut, whose eight counties were replaced by nine councils of governments after 2020: this pack carries the 2026 boundaries and the 2020 census is published on the old ones.
-- **Anywhere else**: no ingest writes the column and the column does not exist.
+**New in 0.45.0, and before it both were always a refusal.** They are served where a pack's census publishes a count **at** the harvest cell, and refused with a country-specific reason where it does not. `population_method` and `housing_units_method` travel with their values — including when you narrow to one measure — and say which census and which vintage produced the number.
 
-**Corrected in 0.44.3**: this read as one universal sentence naming Stats SA, so a United States tract was told what Stats SA publishes as the reason its own count could not exist. It was true of South Africa and of nowhere else served.
+**Read `layers.population` and `layers.housing_units` on `/v1/places/coverage` before branching on a null.** A null on one cell cannot tell you "this country will never answer" from "this cell has no count", and those want different code.
+
+| | `population` | `housing_units` | `buildings` |
+| --- | --- | --- | --- |
+| **United States** | yes, a census count | yes, a census count | **no source at all** |
+| **South Africa** | **no, ward level only** | **no** | yes, measured |
+
+**These three are complements, not a ladder, and that is the trap.** "No `buildings`? estimate from `population`" and "no `population`? estimate from `buildings`" are each **exactly inverted in one of the two countries**. The United States has no footprint source because the layer behind `buildings` does not cover the country. South Africa cannot have a per-cell population because Census 2022 is published above the harvest cell. **Neither absence is a pending ingest.**
+
+**A zero is a measurement; a null is the absence of one.** 559 United States tracts have a population of zero — water, parks, airports, industrial land — and 610 have zero housing units.
+
+**And the two census measures are not substitutes for each other.** Measured 19 December 2026 over the 83,531 tracts carrying both: **73 hold people and zero housing units** (group quarters — prisons, dormitories, barracks), and **22 hold housing units and zero people** (vacant or seasonal). The median is 2.35 people per unit and it hides both tails, so each substitution returns a zero where the other measure returns a number.
+
+**Connecticut's 884 cells are null and that is deliberate.** Its eight counties were replaced by nine councils of governments after 2020, so the 2026 boundaries this pack carries have no 2020 census row to join to. `null` is not recorded and is never a guess; an ACS estimate covers all 884 exactly and is not served, because it is a survey estimate and would arrive under the same field name as a census count.
+
+Where a pack does **not** hold the measure, the reason depends on the country:
+
+- **South Africa**: the figure cannot exist at the source. Stats SA publishes Census 2022 counts at ward level only — not sub-place, not SAL — so there is no per-cell figure to request. `buildings` **is** held and is a measured structure count, which is a different thing.
+- **Anywhere else**: no ingest has written it for that country.
+
+**Corrected in 0.44.3**: the refusal read as one universal sentence naming Stats SA, so a United States tract was told what Stats SA publishes as the reason its own count could not exist. It was true of South Africa and of nowhere else served.
 
 #### `?include=streets` — the collection, not the count
 

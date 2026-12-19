@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.44.3",
+  "contract": "0.45.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -16,7 +16,7 @@
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.44.3",
+        "contract": "0.45.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -187,8 +187,9 @@
             "generations": [
               {
                 "generation": "census-tiger-2026",
-                "loaded_at": "2026-12-18T06:30:35.600Z",
+                "loaded_at": "2026-12-19T10:11:25.354Z",
                 "layers": [
+                  "counts_census_dhc_2020",
                   "derived",
                   "polygons_tiger"
                 ],
@@ -502,7 +503,9 @@
           "streets": true,
           "cell_stats": true,
           "neighbours": true,
-          "buildings": true
+          "buildings": true,
+          "population": false,
+          "housing_units": false
         },
         "measures": {
           "buildings_any": {
@@ -553,18 +556,6 @@
         }
       },
       "key_paths_unique_to_this_example": [
-        "cells_uncovered",
-        "guidance",
-        "guidance.building_candidates",
-        "guidance.entrance_picker",
-        "layers.buildings",
-        "layers.cell_stats",
-        "layers.cells",
-        "layers.geonames",
-        "layers.neighbours",
-        "layers.streets",
-        "measured",
-        "measures",
         "measures.buildings_any",
         "measures.buildings_any.detail",
         "measures.buildings_any.detail.cells",
@@ -597,6 +588,38 @@
         "measures.osm_levels.value"
       ]
     },
+    "coverage_us": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/coverage?country=US",
+        "needs_host_key": false
+      },
+      "why": "THE OTHER ANSWER. `layers.population` and `layers.housing_units` are true here and `layers.buildings` is false, the exact inverse of the South African example above. Read the two together: these three are complements rather than a ladder, so logic of the form \"no buildings, estimate from population\" is exactly inverted between them. This is also the only example in the file where either new 0.45.0 boolean is true -- every stats example here is South African, so without this one the release that added the two measures would publish no example showing either of them held.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "country": "US",
+        "generation": "census-tiger-2026",
+        "measured": false,
+        "layers": {
+          "cells": true,
+          "geonames": false,
+          "streets": false,
+          "cell_stats": true,
+          "neighbours": true,
+          "buildings": false,
+          "population": true,
+          "housing_units": true
+        },
+        "measures": {},
+        "cells_uncovered": null,
+        "guidance": {
+          "building_candidates": null,
+          "entrance_picker": null
+        }
+      },
+      "key_paths_unique_to_this_example": []
+    },
     "health": {
       "request": {
         "method": "GET",
@@ -608,7 +631,7 @@
       "generated_from_public": true,
       "response": {
         "ok": true,
-        "build": "5dcea6b0f4db"
+        "build": "0aa2aa33873c"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -2983,6 +3006,10 @@
           "road_km": 7.9,
           "named_road_km": null,
           "buildings": 641,
+          "population": null,
+          "population_method": null,
+          "housing_units": null,
+          "housing_units_method": null,
           "crowding_10m": 0.53,
           "building_candidates": 2,
           "area_km2": 0.6,
@@ -3064,9 +3091,13 @@
         "stats.centroid.lat",
         "stats.centroid.lng",
         "stats.crowding_10m",
+        "stats.housing_units",
+        "stats.housing_units_method",
         "stats.land_class",
         "stats.named_road_km",
         "stats.perimeter_m",
+        "stats.population",
+        "stats.population_method",
         "stats.road_km"
       ]
     },
@@ -3247,6 +3278,10 @@
                   "road_km": 54,
                   "named_road_km": 43.8,
                   "buildings": 2194,
+                  "population": null,
+                  "population_method": null,
+                  "housing_units": null,
+                  "housing_units_method": null,
                   "crowding_10m": 0.48,
                   "building_candidates": 2,
                   "area_km2": 7.6,
@@ -3376,19 +3411,6 @@
       "key_paths_unique_to_this_example": [
         "features[].properties.stats.intersects.named_road_km",
         "features[].properties.stats.intersects.streets_with_length_inside",
-        "features[].properties.stats.within",
-        "features[].properties.stats.within.area_km2",
-        "features[].properties.stats.within.area_m2",
-        "features[].properties.stats.within.building_candidates",
-        "features[].properties.stats.within.buildings",
-        "features[].properties.stats.within.centroid",
-        "features[].properties.stats.within.centroid.lat",
-        "features[].properties.stats.within.centroid.lng",
-        "features[].properties.stats.within.crowding_10m",
-        "features[].properties.stats.within.land_class",
-        "features[].properties.stats.within.named_road_km",
-        "features[].properties.stats.within.perimeter_m",
-        "features[].properties.stats.within.road_km",
         "features[].properties.streets",
         "features[].properties.streets.basis",
         "features[].properties.streets.items",
@@ -3641,6 +3663,108 @@
         "features[].properties.stats.fields"
       ]
     },
+    "us_cell_counts": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/area/9a4441a5-f456-d246-0b25-993270ab8261/geojson?country=US&stats=within",
+        "needs_host_key": true
+      },
+      "why": "POPULATION AND HOUSING UNITS WITH A REAL VALUE, and the two method strings beside them. Both read `census_dhc_2020_tract`: the 2020 Decennial Census publishes both per tract and the tract is this pack's harvest cell, so neither figure is apportioned and the method says so. Read `buildings` in the same block: it is NULL here while a South African cell carries a number, because the footprint source does not cover this country -- one response showing a measured count and an absent one side by side. AND THE TWO CREDITS ARE BOTH IN `attribution`, naming one holder and two products: the boundaries are TIGER/Line 2026 and the counts are the 2020 census, six years apart, so a host rendering a figure beside a boundary can see which year each half is.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response": {
+        "type": "FeatureCollection",
+        "generation": "census-tiger-2026",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "9a4441a5-f456-d246-0b25-993270ab8261",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -73.97644,
+                    40.78574
+                  ],
+                  [
+                    -73.97502,
+                    40.78769
+                  ],
+                  [
+                    -73.96934,
+                    40.78529
+                  ],
+                  [
+                    -73.97122,
+                    40.78271
+                  ],
+                  [
+                    -73.9769,
+                    40.7851
+                  ],
+                  [
+                    -73.97644,
+                    40.78574
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "area_id": "9a4441a5-f456-d246-0b25-993270ab8261",
+              "name": "Census Tract 169",
+              "kind": "tract",
+              "generation": "census-tiger-2026",
+              "stats": {
+                "bases": [
+                  "within"
+                ],
+                "within": {
+                  "road_km": null,
+                  "named_road_km": null,
+                  "buildings": null,
+                  "population": 8526,
+                  "population_method": "census_dhc_2020_tract",
+                  "housing_units": 4909,
+                  "housing_units_method": "census_dhc_2020_tract",
+                  "crowding_10m": null,
+                  "building_candidates": null,
+                  "area_km2": 0.2,
+                  "area_m2": 180002,
+                  "perimeter_m": 1754,
+                  "land_class": null,
+                  "centroid": {
+                    "lng": -73.973119,
+                    "lat": 40.785196
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
+            "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
+            "layers": [
+              "counts_census_dhc_2020"
+            ]
+          },
+          {
+            "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+            "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
+            "layers": [
+              "polygons_tiger"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": []
+    },
     "locality_search_za": {
       "request": {
         "method": "GET",
@@ -3772,7 +3896,7 @@
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.44.3",
+        "contract": "0.45.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -3892,7 +4016,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.44.3, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.45.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -4018,9 +4142,13 @@
     "features[].properties.stats.within.centroid.lat",
     "features[].properties.stats.within.centroid.lng",
     "features[].properties.stats.within.crowding_10m",
+    "features[].properties.stats.within.housing_units",
+    "features[].properties.stats.within.housing_units_method",
     "features[].properties.stats.within.land_class",
     "features[].properties.stats.within.named_road_km",
     "features[].properties.stats.within.perimeter_m",
+    "features[].properties.stats.within.population",
+    "features[].properties.stats.within.population_method",
     "features[].properties.stats.within.road_km",
     "features[].properties.streets",
     "features[].properties.streets.basis",
@@ -4157,7 +4285,9 @@
     "layers.cell_stats",
     "layers.cells",
     "layers.geonames",
+    "layers.housing_units",
     "layers.neighbours",
+    "layers.population",
     "layers.streets",
     "layers[].adm",
     "layers[].current",
@@ -4284,9 +4414,13 @@
     "stats.centroid.lat",
     "stats.centroid.lng",
     "stats.crowding_10m",
+    "stats.housing_units",
+    "stats.housing_units_method",
     "stats.land_class",
     "stats.named_road_km",
     "stats.perimeter_m",
+    "stats.population",
+    "stats.population_method",
     "stats.road_km",
     "street",
     "street.highway",
@@ -4320,7 +4454,7 @@
     "uncovered_totals.named_road_km",
     "uncovered_totals.road_km"
   ],
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 425 key paths in this file, 183 have exactly one producer and are attributable this way; the other 242 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 435 key paths in this file, 162 have exactly one producer and are attributable this way; the other 273 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "by_parent",
     "by_parent_km2",
