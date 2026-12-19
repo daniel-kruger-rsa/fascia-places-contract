@@ -270,7 +270,7 @@ What this pack can and cannot answer for a country, as **data a host reads** rat
 
 | Query | Required | Notes |
 |---|---|---|
-| `country` | no | Default `ZA` |
+| `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 | `generation` | no | Default the pack's |
 
 ```json
@@ -720,7 +720,7 @@ For a city whose official cells carry no name a member would use, this is the **
 | `kind` | no | One layer or a comma-separated list, codes or names (`SP`, `ADM3,MP`, `subplace`, `LOC`). Default: all seven. A layer this pack does not hold answers `200` with `[]`, not `400`, so you may widen onto `LOC` before any locality exists. `GN` is `400` — use `/search` |
 | `within` | no | An `area_id` of any layer. Resolved by **geometry** where the target has a polygon (point-on-surface inside it), and by **ancestry** where it does not — for a pack built from one hierarchy, ancestry is containment rather than an approximation. Unknown id still gives `[]`; a target with neither geometry nor anything claiming it as a parent is refused, see below |
 | `limit` | no | Default 20, max 50 |
-| `country` | no | Default `ZA` |
+| `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 
 Order: exact name, then prefix, then contains; within each, larger layers first (ADM1 … SP … LOC), then shorter names.
 
@@ -766,7 +766,7 @@ Street name search. Streets are **labels**, like GeoNames: never harvest cells, 
 | `q` | yes, min 2 chars | Normalised the same way the ingest normalised street names, so "Main Rd" finds "Main Road" |
 | `within` | no | An `area_id` of any layer: only streets in that cell, or in cells inside it. Same two mechanisms and the same refusal as `/areas/search`, since a street hangs off a cell |
 | `limit` | no | Default 20, max 50 |
-| `country` | no | Default `ZA` |
+| `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 
 Order: exact normalised name, then prefix, then contains; real streets before named `service`/`track` ways; longer first.
 
@@ -933,7 +933,7 @@ Zoom → kind ladder (host-enforced): ADM1/ADM2 at country zoom; SP only when cl
 | `west` `south` `east` `north` | **required** for `ward`, `mainplace`, `subplace` (`400` without). Optional for `province`, `district`, `municipality`, which may be fetched pack-wide. |
 | `limit` | 2500 (max 8000) |
 | `simplify` | 0.0006 degrees |
-| `country` | `ZA` |
+| `country` | the deployment's default country, read from `default_country` on `/v1/places/generations` — the contract declares none |
 
 Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
