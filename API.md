@@ -507,16 +507,30 @@ until it is brought up to date — South Africa's and Singapore's were, on 13 De
 pack we add later may serve `[]` for a while. A layer is also left out individually if it records
 only part of a chain, because a half-recorded chain is worse than none: you would read a missing
 `obtained_from` as directness. **So treat an absence as a question we have not answered on the
-wire, rather than inferring a chain from it.** Every chain is written down on our side, layer by
-layer, and a layer you need the provenance of is a question worth asking us: the record is not
-published, and until it is, this document will not tell you to go and read it.
+wire, and read [PROVENANCE.md](PROVENANCE.md), published beside this document, rather than
+inferring a chain from it.** It carries one row per credit the API can attach to a response:
+the holder, the credit string, the licence and the source, with any wording a holder requires
+in full.
 
-*Until `0.48.1` this paragraph did exactly that -- it linked a file in a repository hosts cannot
-open, and the link had been in every published reference since `0.40.0`, nine months and
-seventeen tags. The publish guard allowed it because the guard refuses relative links to files
-the public repository does not hold and advises "link them absolutely"; an absolute link into a
-private repository satisfies the rule and still answers a reader with a 404. A guard whose
-remedy introduces the defect it was written to prevent is worth recording where it happened.*
+**It is generated from the objects the deployment serves credits from, not written alongside
+them.** If a credit's holder, text, licence or source moves, that file moves with it or the
+build fails. So the two cannot drift, which matters here more than it reads: `source` and `text`
+are the fields you match on, and both are pinned.
+
+**Two of the thirteen credits record no licence**, both United States Census Bureau, and the
+table says so in the cell rather than leaving it blank -- a blank reads as "no licence applies",
+which is a claim we are not making. Ask us before relying on either.
+
+*What this paragraph said between `0.40.0` and `0.48.1`, and why it is worth a note. It told you
+to read our internal provenance record and linked it in a repository hosts cannot open: a 404 to
+every reader it was written for, in seventeen published tags. The publish guard allowed it,
+because that guard refuses relative links to files the public repository does not hold and
+advises "link them absolutely" -- and an absolute link into a private repository satisfies the
+rule while still answering a reader with a 404. A guard whose remedy introduces the defect it
+was written to prevent is worth recording where it happened. `0.48.1` withdrew the promise;
+`0.48.2` keeps it. What is published is the chain, generated: the internal record also holds our
+working notes on each layer, including correspondence with publishers that is still open, and
+that is ours rather than yours.*
 
 **One South African layer answers `true` and it is the one in force.** `polygons_ward_mdb` holds the
 wards for the 2026-27 local government elections, read from the Demarcation Board's own portal;
