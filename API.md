@@ -507,9 +507,16 @@ until it is brought up to date — South Africa's and Singapore's were, on 13 De
 pack we add later may serve `[]` for a while. A layer is also left out individually if it records
 only part of a chain, because a half-recorded chain is worse than none: you would read a missing
 `obtained_from` as directness. **So treat an absence as a question we have not answered on the
-wire, and read
-[packs/SOURCES.md](https://github.com/daniel-kruger-rsa/fascia-places/blob/main/packs/SOURCES.md),
-where every chain is written down, rather than inferring one.**
+wire, rather than inferring a chain from it.** Every chain is written down on our side, layer by
+layer, and a layer you need the provenance of is a question worth asking us: the record is not
+published, and until it is, this document will not tell you to go and read it.
+
+*Until `0.48.1` this paragraph did exactly that -- it linked a file in a repository hosts cannot
+open, and the link had been in every published reference since `0.40.0`, nine months and
+seventeen tags. The publish guard allowed it because the guard refuses relative links to files
+the public repository does not hold and advises "link them absolutely"; an absolute link into a
+private repository satisfies the rule and still answers a reader with a 404. A guard whose
+remedy introduces the defect it was written to prevent is worth recording where it happened.*
 
 **One South African layer answers `true` and it is the one in force.** `polygons_ward_mdb` holds the
 wards for the 2026-27 local government elections, read from the Demarcation Board's own portal;
@@ -977,9 +984,9 @@ roster that had been stale for eight versions. The sweep's subject was the `coun
 it visited this table, fixed the row that was its subject, and did not look up. The same host
 described the identical shape on their own side in the same letter: they took a sentence of ours
 naming the by-id paths, fixed the paths it named, and left the viewport reads that had the same
-defect. **A sweep scoped to a sentence finds what the sentence names.** `scripts/check-api-md-no-country-roster.js`
-now fails CI if any parameter row in this document names a pack country at all, which is the only
-rule that would have caught both this row and the four `Default ZA` cells.
+defect. **A sweep scoped to a sentence finds what the sentence names.** A check in our build now
+fails if any parameter row in this document names a pack country at all, which is the only rule
+that would have caught both this row and the four `Default ZA` cells.
 
 ---
 
