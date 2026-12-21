@@ -133,9 +133,9 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 | ADM1 | `province` | `province` | `state` | geoBoundaries / MDB · SOI ABDB · Census TIGER | Admin |
 | ADM2 | `district` | `district` | `county` | geoBoundaries / MDB · SOI ABDB · Census TIGER | Admin — **and the parent of the United States harvest cell**, which no other pack does at this level |
 | ADM3 | `municipality` | `subdistrict` | — | geoBoundaries / MDB · SOI ABDB | Admin — **the same level, a different thing** |
-| ADM4 | `ward` | — | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider. That pack is loaded in development only; this deployment serves South Africa, Singapore and the United States |
+| ADM4 | `ward` | — | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider. Which deployments hold that pack is a question for `/v1/places/generations` and not for this table |
 | MP | `mainplace` | — *(none; see below)* | — | Stats SA Census 2022 | Place |
-| SP | `subplace` | `subplace` (a village) | `tract` | Stats SA Census 2022 · SOI ABDB · Census TIGER | **Harvest cell in all three countries this deployment serves** — South Africa and Singapore answer `subplace`, the United States answers `tract`, and from `0.44.0` that third one is loaded rather than declared. India's pack declares it too but is not in production. Not every pack's floor; read `cell_kind` below |
+| SP | `subplace` | `subplace` (a village) | `tract` | Stats SA Census 2022 · SOI ABDB · Census TIGER | **The harvest-cell tier.** South Africa, Singapore and India declare `subplace`; the United States declares `tract`. A declaration is stable; which of them a deployment holds is not, so read `/v1/places/generations` for that and `cell_kind` on `/v1/places/generation` for the word you will get back. Not every pack's floor; read `cell_kind` below |
 | GN | `geoname` | — | — | GeoNames (feature class P) | Label / search — **not** a harvest cell. Hits carry `capital_of`: `national`, `province`, `district`, `municipality` or `null` |
 | LOC | — | `locality` | — | OpenStreetMap (ODbL) | **Unofficial cell** — named by OSM, by no government. No polygon, so containment never reaches one and it never answers `/point`; reached by name. **South Africa's pack holds 9,215 of them since 29 October 2026**, 2,134 carrying `codes.same_name_as_parent`; a pack that holds none answers `200` with an empty array rather than `400`, so a fallback onto this tier can still be written and tested against a country that has no localities. A locality carries `lng`/`lat` and **no `bbox`**, and its identity is `codes.osm_type` plus `codes.osm_id`, never its name |
 | ST | `street` | — | — | OpenStreetMap (ODbL) | Label / search — **not** a harvest cell. One row per street per SP |
@@ -143,7 +143,7 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 
 `kind` query params accept either the code (`SP`) or the name (`subplace`). **An `adm` code resolves to whichever word that country's pack uses**, so `kind=ADM3` finds municipalities in South Africa and sub-districts in India without the caller knowing which. A literal word that the country does not use returns nothing rather than an error, the same as a bbox over the sea.
 
-**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country. **South Africa and Singapore answer `subplace` and the United States answers `tract`, and those are the three countries this deployment serves.** India's pack declares `subplace` as well, and Zimbabwe's declares **`ward`** — its finest official tier is ADM3, with nothing below it from any provider — but neither pack is in production, so a call for either country is `404` `no_pack_for_country` and never a cell kind. **The United States declaration became a pack in `0.44.0`**, having been declared in `0.40.0`; until 18 December 2026 this paragraph said there was no United States pack anywhere, in production or development. **Corrected in `0.39.2`**, which named four countries as though each answered. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
+**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country. **South Africa, Singapore and India declare `subplace`, the United States declares `tract`, and Zimbabwe declares `ward`** — its finest official tier is ADM3, with nothing below it from any provider. Those are declarations, which hold wherever a pack is or is not loaded. A country whose pack a deployment does not hold answers `404` `no_pack_for_country` and never a cell kind, and `/v1/places/generations` is what says which those are. **The United States declaration became a pack in `0.44.0`**, having been declared in `0.40.0`; until 18 December 2026 this paragraph said there was no United States pack anywhere, in production or development. **Corrected in `0.39.2`**, which named four countries as though each answered. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
 
 **Until `0.38.0` the default was the literal `subplace` and that was a wrong answer, not a missing one.** `/harvest` and `/geojson` asked without `kind` resolved to `subplace`, so for a pack whose cells are called something else they answered `200` with an empty list — which reads as an empty region rather than as a question that does not fit the pack. The default is now the pack's own floor. `kind=subplace` still works exactly as it did and is simply empty where there is no sub-place tier.
 
@@ -383,7 +383,7 @@ Pin this on the host, with the country. When it changes, refresh cached `area_id
 
 **`attribution` is this country's display duty** — the credits whose sources require acknowledgement, each with the wording that source has approved, and empty where no source asks for one. Build the licence screen from it at boot; see [Attribution is not optional](#attribution-is-not-optional).
 
-**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming. **South Africa and Singapore answer `subplace` and the United States answers `tract`, and those are the three countries this deployment serves** — the first two measured on 4 December 2026, the third on 18 December 2026. India's pack declares `subplace` too and Zimbabwe's declares **`ward`**, and neither is in production, so neither is readable from here: `/v1/places/generations` lists what a deployment actually holds. **Corrected in `0.39.2`**, which listed all four countries without saying two of them answer `404`, and **again in `0.44.0`**, which is when the United States stopped being one of the countries that answered `404`. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
+**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming. **South Africa, Singapore and India declare `subplace`, the United States declares `tract` and Zimbabwe declares `ward`** — the first two confirmed on the wire 4 December 2026 and the third 18 December 2026. A pack a deployment does not hold is not readable from here at all, so this path answers for the loaded packs only and `/v1/places/generations` lists which those are. **Corrected in `0.39.2`**, which listed all four countries without saying two of them answer `404`, and **again in `0.44.0`**, which is when the United States stopped being one of the countries that answered `404`. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
 
 `null` means this deployment has no declaration for that country, which is **not** the same as the field being absent: a country can be configured and hold nothing. On `null`, send no `kind` and take the default. **Do not substitute `subplace`** — that is exactly what this API did until `0.38.0`, and it is why `/harvest` answered `200` with an empty list for a country whose cells are called something else.
 
@@ -528,7 +528,7 @@ reason to read it per layer rather than per pack.
 
 **What to do with it: nothing yet, and one thing not to do.** Do not read a layer appearing here as a licence, and do not read its absence as one. If you show a licence screen, the shape to build towards is this array **beside** `attribution` — the first is what you owe, the second is what is deliberately not owed, and before `0.40.0` the second could not be told from an omission.
 
-`null` means **no layer in this pack declares a scale**. It is not a statement that the boundaries are accurate. **South Africa, Singapore and the United States all answer `null` today, and those are the three countries this deployment serves.** The United States answers `null` for a stated reason rather than an omission: the Census Bureau's own documentation says the TIGER/Line shapefiles are for statistical data collection and tabulation, makes no warranty as to positional accuracy, and states no scale. Zimbabwe cannot answer at all: that pack is loaded in development only, so asking for it returns `404` `no_pack_for_country`. India's is the only pack that declares a scale, and it is not in production either — so on this deployment every answer is `null`. Treat `null` as *unknown*, never as *fine*. **Corrected in `0.39.1`**, which said Zimbabwe answered `null`.
+`null` means **no layer in this pack declares a scale**. It is not a statement that the boundaries are accurate. **Of the five declared packs, exactly one declares a scale: India's ABDB layer, at 1:1000000. The other four declare none and answer `null`.** The United States answers `null` for a stated reason rather than an omission: the Census Bureau's own documentation says the TIGER/Line shapefiles are for statistical data collection and tabulation, makes no warranty as to positional accuracy, and states no scale. **So whether you ever see a non-null answer depends on whether this deployment holds the India pack, which `/v1/places/generations` tells you and this document deliberately does not.** Do not write a client that handles only the `null` branch on the strength of a roster read here. Treat `null` as *unknown*, never as *fine*. **Corrected in `0.39.1`**, which said Zimbabwe answered `null`.
 
 **This is the capability probe, so read `loaded` with the generation.** A country that is configured but not yet ingested answers with its own generation — correctly — and holds nothing. A probe that treated a generation coming back as "ready" would un-hide every Places surface while every read returned empty: a flag that reports ready while nothing works, which is worse than no flag. `loaded: false` is the state to wait on. `GET /v1/places/generations` carries the same field per country, for a host that wants the whole picture.
 
@@ -929,7 +929,7 @@ Zoom → kind ladder (host-enforced): ADM1/ADM2 at country zoom; SP only when cl
 
 | Query | Default |
 |---|---|
-| `kind` | **this pack's harvest cell** — `subplace` for ZA/IN/SG, `ward` for ZW. Pass `cell` for it explicitly. Was the literal `subplace` before `0.38.0` |
+| `kind` | **this pack's harvest cell** (`cell_kind` on `/v1/places/generation`). Pass `cell` for it explicitly. Was the literal `subplace` before `0.38.0`. **This cell enumerated the roster until `0.46.3`, and the enumeration had been eight versions stale; it is quoted below rather than here, because no parameter row in this document may name a country again.** |
 | `west` `south` `east` `north` | **required** for `ward`, `mainplace`, `subplace` (`400` without). Optional for `province`, `district`, `municipality`, which may be fetched pack-wide. |
 | `limit` | 2500 (max 8000) |
 | `simplify` | 0.0006 degrees |
@@ -938,6 +938,30 @@ Zoom → kind ladder (host-enforced): ADM1/ADM2 at country zoom; SP only when cl
 Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
 `count` = features returned; `total` = matches in viewport. If `count < total`, zoom in. Quantise bbox to a tile grid on the host so two members on the same city share a cache key.
+
+**THE ROSTER IS DATA, AND THIS TABLE RESTATED IT FOR EIGHT PUBLISHED VERSIONS.** The `kind`
+default is whatever this pack calls its harvest cell, and the deployment serves that word from
+`cell_kind` on `/v1/places/generation` — three calls, one per country, and no document needs to
+know the answer. This cell listed it anyway, and so listed a roster taken when there were four
+declared packs and three served countries. The United States pack was declared in `0.40.0` and
+loaded in `0.44.0`; this cell never gained it, and from `0.44.0` to `0.46.2` it named four
+countries while the deployment answered for a fifth it did not mention. It read, in full:
+*"this pack's harvest cell — `subplace` for ZA/IN/SG, `ward` for ZW. Pass `cell` for it explicitly."*
+**Reported by a host on
+21 December 2026**, who had hard-coded the literal `subplace` on their viewport reads and drew an
+empty map over New York; the row would not have saved them, because they never read it, but the
+next reader would have been told that the United States is not a country this parameter has an
+answer for.
+
+**WHAT MAKES THIS WORTH A PARAGRAPH IS WHICH SWEEP MISSED IT.** `0.46.2` corrected the `country`
+row of **this table** — the last row above — and left this one, the first row above, naming a
+roster that had been stale for eight versions. The sweep's subject was the `country` default, so
+it visited this table, fixed the row that was its subject, and did not look up. The same host
+described the identical shape on their own side in the same letter: they took a sentence of ours
+naming the by-id paths, fixed the paths it named, and left the viewport reads that had the same
+defect. **A sweep scoped to a sentence finds what the sentence names.** `scripts/check-api-md-no-country-roster.js`
+now fails CI if any parameter row in this document names a pack country at all, which is the only
+rule that would have caught both this row and the four `Default ZA` cells.
 
 ---
 
