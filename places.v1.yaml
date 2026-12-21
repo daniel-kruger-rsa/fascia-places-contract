@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.47.0
+  version: 0.48.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2370,14 +2370,22 @@ components:
 
     KindHeld:
       type: boolean
-      nullable: true
       description: >-
         True when this pack holds EVERY kind named in `kind`, false when at least one of them is
-        absent from it, null when no kind was resolved. It answers the one question a collection
-        could not answer before `0.47.0`: a level the pack does not hold returns `count: 0,
-        total: 0`, and so does a level it holds with nothing in the viewport, and nothing on the
-        wire distinguished them. `GET /v1/places/layers` remains the per-kind authority and is
-        what to read when this is false and `kind` named more than one.
+        absent from it. TWO STATES, NOT THREE: `0.47.0` declared this `nullable` and described a
+        null for "no kind was resolved", and no 200 can carry that -- an unresolvable kind answers
+        400 before this field is reached, so the null was unreachable and is removed in `0.48.0`.
+        A host reported the asymmetry: the body declared three states and the header enum two.
+        THE TRAP IS ABSENCE, NOT NULL. This field is missing entirely from responses that resolve
+        no caller-chosen kind -- `/area/{area_id}/geojson`, `/street/{street_id}/geojson`,
+        `/geonames` -- and from the bare-array form of `/v1/places/harvest`, which cannot carry a
+        foreign member and answers in `x-places-kind-held` instead. So `if (!held)` reads absent
+        as not-held, which is the same defaulting this contract refuses on a refusal, one layer in.
+        Test for the key, not for the value. It answers the one question a collection could not
+        answer before `0.47.0`: a level the pack does not hold returns `count: 0, total: 0`, and
+        so does a level it holds with nothing in the viewport, and nothing on the wire
+        distinguished them. `GET /v1/places/layers` remains the per-kind authority and is what to
+        read when this is false and `kind` named more than one.
       example: false
 
     HarvestSummary:

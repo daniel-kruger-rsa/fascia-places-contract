@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.47.0",
+  "contract": "0.48.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.47.0",
+        "contract": "0.48.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -128,7 +128,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -273,7 +273,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -392,7 +392,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -510,7 +510,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -618,7 +618,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -654,12 +654,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "74e81b9760cd"
+        "build": "f7931f384040"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -676,7 +676,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1083,7 +1083,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1158,7 +1158,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1309,7 +1309,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1746,7 +1746,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2322,7 +2322,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2368,7 +2368,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2535,7 +2535,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2587,7 +2587,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2671,6 +2671,192 @@
         "uncovered_totals.road_km"
       ]
     },
+    "harvest_cells": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/harvest?kind=SP&country=ZA&west=28.02&south=-26.21&east=28.06&north=-26.19",
+        "needs_host_key": true
+      },
+      "why": "THE ONE RESPONSE IN THIS API WHERE A HEADER IS THE ONLY CARRIER, AND UNTIL 0.48.0 THIS FILE HAD NO EXAMPLE OF IT. The summary form above returns an object and carries `held` in the body AND the header. This form -- the same path without `summary=1` -- returns a bare JSON array, which cannot hold a foreign member, so `held` travels in `x-places-kind-held` and nowhere else. 0.47.0 taught this file to record headers FOR this case and then shipped without an example that exercises it: all three examples carrying the header also carried `held` in their body, so a proxy stripping it from the array form passed the entire file. Reported by a host on 21 December 2026, who built the second walk, pointed it at their own proxy, and found it had never forwarded one of these headers at all. IT ADDS NO KEY PATHS AND THAT IS NOT A DEFECT. Its fields -- area_id, name, kind, country, generation -- are a subset of what the areas search example already produces, so `key_paths_unique_to_this_example` is empty and the body coverage is unchanged. The entire value of this example is the header, which is the point being made.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.48.0",
+        "x-places-generation": "stats-sa-2022",
+        "x-places-kind-held": "true"
+      },
+      "response": [
+        {
+          "area_id": "3fe13d39-47fd-8db1-653f-936472b4ce9f",
+          "name": "Berea",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "7963e620-0975-e8c1-5bd6-425d5bb3a8ec",
+          "name": "Braamfontein",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "27d1922f-b841-1122-4129-14a16a97ea0d",
+          "name": "Braamfontein Werf",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "28d2640f-bfbe-8169-d84c-7aa2ea00e66a",
+          "name": "Burghersdorp",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "8f38b486-d521-883d-7d9c-44b01ded5b65",
+          "name": "City and Suburban",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "f89e5591-3f3c-c323-f9b9-ae33025c0372",
+          "name": "Cottesloe",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "131d0281-48df-e2d6-07c6-7633a3d3f58c",
+          "name": "Crown North",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "f0246b69-2062-47ae-f2ec-ae7ddc7ce50d",
+          "name": "Doornfontein",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "0cb4bd54-00f1-1035-0620-c9a4381167f5",
+          "name": "Ferreirasdorp",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "9669b073-a28b-3c44-a69d-e3b20d6afa35",
+          "name": "Fordsburg",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "a1330f5a-7df5-4ae8-40ac-be48ae3b223f",
+          "name": "Hillbrow",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "c09815e2-8494-b870-8c91-b81b789348d3",
+          "name": "Johannesburg CBD",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "395c18de-888a-8419-4f25-b98bedba0572",
+          "name": "Joubert Park",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "1a198438-ff1b-e94c-cfef-9b05b112150a",
+          "name": "Marshallstown",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "c099f733-d9e6-aa34-af9c-c88dd8364008",
+          "name": "Mayfair",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "27962a5b-5757-889d-27c6-8731b377878b",
+          "name": "New Doornfontein",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "6a942f51-bc1e-64e2-eee6-554e46785b90",
+          "name": "Newtown",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "b6148e27-ad22-3fdd-6228-cfeba997d782",
+          "name": "Salisbury Claims",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "5ea3e100-7c4b-4713-8f2a-fed3f0567919",
+          "name": "Selby",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "486a7ff1-a158-2165-7c0a-70f2690b971a",
+          "name": "Troyeville",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "249bcdcf-dc77-083f-b53d-72edd30b7f5c",
+          "name": "University of Witwatersrand",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "763175d9-1426-586e-8065-b444b7ffda38",
+          "name": "Vrededorp",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "3749833a-e11a-d246-03f6-7d86a19baa78",
+          "name": "Westgate",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        },
+        {
+          "area_id": "40be7373-8b20-9865-6387-1cb2a5eddeab",
+          "name": "Yeoville",
+          "kind": "subplace",
+          "country": "ZA",
+          "generation": "stats-sa-2022"
+        }
+      ],
+      "key_paths_unique_to_this_example": []
+    },
     "streets": {
       "request": {
         "method": "GET",
@@ -2681,7 +2867,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2919,7 +3105,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3101,7 +3287,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3235,7 +3421,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3564,7 +3750,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3805,7 +3991,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -3911,7 +4097,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3977,7 +4163,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4037,14 +4223,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.47.0",
+        "contract": "0.48.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4114,7 +4300,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.47.0",
+        "x-places-contract": "0.48.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4168,7 +4354,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.47.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
