@@ -517,9 +517,18 @@ them.** If a credit's holder, text, licence or source moves, that file moves wit
 build fails. So the two cannot drift, which matters here more than it reads: `source` and `text`
 are the fields you match on, and both are pinned.
 
-**Two of the thirteen credits record no licence**, both United States Census Bureau, and the
-table says so in the cell rather than leaving it blank -- a blank reads as "no licence applies",
-which is a claim we are not making. Ask us before relying on either.
+**All thirteen credits record a licence.** Two did not until `0.48.4`, both United States Census
+Bureau, and that was our record being behind rather than a gap at the source: the Bureau's
+Geography Division answered on 14 December 2026 that copyright protection is not available for a
+work of the United States Government under Title 17 U.S.C. Section 105, and asked to be cited as
+the source. Those cells said "Not recorded. Ask us before relying on it" for a week after that --
+telling you to come and ask about a question already settled, with the answer quoted in the same
+row's required wording. If you read that and parked a question, you can unpark it.
+
+One thing about those two is genuinely open and the cells now name it instead of implying it with
+a blank: what the Bureau's repackaging display duty requires of a JSON API, which has no cover and
+no first page. That was asked on 17 December 2026 and is unanswered. Nothing else about either
+credit is waiting on us.
 
 *What this paragraph said between `0.40.0` and `0.48.1`, and why it is worth a note. It told you
 to read our internal provenance record and linked it in a repository hosts cannot open: a 404 to

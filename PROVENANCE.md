@@ -1,6 +1,6 @@
 # Pack provenance
 
-**Generated for contract `0.48.3`.** One row per credit the API can attach to a response. It is generated from the same objects the deployment serves credits from, so it cannot disagree with the wire: if a credit moves, this file moves with it or the build fails.
+**Generated for contract `0.48.4`.** One row per credit the API can attach to a response. It is generated from the same objects the deployment serves credits from, so it cannot disagree with the wire: if a credit moves, this file moves with it or the build fails.
 
 **A host matches a credit on `source` or on `text`.** Both are pinned: neither moves without a changelog entry and a note to the hosts who match on them. `license` and `url` are recorded for your own compliance reading and are not matched on.
 
@@ -16,11 +16,9 @@
 | Statistics South Africa | `Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework` | Stats SA copyright and licensing terms; not resold as a standalone product | [www.statssa.gov.za](https://www.statssa.gov.za/) |
 | Survey of India | `© Survey of India, Administrative Boundary Database` | Permission confirmed 2026-10-15/16 and 2026-12-02: analysis permitted without prior permission; no alteration, modification or redistribution of the geometry; acknowledgement required; NGP 2022 | [surveyofindia.gov.in](https://surveyofindia.gov.in/pages/administrative-boundary-data-base-abdb-) |
 | Urban Redevelopment Authority | `Contains information from URA Master Plan Subzone Boundary, made available under the terms of the Singapore Open Data Licence version 1.0` | Singapore Open Data Licence version 1.0: use, modify and adapt, including derived analyses, commercially or non-commercially; acknowledgement required | [data.gov.sg](https://data.gov.sg/open-data-licence) |
-| U.S. Census Bureau | `Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics` | **Not recorded.** Ask us before relying on it | [www.census.gov](https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html) |
-| U.S. Census Bureau | `Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026` | **Not recorded.** Ask us before relying on it | [www.census.gov](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) |
+| U.S. Census Bureau | `Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics` | No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the source. Free to produce data for their geographies and share it with third parties. The repackaging display duty is asked and unanswered | [www.census.gov](https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html) |
+| U.S. Census Bureau | `Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026` | No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the geography source; TIGER/Line is their registered trademark. The Census Data API terms of service do NOT reach the shapefile downloads. The repackaging display duty is asked and unanswered | [www.census.gov](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) |
 | Zimbabwe National Statistics Agency | `Administrative boundaries: Zimbabwe National Statistics Agency (ZimStat)` | Reaches us under OCHA's CC BY-IGO Common Operational Dataset cod-ab-zwe; attribute ZimStat | [www.zimstat.co.zw](https://www.zimstat.co.zw/) |
-
-**2 of 13 credits record no licence**, and they are named above rather than left blank: U.S. Census Bureau (Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics); U.S. Census Bureau (Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026). A blank cell in a provenance table reads as "no licence applies", which is a claim we are not making. Ask us and we will answer with what we hold.
 
 ## Statements some holders require
 
