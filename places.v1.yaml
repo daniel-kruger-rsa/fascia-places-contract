@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.48.5
+  version: 0.48.6
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1035,6 +1035,18 @@ paths:
     get:
       tags: [resolve]
       summary: Search GeoNames populated places by name
+      description: |
+        Ranked by exact match, then name length, then name — **and from 0.48.6 by `geoname_id`
+        last, so the order is total**. It was not before, and the difference is not cosmetic:
+        this endpoint caps at 20 rows, the United States pack holds 34 places named exactly
+        `Brooklyn`, and every one of them ties on all three ranking keys. Four consecutive calls
+        to production returned four DIFFERENT sets of twenty. **A tie inside a limit changes the
+        answer, not just the order** — a host that caches or pages got no warning. Every list
+        response in this contract now ends on the row's own identifier for the same reason.
+
+        Searching **polygons** rather than place names is /v1/places/areas/search, and which of
+        the two answers a person's own town depends on the pack: a pack whose floor cells are
+        numbered rather than named answers a town name here and `[]` there.
       parameters:
         - in: query
           name: q

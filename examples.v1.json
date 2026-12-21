@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.48.5",
+  "contract": "0.48.6",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.48.5",
+        "contract": "0.48.6",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -128,14 +128,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.48.5",
+        "contract": "0.48.6",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -208,7 +208,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -354,7 +354,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -473,7 +473,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -591,7 +591,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -699,7 +699,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -735,12 +735,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "951e6fec49fb"
+        "build": "db18be391b3a"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -757,7 +757,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1164,7 +1164,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1239,7 +1239,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1390,7 +1390,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1827,7 +1827,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2403,7 +2403,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2458,7 +2458,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2625,7 +2625,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2677,7 +2677,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2771,7 +2771,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2957,7 +2957,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3195,62 +3195,10 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
-        {
-          "area_id": "8ca66f8c-ef38-c53e-ba09-e77f874ac490",
-          "name": "Parktown",
-          "kind": "subplace",
-          "adm": "SP",
-          "country": "ZA",
-          "generation": "stats-sa-2022",
-          "parents": [
-            {
-              "adm": "ADM1",
-              "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
-              "name": "Gauteng",
-              "kind": "province"
-            },
-            {
-              "adm": "ADM2",
-              "area_id": "29d0adfe-bae1-57d7-a453-2462cda0611e",
-              "name": "City of Tshwane",
-              "kind": "district"
-            },
-            {
-              "adm": "ADM3",
-              "area_id": "c12a423a-bf13-5126-bbfe-a2e4b56af1ea",
-              "name": "City of Tshwane",
-              "kind": "municipality"
-            },
-            {
-              "adm": "MP",
-              "area_id": "b7c83431-ad1a-7eb5-af7b-c819337ba262",
-              "name": "Majaneng",
-              "kind": "mainplace"
-            }
-          ],
-          "codes": {
-            "dc_mdb": "TSH",
-            "mn_mdb": "TSH",
-            "pr_mdb": "GP",
-            "source": "stats-sa-census-2022",
-            "dc_name": "City of Tshwane",
-            "mn_name": "City of Tshwane",
-            "mp_code": "7992032",
-            "pr_code": "7",
-            "pr_name": "Gauteng",
-            "sp_code": "799200533"
-          },
-          "bbox": [
-            28.239027,
-            -25.358131,
-            28.252709,
-            -25.349045
-          ]
-        },
         {
           "area_id": "10805070-8a0a-aaef-85dc-e103ee73c06e",
           "name": "Parktown",
@@ -3301,6 +3249,58 @@
             -26.187236,
             28.050186,
             -26.16484
+          ]
+        },
+        {
+          "area_id": "8ca66f8c-ef38-c53e-ba09-e77f874ac490",
+          "name": "Parktown",
+          "kind": "subplace",
+          "adm": "SP",
+          "country": "ZA",
+          "generation": "stats-sa-2022",
+          "parents": [
+            {
+              "adm": "ADM1",
+              "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
+              "name": "Gauteng",
+              "kind": "province"
+            },
+            {
+              "adm": "ADM2",
+              "area_id": "29d0adfe-bae1-57d7-a453-2462cda0611e",
+              "name": "City of Tshwane",
+              "kind": "district"
+            },
+            {
+              "adm": "ADM3",
+              "area_id": "c12a423a-bf13-5126-bbfe-a2e4b56af1ea",
+              "name": "City of Tshwane",
+              "kind": "municipality"
+            },
+            {
+              "adm": "MP",
+              "area_id": "b7c83431-ad1a-7eb5-af7b-c819337ba262",
+              "name": "Majaneng",
+              "kind": "mainplace"
+            }
+          ],
+          "codes": {
+            "dc_mdb": "TSH",
+            "mn_mdb": "TSH",
+            "pr_mdb": "GP",
+            "source": "stats-sa-census-2022",
+            "dc_name": "City of Tshwane",
+            "mn_name": "City of Tshwane",
+            "mp_code": "7992032",
+            "pr_code": "7",
+            "pr_name": "Gauteng",
+            "sp_code": "799200533"
+          },
+          "bbox": [
+            28.239027,
+            -25.358131,
+            28.252709,
+            -25.349045
           ]
         },
         {
@@ -3368,55 +3368,55 @@
     "area_by_id": {
       "request": {
         "method": "GET",
-        "path": "/v1/places/area/8ca66f8c-ef38-c53e-ba09-e77f874ac490",
+        "path": "/v1/places/area/10805070-8a0a-aaef-85dc-e103ee73c06e",
         "needs_host_key": true
       },
       "why": "One cell in full, with its stats object. The id comes from the search above rather than being pinned, so this example cannot rot when a generation changes.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
-        "area_id": "8ca66f8c-ef38-c53e-ba09-e77f874ac490",
+        "area_id": "10805070-8a0a-aaef-85dc-e103ee73c06e",
         "geoname_id": null,
         "name": "Parktown",
         "kind": "subplace",
         "codes": {
-          "dc_mdb": "TSH",
-          "mn_mdb": "TSH",
+          "dc_mdb": "JHB",
+          "mn_mdb": "JHB",
           "pr_mdb": "GP",
           "source": "stats-sa-census-2022",
-          "dc_name": "City of Tshwane",
-          "mn_name": "City of Tshwane",
-          "mp_code": "7992032",
+          "dc_name": "City of Johannesburg",
+          "mn_name": "City of Johannesburg",
+          "mp_code": "7982007",
           "pr_code": "7",
           "pr_name": "Gauteng",
-          "sp_code": "799200533"
+          "sp_code": "798200831"
         },
         "parent_ids": [
-          "b7c83431-ad1a-7eb5-af7b-c819337ba262"
+          "51c7e7b1-b557-1b58-1ace-23166ae8d574"
         ],
         "country": "ZA",
         "generation": "stats-sa-2022",
         "stats": {
-          "road_km": 7.9,
-          "named_road_km": null,
-          "buildings": 641,
+          "road_km": 79.3,
+          "named_road_km": 41.2,
+          "buildings": 2084,
           "population": null,
           "population_method": null,
           "housing_units": null,
           "housing_units_method": null,
-          "crowding_10m": 0.53,
-          "building_candidates": 2,
-          "area_km2": 0.6,
-          "area_m2": 592580,
-          "perimeter_m": 4368,
+          "crowding_10m": 0.23,
+          "building_candidates": 1,
+          "area_km2": 3.9,
+          "area_m2": 3860229,
+          "perimeter_m": 10152,
           "land_class": "urban",
           "centroid": {
-            "lng": 28.245887,
-            "lat": -25.353533
+            "lng": 28.041764,
+            "lat": -26.175816
           }
         },
         "attribution": [
@@ -3509,7 +3509,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3838,7 +3838,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4079,7 +4079,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4194,7 +4194,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4260,7 +4260,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4335,7 +4335,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4385,6 +4385,33 @@
           "lat": 33.76038
         },
         {
+          "geoname_id": "4234474",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "IL",
+          "lng": -90.16594,
+          "lat": 38.65866
+        },
+        {
+          "geoname_id": "4254985",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "IN",
+          "lng": -86.36916,
+          "lat": 39.53921
+        },
+        {
+          "geoname_id": "4285585",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "KY",
+          "lng": -86.57637,
+          "lat": 37.28977
+        },
+        {
           "geoname_id": "4349594",
           "name": "Brooklyn",
           "feature_code": "PPL",
@@ -4392,6 +4419,24 @@
           "admin1": "MD",
           "lng": -76.60219,
           "lat": 39.23039
+        },
+        {
+          "geoname_id": "4419515",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "MS",
+          "lng": -89.18617,
+          "lat": 31.05629
+        },
+        {
+          "geoname_id": "4419516",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "MS",
+          "lng": -90.48648,
+          "lat": 33.17262
         },
         {
           "geoname_id": "4572380",
@@ -4430,6 +4475,24 @@
           "lat": 37.15124
         },
         {
+          "geoname_id": "4800198",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "WV",
+          "lng": -81.04871,
+          "lat": 37.99095
+        },
+        {
+          "geoname_id": "4800199",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "WV",
+          "lng": -80.86343,
+          "lat": 39.63535
+        },
+        {
           "geoname_id": "4828280",
           "name": "Brooklyn",
           "feature_code": "PPL",
@@ -4439,6 +4502,15 @@
           "lat": 32.17377
         },
         {
+          "geoname_id": "4849448",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "IA",
+          "lng": -92.44546,
+          "lat": 41.73361
+        },
+        {
           "geoname_id": "4885703",
           "name": "Brooklyn",
           "feature_code": "PPL",
@@ -4446,78 +4518,6 @@
           "admin1": "IL",
           "lng": -90.76319,
           "lat": 40.22588
-        },
-        {
-          "geoname_id": "4987064",
-          "name": "Brooklyn",
-          "feature_code": "PPL",
-          "capital_of": null,
-          "admin1": "MI",
-          "lng": -84.24828,
-          "lat": 42.10587
-        },
-        {
-          "geoname_id": "5788192",
-          "name": "Brooklyn",
-          "feature_code": "PPL",
-          "capital_of": null,
-          "admin1": "WA",
-          "lng": -123.50988,
-          "lat": 46.77621
-        },
-        {
-          "geoname_id": "5110300",
-          "name": "Brooklyn",
-          "feature_code": "PPLX",
-          "capital_of": null,
-          "admin1": "NY",
-          "lng": -78.74836,
-          "lat": 42.43312
-        },
-        {
-          "geoname_id": "4254985",
-          "name": "Brooklyn",
-          "feature_code": "PPL",
-          "capital_of": null,
-          "admin1": "IN",
-          "lng": -86.36916,
-          "lat": 39.53921
-        },
-        {
-          "geoname_id": "5772039",
-          "name": "Brooklyn",
-          "feature_code": "PPLX",
-          "capital_of": null,
-          "admin1": "UT",
-          "lng": -111.9041,
-          "lat": 40.74828
-        },
-        {
-          "geoname_id": "4285585",
-          "name": "Brooklyn",
-          "feature_code": "PPL",
-          "capital_of": null,
-          "admin1": "KY",
-          "lng": -86.57637,
-          "lat": 37.28977
-        },
-        {
-          "geoname_id": "5715922",
-          "name": "Brooklyn",
-          "feature_code": "PPLX",
-          "capital_of": null,
-          "admin1": "OR",
-          "lng": -122.63732,
-          "lat": 45.4904
-        },
-        {
-          "geoname_id": "5282922",
-          "name": "Brooklyn",
-          "feature_code": "PPL",
-          "capital_of": null,
-          "admin1": "CT",
-          "lng": -71.9498,
-          "lat": 41.78815
         }
       ],
       "key_paths_unique_to_this_example": [
@@ -4537,7 +4537,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4597,14 +4597,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.48.5",
+        "contract": "0.48.6",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4674,7 +4674,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.5",
+        "x-places-contract": "0.48.6",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4728,7 +4728,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.5, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.6, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
