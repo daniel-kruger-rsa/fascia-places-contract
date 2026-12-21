@@ -915,9 +915,9 @@ Do not put thousands of UUIDs on a GET query string. If a server-side remainder 
 | `summary` | no | `1` / `true` → counts only |
 | `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 
-**List:** `[{ "area_id", "name", "kind", "country", "generation" }]` (max 5000, ordered by name). Persist `area_id` **with** `generation`.
+**List:** `[{ "area_id", "name", "kind", "country", "generation" }]` (max 5000, ordered by name). Persist `area_id` **with** `generation`. **This form answers `held` in the `x-places-kind-held` header and nowhere else, from `0.47.0`** -- a JSON array cannot carry a foreign member, and wrapping it in an object would break every client reading it as a list.
 
-**Summary:** `{ "generation", "kind", "uncovered", "covered", "uncovered_totals": { "road_km", "named_road_km", "buildings" } }` — `uncovered_totals` sums `area_stats` over the uncovered cells in the viewport, so a host can report "18 km of road and 2,400 structures still uncovered" rather than a cell count. Values are `null` until the measuring ingest has run; `attribution` accompanies them.
+**Summary:** `{ "generation", "kind", "held", "uncovered", "covered", "uncovered_totals": { "road_km", "named_road_km", "buildings" } }` — `uncovered_totals` sums `area_stats` over the uncovered cells in the viewport, so a host can report "18 km of road and 2,400 structures still uncovered" rather than a cell count. Values are `null` until the measuring ingest has run; `attribution` accompanies them.
 
 ---
 
@@ -938,6 +938,20 @@ Zoom → kind ladder (host-enforced): ADM1/ADM2 at country zoom; SP only when cl
 Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
 `count` = features returned; `total` = matches in viewport. If `count < total`, zoom in. Quantise bbox to a tile grid on the host so two members on the same city share a cache key.
+
+**`held` SAYS WHETHER THE LEVEL YOU ASKED FOR IS ONE THIS PACK HAS. New in `0.47.0`, and it answers a question this document used to leave to correlation.** A level the pack does not hold answers `200` with an empty collection, deliberately, because a question that does not fit a pack is not a bad request. So did a level it holds with nothing in the viewport. Both read `count: 0, total: 0` and **nothing on the wire told them apart** -- a host had to compare the response against `/v1/places/layers` read at boot. Now:
+
+| what you asked | `held` | `count` | what it means |
+|---|---|---|---|
+| a level this pack holds, cells in view | `true` | more than 0 | cells |
+| a level this pack holds, nothing in view | `true` | `0` | nothing here -- pan or zoom |
+| a level this pack does not hold | `false` | `0` | **not a level this pack has** -- read `/v1/places/layers` |
+
+**`true` means EVERY kind named, not some of them.** `kind` may name more than one when an `adm` code resolves to several, so `held` is the conjunction and `false` means at least one is absent. `/v1/places/layers` stays the per-kind authority and is what to read when `held` is `false` and you named more than one.
+
+**It rides in `x-places-kind-held` as well as in the body**, on the same terms as `x-places-generation`: a response should be readable on its own rather than against something you cached at boot. Both are absent from a refusal -- a `403` for a pack that may not serve geometry is decided before `kind` is read at all.
+
+**Asked for by a host on 21 December 2026**, who had drawn an empty map over New York with a hard-coded `kind=subplace` against a pack whose cells are tracts, and who offered us the get-out that `kind=cell` made the question moot. It does not. `cell` stops you *asking* for a level the pack lacks; it says nothing to a client that asks for a **named** level, which is what they were doing and what anyone drawing an administrative overlay does with `ward` or `county`.
 
 **THE ROSTER IS DATA, AND THIS TABLE RESTATED IT FOR EIGHT PUBLISHED VERSIONS.** The `kind`
 default is whatever this pack calls its harvest cell, and the deployment serves that word from

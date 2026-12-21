@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.46.3",
+  "contract": "0.47.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -12,11 +12,15 @@
       "why": "The attribution a licence screen reads. The field that was dropped. No host key.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.46.3",
+        "contract": "0.47.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -123,6 +127,10 @@
       "why": "Every generation a country serves, and which is default.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "default_country": "ZA",
         "default": "stats-sa-2022",
@@ -264,6 +272,10 @@
       "why": "Vintages and supersession per layer, including a LOC row with none.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
@@ -379,6 +391,10 @@
       "why": "THE ADVANCE-WARNING FIELDS, and they are only reachable on a non-default generation. `superseded_from` is the one thing in this API that announces a geography change BEFORE it happens: the 2020 ward layer has carried `superseded_from: 2026-11-04` since 21 October 2026, with `superseded_by` naming the delimitation that replaces it, and `current` is computed against today -- so it read `true` until the cutover morning and flipped itself with no deployment. The default generation carries none of this, because the layer that announced its own retirement is the one that has now been retired. So `0.33.0` LOST example coverage of `superseded_from` on the very release that superseded a layer, and the field a host would poll to see the next one coming became the field no example exercised. A host asked whether /v1/places/layers is the signal to poll; it is, and this example is what keeps the answer true.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "mdb-zaf-2020"
+      },
       "response": {
         "country": "ZA",
         "generation": "mdb-zaf-2020",
@@ -493,6 +509,10 @@
       "why": "The capability probe. `measured` is the field a gate reads.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
@@ -597,6 +617,10 @@
       "why": "THE OTHER ANSWER. `layers.population` and `layers.housing_units` are true here and `layers.buildings` is false, the exact inverse of the South African example above. Read the two together: these three are complements rather than a ladder, so logic of the form \"no buildings, estimate from population\" is exactly inverted between them. This is also the only example in the file where either new 0.45.0 boolean is true -- every stats example here is South African, so without this one the release that added the two measures would publish no example showing either of them held.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "census-tiger-2026"
+      },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
@@ -629,9 +653,13 @@
       "why": "Build fingerprint. A host comparing builds reads this.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "ok": true,
-        "build": "5f0a0f048f09"
+        "build": "74e81b9760cd"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -647,6 +675,10 @@
       "why": "A coordinate inside Igoda: every official tier present, which is what makes it the example worth asserting against. Chosen because it resolves six tiers, not five.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "area_id": "ca146e27-8221-608f-5f5d-48f192c00339",
         "geoname_id": null,
@@ -1050,6 +1082,10 @@
       "why": "A coordinate with NO cell, which until 0.36.0 no example showed -- so the one response shape a host must handle defensively was the one this file never published. It carries `no_cell.reason = outside_all_layers`, and it is chosen offshore of Cape Point rather than over a land gap so that the reason is unambiguous: there is no polygon of any kind there, in a pack whose land coverage is complete. A host was told in prose to treat an absent cell as outside coverage; this is the same statement on the wire.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "lng": 18,
         "lat": -34.6,
@@ -1121,6 +1157,10 @@
       "why": "The OTHER miss, and the one a host is most likely to mishandle: the pack holds this coordinate -- it is the same Igoda point as the `point` example, which resolves six tiers -- and holds nothing at the layer asked for, so the answer is `no_cell.reason = kind_not_present_here` with `no_cell.kind` echoing LOC. It is NOT outside coverage, and rendering it as such is the mistake this example exists to prevent. LOC is the reliable way to reach it, because a locality holds no polygon and so no coordinate is ever inside one -- which this file first recorded as a reason the field COULD NOT be covered, before a probe against production answered it in one call.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "lng": 27.9,
         "lat": -33.03,
@@ -1268,6 +1308,10 @@
       "why": "Faerie Glen with `include=building`, so `building_id`, `area_m2` and `source_ref` are exercised. Replaced a second plain /point call that was added to cover `street` and covered nothing: the Igoda probe already carries a street, which the coverage report showed and the comment claiming otherwise did not.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "area_id": "84c51cdd-ec6d-b48a-d732-60eaec61a175",
         "geoname_id": null,
@@ -1701,11 +1745,17 @@
       "why": "A FeatureCollection: `type`, `features` and the per-feature shape a map layer reads.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022",
+        "x-places-kind-held": "true"
+      },
       "response": {
         "type": "FeatureCollection",
         "generation": "stats-sa-2022",
         "kind": "subplace",
         "adm": "SP",
+        "held": true,
         "count": 5,
         "total": 23,
         "features": [
@@ -2262,6 +2312,52 @@
         "features[].properties.adm"
       ]
     },
+    "geojson_level_not_held": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/geojson?west=-74.02&south=40.70&east=-73.93&north=40.80&kind=subplace&country=US",
+        "needs_host_key": true
+      },
+      "why": "THE OTHER HALF OF `held`, AND THE REASON THE FIELD EXISTS. The example above asks a pack for a level it holds and gets cells. This one asks the United States pack for `subplace`, which it does not have -- its cells are tracts -- and gets `held: false` with an empty collection. A level a pack lacks and a level it holds with nothing in the viewport BOTH answer `count: 0, total: 0`, deliberately, because a question that does not fit a pack is not a bad request. Before 0.47.0 nothing on the wire told them apart, and a host drew an empty map over New York because of it. Paired with the example above, this file now shows both readings rather than only the happy one. ONE THING IT STILL CANNOT SHOW: on `GET /v1/places/harvest` without `summary=1` the answer rides in the `x-places-kind-held` header, because a bare JSON array cannot carry a foreign member. This file records bodies and not headers, so a proxy that strips that header passes every assertion here -- which is the failure mode this whole file exists to catch, one layer along.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "census-tiger-2026",
+        "x-places-kind-held": "false"
+      },
+      "response": {
+        "type": "FeatureCollection",
+        "generation": "census-tiger-2026",
+        "kind": "subplace",
+        "adm": "SP",
+        "held": false,
+        "count": 0,
+        "total": 0,
+        "features": [],
+        "attribution": [
+          {
+            "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
+            "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
+            "layers": [
+              "counts_census_dhc_2020"
+            ]
+          },
+          {
+            "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+            "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
+            "layers": [
+              "polygons_tiger"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": []
+    },
     "geonames": {
       "request": {
         "method": "GET",
@@ -2271,6 +2367,10 @@
       "why": "The second FeatureCollection, and the one whose credit nobody was being shown. Until 0.32.0 this endpoint carried no `attribution` key at all -- not an empty array, no key, measured against production on 31 October 2026 -- because the layer recorded GeoNames CC BY 4.0 as a licence with no credit object, so there was nothing to serve even had it asked. Both halves are fixed now, and an example is what keeps them fixed: a transport that drops `attribution` on this path leaves a licence duty unmet and every other example still passing.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "type": "FeatureCollection",
         "generation": "stats-sa-2022",
@@ -2434,6 +2534,10 @@
       "why": "One structure in full, which is where `source_ref` lives -- a point candidate does not carry it. The id comes from the building probe rather than being pinned.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "building_id": "c086dd8e-6f84-65bc-afa0-4b88c280aa67",
         "generation": "stats-sa-2022",
@@ -2482,9 +2586,15 @@
       "why": "The gating numbers: `covered`, `uncovered` and `uncovered_totals`. A proxy that allowlists paths and drops these leaves a host's gate reading a confident zero.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022",
+        "x-places-kind-held": "true"
+      },
       "response": {
         "generation": "stats-sa-2022",
         "kind": "subplace",
+        "held": true,
         "uncovered": 454,
         "covered": 0,
         "uncovered_totals": {
@@ -2570,6 +2680,10 @@
       "why": "Street hits with `length_m`, and the ODbL credit that must ride with them.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "generation": "stats-sa-2022",
         "attribution": [
@@ -2754,6 +2868,7 @@
       "why": "A refusal is forwarded too, and `code` is what a host branches on. One host's own layer answers the same code for two opposite conditions, so a transport that drops `code` leaves a host unable to tell what went wrong.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {},
       "response": {
         "error": {
           "code": "no_pack_for_country",
@@ -2778,6 +2893,7 @@
       "why": "The same 404 `no_pack_for_country` as `refused_no_pack`, on /v1/places/point. Added 28 Oct 2026 for a host whose proxy allowlists paths and does not admit /v1/places/generation: their own layer answered that example before it left them, so their check on `error.code` passed without ever reaching us. Same coordinate as the `point` example, so the only difference between the two is the country and therefore the refusal. Needs a host key: requireHost runs before the country check, so a keyless call here is 401 and never refuses on the pack.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {},
       "response": {
         "error": {
           "code": "no_pack_for_country",
@@ -2802,6 +2918,10 @@
       "why": "Hits with `bbox`, parents and codes. The shape a mapper consumes.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": [
         {
           "area_id": "8ca66f8c-ef38-c53e-ba09-e77f874ac490",
@@ -2980,6 +3100,10 @@
       "why": "One cell in full, with its stats object. The id comes from the search above rather than being pinned, so this example cannot rot when a generation changes.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "area_id": "8ca66f8c-ef38-c53e-ba09-e77f874ac490",
         "geoname_id": null,
@@ -3110,6 +3234,10 @@
       "why": "THE TWO BASES AND AN EMBEDDED COLLECTION IN ONE RESPONSE, which is the only place a host can see that they are different questions rather than two views of one. `stats.within` is measured at ingest over the features ASSIGNED to this cell; `stats.intersects` is measured at request time over the features whose GEOMETRY touches it; `properties.streets` is the assigned set as features, with `total` and `returned` kept apart. The intersecting count exceeds the collection's total by the roads that touch the boundary while belonging next door, and a transport that collapsed the two would be reporting one cell's streets as another's. THE CELL COMES FROM THE STREET SEARCH ABOVE, not from the area search, and that is a measurement rather than a preference: `areas/search?q=Parktown` returns two subplaces of that name in stats-sa-2022, 0.59 km2 and 3.86 km2, and the first hit is the small one with ZERO streets assigned or intersecting. Nationally only 9,850 of 24,743 subplaces hold a named street, so a cell picked by name is more likely than not to produce an empty collection -- an example whose `items` is `[]` documents the key and none of the shape. A cell taken from a street hit has at least one by construction.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "type": "FeatureCollection",
         "generation": "stats-sa-2022",
@@ -3435,6 +3563,10 @@
       "why": "THE NARROWED FORM, which exists for a reason a host cannot see from the wide one: `fields=streets` asks for a count the spatial index answers, so it needs no clipping and is exempt from the ceiling the clipped measures are subject to -- a whole province answers in about 600 ms where a clipped measure on the same polygon is refused. This is also the only example carrying `stats.fields`, the echo of what was asked for, which a client should read instead of inferring what it got from which keys arrived.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "type": "FeatureCollection",
         "generation": "stats-sa-2022",
@@ -3672,6 +3804,10 @@
       "why": "POPULATION AND HOUSING UNITS WITH A REAL VALUE, and the two method strings beside them. Both read `census_dhc_2020_tract`: the 2020 Decennial Census publishes both per tract and the tract is this pack's harvest cell, so neither figure is apportioned and the method says so. Read `buildings` in the same block: it is NULL here while a South African cell carries a number, because the footprint source does not cover this country -- one response showing a measured count and an absent one side by side. AND THE TWO CREDITS ARE BOTH IN `attribution`, naming one holder and two products: the boundaries are TIGER/Line 2026 and the counts are the 2020 census, six years apart, so a host rendering a figure beside a boundary can see which year each half is.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "census-tiger-2026"
+      },
       "response": {
         "type": "FeatureCollection",
         "generation": "census-tiger-2026",
@@ -3774,6 +3910,10 @@
       "why": "A locality hit from PRODUCTION, reproducible with your own host key. Covers `codes.same_name_as_parent`, which 2,134 of South Africa's 9,215 localities carry and a host's gate reads; `codes.osm_type`/`codes.osm_id`, which are a locality's identity rather than its name; and `lng`/`lat` with `bbox` ABSENT, which is what a point-shaped cell returns -- a transport that substitutes a zero-extent box for the missing bbox would pass every other example here. Aeroton is a locality whose name matches its sub-place parent's, which is why it carries the mark.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": [
         {
           "area_id": "26e282cc-cacc-5cfe-9f5f-762ece184ffc",
@@ -3836,6 +3976,10 @@
       "why": "The same shape from a pack whose official tiers differ: India fills one place level below ADM3, so this locality's parent chain is shorter than the South African one above. From the dev deployment, because India is not in production -- so a host that cannot reach that deployment should skip it and read `locality_search_za` instead. It stays after South Africa made it non-essential, for two reasons: the second-deployment mechanism has to keep running to keep working, and the mark is the COMMON case there and the uncommon case here -- 18,672 of the 34,424 localities in the India pack this generator reads carry it, against 2,134 of South Africa's 9,215 -- so a host sizing a gate on it from South Africa alone would be measuring the rarer half.",
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": [
         {
           "area_id": "8cb8005c-6bfe-5806-9ad2-2f73f12c68ef",
@@ -3892,11 +4036,15 @@
       "why": "The pack properties a host would otherwise assume, on the one pack that states them. `geometry_scale` is non-null here and carries the whole object: Survey of India said 1:1,000,000 on 2 December 2026, which SUPERSEDES the 1:50,000 and 12.5 m in their own published metadata -- so `superseded` is the shape of a custodian correcting themselves, and a transport that drops it leaves a host reading the finer number as current. At 1:1,000,000 a quarter-millimetre of map is 250 m on the ground, which is wider than 5,269 of this pack's 44,659 villages, so this is the field that decides whether a point query can be asked at all. From the dev deployment, because India is not in production: a host that cannot reach it should print these paths beside the skip rather than count them checked. `null` on this field NEVER means fine -- it means no custodian has stated one, which is what South Africa's `generation` example above shows.",
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "in-abdb-2025"
+      },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.46.3",
+        "contract": "0.47.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -3965,6 +4113,10 @@
       "why": "What became of a cell, with `basis` on every successor. New in 0.28.0.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.47.0",
+        "x-places-generation": "stats-sa-2022"
+      },
       "response": {
         "country": "ZA",
         "from": "mdb-zaf-2020",
@@ -4016,7 +4168,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.46.3, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.47.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].area_id",
@@ -4184,6 +4336,7 @@
     "guidance",
     "guidance.building_candidates",
     "guidance.entrance_picker",
+    "held",
     "kind",
     "lat",
     "layers",
@@ -4454,7 +4607,13 @@
     "uncovered_totals.named_road_km",
     "uncovered_totals.road_km"
   ],
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 435 key paths in this file, 162 have exactly one producer and are attributable this way; the other 273 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "header_names_covered": [
+    "x-places-contract",
+    "x-places-generation",
+    "x-places-kind-held"
+  ],
+  "_headers_note": "THIS FILE RECORDS HEADERS AS WELL AS BODIES, FROM 0.47.0, AND A GATE THAT WALKS ONLY THE BODIES NOW HAS A HOLE IN IT. Every example carries `response_headers`: the x-places-* headers that response actually returned, and `header_names_covered` at the foot of this document is their union. Assert them exactly as you assert key paths -- fetch the example's path through your own transport and compare. THEY ARE A SEPARATE ARRAY ON PURPOSE: a gate walking `key_paths_covered` asks of each entry 'is this path in the body I received', and a header name is not a body path, so folding them together would fail a correct transport. WHY THIS BECAME NECESSARY: 0.47.0 added `held`, which says whether the level you asked for is one this pack has, and `GET /v1/places/harvest` without `summary=1` answers a bare JSON array -- which cannot carry a foreign member, so on that one path the answer travels in `x-places-kind-held` and nowhere else. Until this file recorded headers, a proxy that stripped it passed every assertion here while removing the answer in transit. COMPARE PER EXAMPLE AND NOT GLOBALLY: a refusal legitimately carries fewer headers, because a 404 for a country with no pack asserts no generation and never resolved a kind. Expect the headers THIS example shows, not the union.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 436 key paths in this file, 162 have exactly one producer and are attributable this way; the other 274 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "by_parent",
     "by_parent_km2",

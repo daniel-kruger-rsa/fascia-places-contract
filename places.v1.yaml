@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.46.3
+  version: 0.47.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1498,7 +1498,13 @@ paths:
         - $ref: "#/components/parameters/generation"
       responses:
         "200":
-          description: Array of cells, or counts when summary=1
+          description: >-
+            Array of cells, or counts when summary=1. The array form carries held in the
+            x-places-kind-held header only: a JSON array cannot hold a foreign member, and
+            wrapping it would break every client reading it as a list.
+          headers:
+            x-places-kind-held:
+              $ref: "#/components/headers/KindHeld"
           content:
             application/json:
               schema:
@@ -1544,11 +1550,25 @@ paths:
           schema: { type: integer, default: 2500, minimum: 1, maximum: 8000 }
       responses:
         "200":
-          description: FeatureCollection with count and total
+          description: FeatureCollection with count, total and held
+          headers:
+            x-places-kind-held:
+              $ref: "#/components/headers/KindHeld"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/FeatureCollection"
+                # allOf RATHER THAN A FIELD ON FeatureCollection, WHICH FOUR PATHS SHARE. Only
+                # this path and /harvest resolve a `kind` the caller chose, so only these two can
+                # answer whether that level is held. Declaring `held` on the shared component
+                # would promise it on /area/{id}/geojson, /street/{street_id}/geojson and
+                # /geonames, which never set it -- a parameter documented once and served three
+                # times, which is the defect 0.46.3 spent four versions sweeping up.
+                allOf:
+                  - $ref: "#/components/schemas/FeatureCollection"
+                  - type: object
+                    properties:
+                      held:
+                        $ref: "#/components/schemas/KindHeld"
         "400": { $ref: "#/components/responses/BadRequest" }
         "404": { $ref: "#/components/responses/NoPackForCountry" }
         "403": { $ref: "#/components/responses/GeometryNotServed" }
@@ -1609,6 +1629,20 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
 
 components:
+  headers:
+    KindHeld:
+      description: >-
+        Whether every kind named in the request is one this pack actually holds. Present on the
+        two paths that resolve a caller-chosen kind. It carries the same answer as the `held`
+        field in the body, and on `GET /v1/places/harvest` without `summary=1` -- whose body is
+        a bare JSON array -- it is the only place the answer can go. Absent when no kind was
+        resolved, which includes every refusal: a 403 for a pack that may not serve geometry is
+        decided before the kind is read.
+      schema:
+        type: string
+        enum: ["true", "false"]
+      example: "false"
+
   securitySchemes:
     hostKey:
       type: http
@@ -2334,11 +2368,25 @@ components:
             lng: { type: number }
             lat: { type: number }
 
+    KindHeld:
+      type: boolean
+      nullable: true
+      description: >-
+        True when this pack holds EVERY kind named in `kind`, false when at least one of them is
+        absent from it, null when no kind was resolved. It answers the one question a collection
+        could not answer before `0.47.0`: a level the pack does not hold returns `count: 0,
+        total: 0`, and so does a level it holds with nothing in the viewport, and nothing on the
+        wire distinguished them. `GET /v1/places/layers` remains the per-kind authority and is
+        what to read when this is false and `kind` named more than one.
+      example: false
+
     HarvestSummary:
       type: object
       properties:
         generation: { type: string }
         kind: { type: string, example: subplace }
+        held:
+          $ref: "#/components/schemas/KindHeld"
         uncovered: { type: integer }
         covered: { type: integer }
         uncovered_totals:
