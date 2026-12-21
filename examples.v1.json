@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.48.4",
+  "contract": "0.48.5",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.48.4",
+        "contract": "0.48.5",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -118,6 +118,86 @@
       },
       "key_paths_unique_to_this_example": []
     },
+    "generation_us": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/generation?country=US",
+        "needs_host_key": false
+      },
+      "why": "THE DISPLAY DUTY A LICENCE SCREEN RENDERS, for the second pack in production, with no host key. Read it against the South African example above, which carries a different number of credits from different suppliers under different licences: the duty is a property of the PACK and not of this API, so a host that renders one country's array and reuses the markup has nothing to change, while a host that hard-codes the rows has everything to change. Three credits here -- two United States Census Bureau, one GeoNames -- and the GeoNames row is why this example exists: its licence is CC BY 4.0, which obliges credit, and it joined this country's duty on 21 December 2026 without any contract change, because a layer loading is not a release.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.48.5",
+        "x-places-generation": "census-tiger-2026"
+      },
+      "response": {
+        "country": "US",
+        "generation": "census-tiger-2026",
+        "loaded": true,
+        "contract": "0.48.5",
+        "attribution": [
+          {
+            "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
+            "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
+            "layers": [
+              "counts_census_dhc_2020"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+            "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
+            "source": "U.S. Census Bureau",
+            "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
+            "layers": [
+              "polygons_tiger"
+            ]
+          }
+        ],
+        "cell_kind": "tract",
+        "geometry_scale": null,
+        "no_rights_claimed": [
+          {
+            "layer": "polygons_tiger",
+            "stated": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source.",
+            "stated_by": "U.S. Census Bureau",
+            "stated_on": "2026-11-23",
+            "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc.pdf"
+          }
+        ],
+        "boundary_provenance": [
+          {
+            "layer": "polygons_tiger",
+            "determined_by": "U.S. Census Bureau, Geography Division",
+            "obtained_from": "census.gov, the TIGER/Line shapefile downloads",
+            "from_determining_body": true,
+            "kinds": [
+              "county",
+              "state",
+              "tract"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "no_rights_claimed[].layer",
+        "no_rights_claimed[].stated",
+        "no_rights_claimed[].stated_by",
+        "no_rights_claimed[].stated_on",
+        "no_rights_claimed[].url"
+      ]
+    },
     "generations": {
       "request": {
         "method": "GET",
@@ -128,7 +208,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -195,10 +275,11 @@
             "generations": [
               {
                 "generation": "census-tiger-2026",
-                "loaded_at": "2026-12-19T10:11:25.354Z",
+                "loaded_at": "2026-12-21T13:58:41.458Z",
                 "layers": [
                   "counts_census_dhc_2020",
                   "derived",
+                  "points_geonames",
                   "polygons_tiger"
                 ],
                 "default": true
@@ -273,7 +354,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -392,7 +473,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -510,7 +591,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -618,7 +699,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -627,7 +708,7 @@
         "measured": false,
         "layers": {
           "cells": true,
-          "geonames": false,
+          "geonames": true,
           "streets": false,
           "cell_stats": true,
           "neighbours": true,
@@ -654,12 +735,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "a497e99e44da"
+        "build": "951e6fec49fb"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -676,7 +757,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1083,7 +1164,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1158,7 +1239,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1309,7 +1390,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1746,7 +1827,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2322,7 +2403,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2343,6 +2424,15 @@
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
             "layers": [
               "counts_census_dhc_2020"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
             ]
           },
           {
@@ -2368,7 +2458,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2535,7 +2625,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2587,7 +2677,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2681,7 +2771,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2867,7 +2957,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3105,7 +3195,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3264,7 +3354,6 @@
         }
       ],
       "key_paths_unique_to_this_example": [
-        "[].bbox",
         "[].codes.dc_mdb",
         "[].codes.dc_name",
         "[].codes.mn_mdb",
@@ -3273,7 +3362,6 @@
         "[].codes.pr_code",
         "[].codes.pr_mdb",
         "[].codes.pr_name",
-        "[].codes.source",
         "[].codes.sp_code"
       ]
     },
@@ -3287,7 +3375,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3421,7 +3509,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3750,7 +3838,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3991,7 +4079,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4075,6 +4163,15 @@
             ]
           },
           {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
             "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
             "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
             "source": "U.S. Census Bureau",
@@ -4097,7 +4194,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4153,6 +4250,283 @@
       ],
       "key_paths_unique_to_this_example": []
     },
+    "areas_search_us": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/areas/search?q=Denver&country=US&limit=3",
+        "needs_host_key": true
+      },
+      "why": "THE POLYGON SEARCH AGAINST A SECOND PRODUCTION PACK, reproducible with your own host key. The US pack fills ADM1 `state`, ADM2 `county` and SP `tract`, so this answers with a county and its state parent -- and `codes` carries the Census Bureau's own identifiers (`geoid`, `statefp`, `countyfp`, `countyns`, `lsad`, `mtfcc`, `funcstat`) rather than the South African `sp_code`/`mp_code` of the examples above, which is the thing a host hard-coding `codes.sp_code` needs to see fail. **READ THIS BESIDE `search_us`.** A town name that is not a state or a county returns `[]` here: this path searches polygons, and the floor polygon of this pack is a numbered tract.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.48.5",
+        "x-places-generation": "stats-sa-2022"
+      },
+      "response": [
+        {
+          "area_id": "a700b305-8f8a-88c5-75fd-71d893954780",
+          "name": "Denver County",
+          "kind": "county",
+          "adm": "ADM2",
+          "country": "US",
+          "generation": "census-tiger-2026",
+          "parents": [
+            {
+              "adm": "ADM1",
+              "area_id": "98b19b5f-317d-7c99-e8d7-3dcfb35523d1",
+              "name": "Colorado",
+              "kind": "state"
+            }
+          ],
+          "codes": {
+            "lsad": "06",
+            "csafp": "216",
+            "geoid": "08031",
+            "mtfcc": "G4020",
+            "cbsafp": "19740",
+            "source": "tiger-2026",
+            "classfp": "H6",
+            "geoidfq": "0500000US08031",
+            "statefp": "08",
+            "aland_m2": 396460168,
+            "countyfp": "031",
+            "countyns": "00198131",
+            "funcstat": "C",
+            "metdivfp": null,
+            "awater_m2": 4275565,
+            "geoid_seed": "fascia-us-county:08031",
+            "name_source": "Denver"
+          },
+          "bbox": [
+            -105.109924,
+            39.614311,
+            -104.599581,
+            39.914178
+          ]
+        }
+      ],
+      "key_paths_unique_to_this_example": [
+        "[].codes.aland_m2",
+        "[].codes.awater_m2",
+        "[].codes.cbsafp",
+        "[].codes.classfp",
+        "[].codes.countyfp",
+        "[].codes.countyns",
+        "[].codes.csafp",
+        "[].codes.funcstat",
+        "[].codes.geoid",
+        "[].codes.geoid_seed",
+        "[].codes.geoidfq",
+        "[].codes.lsad",
+        "[].codes.metdivfp",
+        "[].codes.mtfcc",
+        "[].codes.name_source",
+        "[].codes.statefp"
+      ]
+    },
+    "search_us": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/search?q=Brooklyn&country=US",
+        "needs_host_key": true
+      },
+      "why": "THE PLACE-NAME SEARCH, which had no example in any country until 0.48.5. This is the path that answers what a person types, and it is a different question from `areas/search`: it reads GeoNames populated places rather than the pack's polygons, so it returns points with `feature_code` and `admin1` and NO `bbox`, `parents` or `codes`. A host that resolves a member's town through `areas/search` will get `[]` for most American towns and the right answer here. `capital_of` is populated from `feature_code`, and Brooklyn is `PPLA2` -- a seat of a second-order division -- so this example covers the non-null case that South Africa's own place names would not have shown. Twenty-plus rows come back for one name across a dozen states, which is the other thing to see: a name is not an identity in this response.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.48.5",
+        "x-places-generation": "stats-sa-2022"
+      },
+      "response": [
+        {
+          "geoname_id": "4051910",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "AL",
+          "lng": -86.17106,
+          "lat": 31.31295
+        },
+        {
+          "geoname_id": "4051911",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "AL",
+          "lng": -86.77107,
+          "lat": 31.26267
+        },
+        {
+          "geoname_id": "4051912",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "AL",
+          "lng": -86.61527,
+          "lat": 34.22593
+        },
+        {
+          "geoname_id": "4148971",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "FL",
+          "lng": -81.67454,
+          "lat": 30.32357
+        },
+        {
+          "geoname_id": "4184544",
+          "name": "Brooklyn",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "GA",
+          "lng": -84.39493,
+          "lat": 33.76038
+        },
+        {
+          "geoname_id": "4349594",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "MD",
+          "lng": -76.60219,
+          "lat": 39.23039
+        },
+        {
+          "geoname_id": "4572380",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "SC",
+          "lng": -81.92566,
+          "lat": 35.18068
+        },
+        {
+          "geoname_id": "4572381",
+          "name": "Brooklyn",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "SC",
+          "lng": -81.21287,
+          "lat": 34.69875
+        },
+        {
+          "geoname_id": "4749191",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "VA",
+          "lng": -79.15807,
+          "lat": 36.67292
+        },
+        {
+          "geoname_id": "4749192",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "VA",
+          "lng": -80.56034,
+          "lat": 37.15124
+        },
+        {
+          "geoname_id": "4828280",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "GA",
+          "lng": -84.70853,
+          "lat": 32.17377
+        },
+        {
+          "geoname_id": "4885703",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "IL",
+          "lng": -90.76319,
+          "lat": 40.22588
+        },
+        {
+          "geoname_id": "4987064",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "MI",
+          "lng": -84.24828,
+          "lat": 42.10587
+        },
+        {
+          "geoname_id": "5788192",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "WA",
+          "lng": -123.50988,
+          "lat": 46.77621
+        },
+        {
+          "geoname_id": "5110300",
+          "name": "Brooklyn",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "NY",
+          "lng": -78.74836,
+          "lat": 42.43312
+        },
+        {
+          "geoname_id": "4254985",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "IN",
+          "lng": -86.36916,
+          "lat": 39.53921
+        },
+        {
+          "geoname_id": "5772039",
+          "name": "Brooklyn",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "UT",
+          "lng": -111.9041,
+          "lat": 40.74828
+        },
+        {
+          "geoname_id": "4285585",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "KY",
+          "lng": -86.57637,
+          "lat": 37.28977
+        },
+        {
+          "geoname_id": "5715922",
+          "name": "Brooklyn",
+          "feature_code": "PPLX",
+          "capital_of": null,
+          "admin1": "OR",
+          "lng": -122.63732,
+          "lat": 45.4904
+        },
+        {
+          "geoname_id": "5282922",
+          "name": "Brooklyn",
+          "feature_code": "PPL",
+          "capital_of": null,
+          "admin1": "CT",
+          "lng": -71.9498,
+          "lat": 41.78815
+        }
+      ],
+      "key_paths_unique_to_this_example": [
+        "[].admin1",
+        "[].capital_of",
+        "[].feature_code",
+        "[].geoname_id"
+      ]
+    },
     "locality_search_in": {
       "request": {
         "method": "GET",
@@ -4163,7 +4537,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4223,14 +4597,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.48.4",
+        "contract": "0.48.5",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4300,7 +4674,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.4",
+        "x-places-contract": "0.48.5",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4354,17 +4728,34 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.4, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.5, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
+    "[].admin1",
     "[].area_id",
     "[].bbox",
+    "[].capital_of",
     "[].codes",
+    "[].codes.aland_m2",
+    "[].codes.awater_m2",
+    "[].codes.cbsafp",
+    "[].codes.classfp",
+    "[].codes.countyfp",
+    "[].codes.countyns",
+    "[].codes.csafp",
     "[].codes.dc_mdb",
     "[].codes.dc_name",
+    "[].codes.funcstat",
+    "[].codes.geoid",
+    "[].codes.geoid_seed",
+    "[].codes.geoidfq",
+    "[].codes.lsad",
+    "[].codes.metdivfp",
     "[].codes.mn_mdb",
     "[].codes.mn_name",
     "[].codes.mp_code",
+    "[].codes.mtfcc",
+    "[].codes.name_source",
     "[].codes.osm_id",
     "[].codes.osm_type",
     "[].codes.place",
@@ -4374,9 +4765,12 @@
     "[].codes.same_name_as_parent",
     "[].codes.source",
     "[].codes.sp_code",
+    "[].codes.statefp",
     "[].codes.vintage",
     "[].country",
+    "[].feature_code",
     "[].generation",
+    "[].geoname_id",
     "[].kind",
     "[].lat",
     "[].lng",
@@ -4687,6 +5081,11 @@
     "no_cell.kind",
     "no_cell.reason",
     "no_rights_claimed",
+    "no_rights_claimed[].layer",
+    "no_rights_claimed[].stated",
+    "no_rights_claimed[].stated_by",
+    "no_rights_claimed[].stated_on",
+    "no_rights_claimed[].url",
     "ok",
     "parent_ids",
     "place",
@@ -4799,7 +5198,7 @@
     "x-places-kind-held"
   ],
   "_headers_note": "THIS FILE RECORDS HEADERS AS WELL AS BODIES, FROM 0.47.0, AND A GATE THAT WALKS ONLY THE BODIES NOW HAS A HOLE IN IT. Every example carries `response_headers`: the x-places-* headers that response actually returned, and `header_names_covered` at the foot of this document is their union. Assert them exactly as you assert key paths -- fetch the example's path through your own transport and compare. THEY ARE A SEPARATE ARRAY ON PURPOSE: a gate walking `key_paths_covered` asks of each entry 'is this path in the body I received', and a header name is not a body path, so folding them together would fail a correct transport. WHY THIS BECAME NECESSARY: 0.47.0 added `held`, which says whether the level you asked for is one this pack has, and `GET /v1/places/harvest` without `summary=1` answers a bare JSON array -- which cannot carry a foreign member, so on that one path the answer travels in `x-places-kind-held` and nowhere else. Until this file recorded headers, a proxy that stripped it passed every assertion here while removing the answer in transit. COMPARE PER EXAMPLE AND NOT GLOBALLY: a refusal legitimately carries fewer headers, because a 404 for a country with no pack asserts no generation and never resolved a kind. Expect the headers THIS example shows, not the union.",
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 436 key paths in this file, 162 have exactly one producer and are attributable this way; the other 274 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 461 key paths in this file, 185 have exactly one producer and are attributable this way; the other 276 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "by_parent",
     "by_parent_km2",
@@ -4808,8 +5207,7 @@
     "km2",
     "method",
     "newer_edition_km2",
-    "rejected",
-    "stated"
+    "rejected"
   ],
   "_not_covered_why": {
     "by_parent": "`cells_uncovered.detail.by_parent` breaks the total down by the parent area each piece falls in, largest first, and is NOT exhaustive. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
@@ -4819,7 +5217,6 @@
     "km2": "`cells_uncovered.km2` is the square kilometres of a newer edition's land that this pack has no cell for. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
     "method": "`cells_uncovered.detail.method` states how, so the number can be argued with rather than only believed. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
     "newer_edition_km2": "`cells_uncovered.detail.newer_edition_km2` is the denominator behind `share`. It is uncovered because no pack in any deployment carries a `cells_uncovered` row yet: the block is null until the measurement is transferred with the restricted stats key, which is an operator step rather than a deploy. Singapore's is measured and committed as a payload, not yet applied. The null itself IS covered on the ZA response, so what is unverified is the inner shape and not the field's presence. Earliest it can be covered: the first regeneration after that transfer. Until then assert nothing on it through this file and treat your transport as unverified for it. TWO OF ITS SIBLINGS, `detail.share` and `detail.measured`, ARE ABSENT FROM THE LIST ABOVE FOR A DIFFERENT REASON and are just as unverified: that list is keyed by bare property NAME, and both names are already covered by unrelated fields -- `measured` is the boolean on this very endpoint saying whether a country has been measured at all. Read a bare name there as `some field of this name is covered`, never as `every field of this name is`. This is the second time that collision has hidden a real gap; the `rejected` entry below records the first.",
-    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of one country. No locality layer is in production at all today, and the first country to get one will still have a single vintage until its next extract. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. Earliest it can be covered: one extract after a locality layer goes public. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'.",
-    "stated": "New in 0.40.0, and not reachable from any deployment -- a named gap. `stated` is a field of `no_rights_claimed[]` on /v1/places/generation, and that array is EMPTY on every pack either deployment serves: every layer of South Africa, Singapore and India has a rights holder behind it, which is why the array arrived with no data behind it at all. The first pack that will populate it is the United States one -- census.gov carries no copyright, licence or reuse statement for the TIGER/Line downloads on any page, and the no-rights declaration was found INSIDE the data product -- and that pack is not loaded and is waiting on a letter to the Census Bureau for the form of acknowledgement it owes. MEASURED rather than argued: `no_rights_claimed` read `[]` for ZA on production on 13 December 2026, and scripts/prod-check.sh pins it so. Earliest it can be covered: the release that loads a United States pack. Until then assert nothing on it through this file and treat your transport as unverified for it. **ITS FOUR SIBLINGS ARE EQUALLY UNEXERCISED AND NONE OF THEM APPEARS ON THE LIST ABOVE**, which is the property of the list the `rejected` entry warns about, showing up for the second time and now with four fields behind one. That list is keyed by bare property NAME: `layer` is covered by `boundary_provenance`, `stated_by` and `stated_on` by `geometry_scale`, and `url` by `attribution` -- all different fields in different objects. So `stated` is on the list only because it is the one name of the five with no namesake elsewhere in the document, and not because it is the one field that is untested. All five are untested. Read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
+    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of one country. No locality layer is in production at all today, and the first country to get one will still have a single vintage until its next extract. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. Earliest it can be covered: one extract after a locality layer goes public. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
   }
 }

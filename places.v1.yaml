@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.48.4
+  version: 0.48.5
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -574,6 +574,16 @@ paths:
         house numbers) reported separately on purpose. crowding_10m sizes a building picker
         and is measured rather than derived from density. measured:false means no ingest has
         measured that country — not an error.
+
+        **`layers` here is a set of DATA booleans and is not the layer catalogue.** It answers
+        "is there any of this kind of data in the pack" — `cells`, `geonames`, `streets`,
+        `cell_stats`, `neighbours`, `buildings`, `population`, `housing_units`.
+        **/v1/places/layers answers a different question with the same word**: which
+        GEOGRAPHIES the pack fills, as an array of `{adm, kind, held, vintage}`. Neither is a
+        subset of the other, and `cells: true` here tells you nothing about WHICH cell levels
+        are held. A host that needs the levels — to draw a boundary, or to pick a `kind` —
+        must read /v1/places/layers. Said plainly from 0.48.5, after a host read this path,
+        concluded it described the pack's shape, and spent an afternoon on eight booleans.
       parameters:
         - $ref: "#/components/parameters/country"
         - $ref: "#/components/parameters/generation"
@@ -764,6 +774,13 @@ paths:
 
         **Every level is listed for every country, and `held` says which of them this pack
         actually fills.** The list is the vocabulary; `held` is the pack. From 0.34.0.
+
+        **These are GEOGRAPHIES, not data.** /v1/places/coverage also returns a field called
+        `layers`, and it is a set of booleans about what KIND of data the pack carries rather
+        than about levels. The two vocabularies do not overlap: `geonames` and `streets` appear
+        there as booleans and here as the `GN` and `ST` rows, while `population` and
+        `buildings` have no row here at all and `tract`, `mainplace` and `ward` have no boolean
+        there. Read this path for levels and that one for data.
 
         Each layer also says **which vintage it is of**, and whether that vintage describes
         what is in force. One generation can hold layers on different cadences from different
@@ -1467,7 +1484,7 @@ paths:
   /v1/places/harvest:
     get:
       tags: [harvest]
-      summary: Uncovered harvest cells (default subplace) in a bbox
+      summary: Uncovered harvest cells in a bbox, at the pack's own floor level
       parameters:
         - $ref: "#/components/parameters/west"
         - $ref: "#/components/parameters/south"

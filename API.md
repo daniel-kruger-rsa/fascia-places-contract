@@ -744,6 +744,8 @@ Name search over the polygon layers — ADM1–4, MP and SP — and over unoffic
 
 For a city whose official cells carry no name a member would use, this is the **only** route to a cell: LOC holds no geometry, so `/point` cannot reach it. Greater Mumbai's official cells are `F/South - Ward No. 203` and the like.
 
+**WHICH OF THE TWO ANSWERS A PERSON'S OWN TOWN DEPENDS ON THE PACK, AND IN THE UNITED STATES IT IS NOT THIS ONE.** This path searches polygons, so it can only answer with a name some polygon carries. The US pack fills `state`, `county` and `tract`, and a tract is numbered — so `areas/search?q=Denver&country=US` returns Denver County, and `areas/search?q=Brooklyn&country=US` returns `200` with `[]`. Not a refusal, not an error, and `coverage` reporting `cells: true` is no warning: there are cells, and none of them is called Brooklyn. `/search` answers that name, from GeoNames. Compare South Africa, where sub-places carry the names members use and this path is the right one. **Decide per pack, from `/v1/places/layers`, not once for your product** — and see the `areas_search_us` and `search_us` examples, published side by side from `0.48.5` for exactly this reason.
+
 | Query | Required | Notes |
 |---|---|---|
 | `q` | yes, min 2 chars | Case-insensitive; matched literally (`%` and `_` are not wildcards) |
