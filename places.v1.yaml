@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.48.7
+  version: 0.48.8
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2084,9 +2084,55 @@ components:
       required: [source, text]
       properties:
         source: { type: string, example: OpenStreetMap contributors }
-        text: { type: string, example: "© OpenStreetMap contributors" }
+        text:
+          type: string
+          example: "© OpenStreetMap contributors"
+          description: |
+            The short line that goes under a map, as `statement` below also says. **This is the
+            only field in a credit with a length a caption can rely on**, and every credit this
+            API serves names its own rights holder inside it, so a one-line acknowledgement needs
+            nothing else appended to it. Singapore's Urban Redevelopment Authority names itself by
+            abbreviation, as `URA`, so a host testing that `source` appears inside `text` as a
+            substring will flag that one credit and should not; a reader will not.
+
+            That is how every credit we serve is written and how we intend to go on writing them.
+            It is deliberately NOT stated as a guarantee: `required` is a promise that cannot be
+            withdrawn inside v1, and a future rights holder could approve wording that names
+            itself in a way no rule of ours predicts.
         url: { type: string, example: "https://www.openstreetmap.org/copyright" }
-        license: { type: string, example: "Open Database License (ODbL) 1.0" }
+        license:
+          type: string
+          example: "Open Database License (ODbL) 1.0"
+          description: |
+            **PROSE-CAPABLE, AND NOT LENGTH-BOUNDED. Do not inline it into a caption.** It holds
+            whatever the rights holder's terms require us to carry, which is sometimes an
+            identifier and sometimes several sentences. The example above is a licence *name*,
+            which is what every value of this field looked like until a custodian answered a
+            question in prose.
+
+            Measured across the three packs served on 22 December 2026, in characters:
+
+            | pack | lengths |
+            |------|---------|
+            | ZA | 9, 9, 13, 32, 56, 74 |
+            | SG | 9, 32, 150 |
+            | US | 9, 300, 351 |
+
+            The two longest are the US Census Bureau's, and they are a Title 17 statement rather
+            than a code. **We will not trim them**, because they are the rights holder's terms and
+            a shortened licence is a different licence.
+
+            **WHY THIS DESCRIPTION EXISTS.** Until `0.48.8` this property carried a type and an
+            example and nothing else, while `statement` two properties down told a host that
+            `text` is the short line under a map. A host read those two facts together, built a
+            caption as `text` then this field, and was carrying a 351-character statement in one
+            dim row over a map -- at the largest accessibility text sizes, over the ground the
+            member had opened the screen to look at. They reported it, having already repaired
+            their own side, and asked us to say plainly whether prose was intended. It is. The
+            document had never said so.
+
+            Where it belongs is beside `statement`: a licence or about screen, which can give it
+            room. A host that wants one short row over the map should draw `text` alone.
         layers:
           type: array
           items: { type: string }
