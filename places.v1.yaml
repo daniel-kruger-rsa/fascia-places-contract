@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.48.6
+  version: 0.48.7
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -490,14 +490,24 @@ paths:
                       copyright behind it. **Render both.** This array is not a licence and not an
                       exemption; it is a record of what a custodian said about their own material.
 
-                      **Why it arrived with no data behind it.** Nothing in production or
-                      development populates this today; every pack served has a rights holder
-                      behind every layer. It exists because the first pack that will not is being
-                      built — census.gov carries no copyright, licence or reuse statement for the
+                      **It arrived with no data behind it and now has some, which is worth
+                      stating because this paragraph said otherwise for two days.** It was written
+                      while no pack populated the array, against the pack that was going to —
+                      census.gov carries no copyright, licence or reuse statement for the
                       TIGER/Line downloads on any page, and the statement quoted above was found
-                      inside the data product rather than on the site — and the alternative was
-                      discovering the gap with a pack loaded and a host's licence screen already
-                      built.
+                      inside the data product rather than on the site. That pack loaded on
+                      19 December 2026 and the paragraph was not corrected, so `v0.48.6` was
+                      published telling hosts that nothing populates a field that one of its own
+                      examples populates.
+
+                      **What populates it today:** the United States pack, one entry, for
+                      `polygons_tiger`. South Africa and Singapore both serve `[]`, which is the
+                      statement that they claim no such layer rather than an absence of data.
+                      `counts_census_dhc_2020` is NOT listed even though its `statement` carries
+                      the same sentence, because the dated public document this array requires in
+                      `url` was read for the boundaries product and has not been read for the
+                      counts product. An entry here names where it was read; we will not supply
+                      that field by pointing it at a page we have not checked.
                     items:
                       type: object
                       properties:
@@ -2086,11 +2096,28 @@ components:
             layers `/v1/places/generations` lists. **New in 0.31.0.** Always present, never
             empty, and sorted so two responses can be compared.
 
-            **One entry per rights holder, not per layer.** A source that supplied two layers
+            **One entry per approved wording, which is USUALLY one per rights holder and is not
+            the same promise.** A source that supplied two layers under one required wording
             appears once with both named here — South Africa's OpenStreetMap credit carries
             `["lines_streets", "places_osm"]`, because the street names and the locality tier
-            come from the same rights holder under the same licence. A licence screen that
-            renders one card per source can therefore read this rather than re-deriving it.
+            come from the same rights holder under the same licence.
+
+            **A RIGHTS HOLDER CAN APPEAR MORE THAN ONCE, and until 0.48.7 this paragraph said
+            they could not.** It promised one entry per rights holder and invited a licence
+            screen to render one card per `source`. The United States pack falsifies both: the
+            U.S. Census Bureau appears TWICE, once with `["counts_census_dhc_2020"]` and once
+            with `["polygons_tiger"]`, because the Bureau approved different wording for the
+            decennial counts and for the TIGER/Line boundaries and carries a different `url` and
+            a different `statement` for each. Those two entries cannot be merged: merging them
+            means choosing one approved `text` and publishing it against a product the rights
+            holder approved other words for.
+
+            **So a card per `source` drops an acknowledgement**, and in this case it drops one of
+            two disclaimers that differ in substance — one about counts reported against later
+            boundaries, one about positional accuracy and jurisdictional authority. The rule to
+            implement is the one at the foot of this description, which this paragraph used to
+            contradict: deduplicate on the whole credit apart from `layers`, never on `source`.
+            A host that keyed on `source` was reading this paragraph and was not wrong to.
 
             It exists because `source` says who to credit and said nothing about what they
             supplied, so a screen showing credits beneath a fixed heading had to assert what

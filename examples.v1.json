@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.48.6",
+  "contract": "0.48.7",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.48.6",
+        "contract": "0.48.7",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -128,19 +128,20 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.48.6",
+        "contract": "0.48.7",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
             "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the source. Free to produce data for their geographies and share it with third parties. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
             "layers": [
               "counts_census_dhc_2020"
@@ -159,6 +160,7 @@
             "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
             "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the geography source; TIGER/Line is their registered trademark. The Census Data API terms of service do NOT reach the shapefile downloads. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
             "layers": [
               "polygons_tiger"
@@ -208,7 +210,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -354,7 +356,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -473,7 +475,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -591,7 +593,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -699,7 +701,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -735,12 +737,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "db18be391b3a"
+        "build": "a666477cf766"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -757,7 +759,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1164,7 +1166,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1239,7 +1241,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1390,7 +1392,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1827,7 +1829,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2403,7 +2405,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2421,6 +2423,7 @@
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
             "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the source. Free to produce data for their geographies and share it with third parties. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
             "layers": [
               "counts_census_dhc_2020"
@@ -2439,6 +2442,7 @@
             "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
             "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the geography source; TIGER/Line is their registered trademark. The Census Data API terms of service do NOT reach the shapefile downloads. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
             "layers": [
               "polygons_tiger"
@@ -2458,7 +2462,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2625,7 +2629,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2677,7 +2681,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2771,7 +2775,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2957,7 +2961,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3195,7 +3199,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3375,7 +3379,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3505,11 +3509,11 @@
         "path": "/v1/places/area/beebf07f-fb11-cd92-7c66-0cd5b8b073f3/geojson?stats=within,intersects&include=streets&limit=3",
         "needs_host_key": true
       },
-      "why": "THE TWO BASES AND AN EMBEDDED COLLECTION IN ONE RESPONSE, which is the only place a host can see that they are different questions rather than two views of one. `stats.within` is measured at ingest over the features ASSIGNED to this cell; `stats.intersects` is measured at request time over the features whose GEOMETRY touches it; `properties.streets` is the assigned set as features, with `total` and `returned` kept apart. The intersecting count exceeds the collection's total by the roads that touch the boundary while belonging next door, and a transport that collapsed the two would be reporting one cell's streets as another's. THE CELL COMES FROM THE STREET SEARCH ABOVE, not from the area search, and that is a measurement rather than a preference: `areas/search?q=Parktown` returns two subplaces of that name in stats-sa-2022, 0.59 km2 and 3.86 km2, and the first hit is the small one with ZERO streets assigned or intersecting. Nationally only 9,850 of 24,743 subplaces hold a named street, so a cell picked by name is more likely than not to produce an empty collection -- an example whose `items` is `[]` documents the key and none of the shape. A cell taken from a street hit has at least one by construction.",
+      "why": "THE TWO BASES AND AN EMBEDDED COLLECTION IN ONE RESPONSE, which is the only place a host can see that they are different questions rather than two views of one. `stats.within` is measured at ingest over the features ASSIGNED to this cell; `stats.intersects` is measured at request time over the features whose GEOMETRY touches it; `properties.streets` is the assigned set as features, with `total` and `returned` kept apart. The intersecting count exceeds the collection's total by the roads that touch the boundary while belonging next door, and a transport that collapsed the two would be reporting one cell's streets as another's. THE CELL COMES FROM THE STREET SEARCH ABOVE, not from the area search, and that is a measurement rather than a preference: `areas/search?q=Parktown` returns two subplaces of that name in stats-sa-2022, 0.59 km2 and 3.86 km2, EITHER of which can be the first hit -- it was the small one with ZERO streets until 0.48.6 gave that query a tiebreak, and the two then swapped, because 10805070 sorts before 8ca66f8c. The tie this sentence used to resolve by observation is the reason the tiebreak exists. Nationally only 9,850 of 24,743 subplaces hold a named street, so a cell picked by name is more likely than not to produce an empty collection -- an example whose `items` is `[]` documents the key and none of the shape. A cell taken from a street hit has at least one by construction.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3838,7 +3842,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4079,7 +4083,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4157,6 +4161,7 @@
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
             "text": "Population and housing units: U.S. Census Bureau, 2020 Decennial Census, Demographic and Housing Characteristics",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the source. Free to produce data for their geographies and share it with third parties. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. Counts are from the 2020 Decennial Census and are reported against boundaries of a later vintage; no warranty, expressed or implied, is made with regard to their accuracy, and no liability is assumed by the United States Government in general, or the Census Bureau specifically.",
             "layers": [
               "counts_census_dhc_2020"
@@ -4175,6 +4180,7 @@
             "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
             "text": "Boundaries: U.S. Census Bureau, TIGER/Line® Shapefiles, 2026",
             "source": "U.S. Census Bureau",
+            "license": "No copyright: a work of the United States Government, Title 17 U.S.C. Section 105, confirmed by the Geography Division on 2026-12-14. Cite the Census Bureau as the geography source; TIGER/Line is their registered trademark. The Census Data API terms of service do NOT reach the shapefile downloads. The repackaging display duty is asked and unanswered",
             "statement": "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105). Thus, you are free to reproduce census materials as you see fit. We would ask, however, that you cite the Census Bureau as the source. TIGER/Line® is a registered trademark of the Census Bureau. No warranty, expressed or implied, is made with regard to the accuracy of the data in the TIGER/Line Shapefiles, and no liability is assumed by the United States Government in general, or the Census Bureau specifically, as to the positional or attribute accuracy of the data. The boundary information in the TIGER/Line Shapefiles is for statistical data collection and tabulation purposes only. Their depiction and designation for statistical purposes does not constitute a determination of jurisdictional authority or rights of ownership or entitlement and are not legal land descriptions.",
             "layers": [
               "polygons_tiger"
@@ -4194,7 +4200,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4260,7 +4266,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4335,7 +4341,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4537,7 +4543,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4597,14 +4603,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.48.6",
+        "contract": "0.48.7",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4674,7 +4680,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.48.6",
+        "x-places-contract": "0.48.7",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4728,7 +4734,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.6, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.48.7, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
