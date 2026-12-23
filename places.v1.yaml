@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.49.0
+  version: 0.49.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2110,17 +2110,25 @@ components:
             which is what every value of this field looked like until a custodian answered a
             question in prose.
 
-            Measured across the three packs served on 22 December 2026, in characters:
+            **THERE WAS A TABLE OF MEASURED LENGTHS HERE AND IT HAD TO GO.** It recorded the
+            lengths served on 22 December 2026, one row per pack. By 23 December the United States
+            row was wrong in two ways at once -- the values had grown and a fourth credit had
+            arrived -- and the sentence above it still said three packs when five countries were
+            served. A host carrying our figures in a comment of their own found it before we did,
+            and put the reason better than we would have: a number written beside the thing it
+            counts stops being a measurement the moment either moves.
 
-            | pack | lengths |
-            |------|---------|
-            | ZA | 9, 9, 13, 32, 56, 74 |
-            | SG | 9, 32, 150 |
-            | US | 9, 300, 351 |
+            So this description no longer states any length. What it states instead cannot age:
 
-            The two longest are the US Census Bureau's, and they are a Title 17 statement rather
-            than a code. **We will not trim them**, because they are the rights holder's terms and
-            a shortened licence is a different licence.
+            - a value may be a short identifier or several sentences of the holder's own terms
+            - there is no maximum, and none will be added inside v1
+            - **do not trim it**, because a shortened licence is a different licence
+            - **do not inline it into a caption**; `text` is the short line under a map
+            - two credits may share a `source` and differ here, and both must be shown
+
+            To know the lengths a pack actually serves, read `/v1/places/generation` for that
+            country. The answer is the pack's, it is current by construction, and it cannot
+            disagree with itself.
 
             **WHY THIS DESCRIPTION EXISTS.** Until `0.48.8` this property carried a type and an
             example and nothing else, while `statement` two properties down told a host that

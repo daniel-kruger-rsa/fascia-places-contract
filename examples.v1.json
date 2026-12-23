@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.49.0",
+  "contract": "0.49.1",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.49.0",
+        "contract": "0.49.1",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -128,14 +128,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.49.0",
+        "contract": "0.49.1",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -219,7 +219,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -366,7 +366,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -485,7 +485,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -603,7 +603,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -711,7 +711,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -747,12 +747,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "803722f5b2f8"
+        "build": "6db6f67bd0a1"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -769,7 +769,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1176,7 +1176,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1251,7 +1251,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1402,7 +1402,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1839,7 +1839,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2415,7 +2415,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2472,7 +2472,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2639,7 +2639,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2691,7 +2691,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2785,7 +2785,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2971,7 +2971,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3209,7 +3209,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3389,7 +3389,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3523,7 +3523,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3852,7 +3852,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4093,7 +4093,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4210,7 +4210,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4276,7 +4276,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4351,7 +4351,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4553,7 +4553,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4613,14 +4613,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.49.0",
+        "contract": "0.49.1",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4690,7 +4690,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.49.0",
+        "x-places-contract": "0.49.1",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4744,7 +4744,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.49.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.49.1, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
