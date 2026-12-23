@@ -174,10 +174,15 @@ code:
 | IN `subplace` (a village) | 44,262 | 4.81 | `subdistrict` (ADM3) |
 | US `tract` | 84,415 | 4.88 | `county` (ADM2) |
 
-**A UNITED STATES TRACT AND AN INDIAN VILLAGE ARE THE SAME SIZE**, 4.52 km² against 4.81, and
-there is no United States data behind that row — `country=US` answers `404`. It is here because the
-pair is the useful thing to know: the two packs put a cell of almost identical area behind very
-different drawings, and `geometry_scale` below is the field that tells them apart. **Cell size and
+**A UNITED STATES TRACT AND AN INDIAN VILLAGE ARE THE SAME SIZE**, 4.88 km² against 4.81, and
+both rows are measured over served cells. **This paragraph said 4.52 and that `country=US` answers
+`404` until `0.49.0`** — an eighth stale claim of the same family `0.44.0` corrected seven of, and
+the only one of them that contradicted its own table two lines above. The figure moved to 4.88 in
+`0.44.0`, measured across all 84,415 tracts, and this sentence kept the placeholder it had carried
+while there was nothing to measure. A reader who trusted the prose over the table would have
+concluded the pack did not exist. It is here because the pair is the useful thing to know: the two
+packs put a cell of almost identical area behind very different drawings, and `geometry_scale`
+below is the field that tells them apart. **Cell size and
 boundary confidence are independent, and only one of them is in this table.**
 
 A village hangs **directly off ADM3**, which is where a South African *main* place hangs, and by
@@ -525,10 +530,21 @@ the source. Those cells said "Not recorded. Ask us before relying on it" for a w
 telling you to come and ask about a question already settled, with the answer quoted in the same
 row's required wording. If you read that and parked a question, you can unpark it.
 
-One thing about those two is genuinely open and the cells now name it instead of implying it with
-a blank: what the Bureau's repackaging display duty requires of a JSON API, which has no cover and
-no first page. That was asked on 17 December 2026 and is unanswered. Nothing else about either
-credit is waiting on us.
+**THIS PARAGRAPH THEN DID THE SAME THING AGAIN, AND `0.49.0` IS THE CORRECTION.** It said one
+thing about those two credits was genuinely open -- what the repackaging display duty requires of a
+JSON API, which has no cover and no first page -- and that it was asked on 17 December 2026 and
+unanswered. **The Bureau answered it on 18 December 2026**, the day after it was asked: the
+statement we proposed is complete, the per-response credit satisfies their citation criteria, and
+both kinds of derived number are permitted. So this reference told you a question was open, in the
+paragraph immediately below the one explaining that these same two cells had told you to come and
+ask about a question already settled. **Nothing is outstanding with the Census Bureau.**
+
+**What remains is yours rather than ours, and it is a duty rather than a question.** Section 1.1
+asks a repackager to display a conspicuously placed statement. The Bureau approved the wording we
+proposed; the credits say so and tell you to ask us for it. It is deliberately not in `statement`,
+because that field carries the rights holder's own words and this text includes a sentence of ours
+that the Bureau asked us to keep -- approved by them is not written by them, and that distinction
+is why the question was asked in the first place.
 
 *What this paragraph said between `0.40.0` and `0.48.1`, and why it is worth a note. It told you
 to read our internal provenance record and linked it in a repository hosts cannot open: a 404 to
