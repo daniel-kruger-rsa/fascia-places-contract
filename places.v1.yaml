@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.53.0
+  version: 0.54.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -63,21 +63,52 @@ info:
     29 October 2026 when South Africa began serving 9,215 localities. Corrected here rather than
     quietly dropped, because a host may have written that absence into a branch.
 
-    SP means THE FINEST OFFICIAL CELL, not "a subdivision of a settlement". South Africa has
+    SP IS AN `adm` CODE AND NEVER A `kind` VALUE, and that distinction has to be read before
+    the rest of this paragraph. **Corrected in 0.54.0, after a host read the two as one thing**
+    and asked whether India's move from `subplace` to `village` took its floor out of SP. It does
+    not: `village` maps to SP exactly as `subplace` did, and the words below are words in `kind`
+    while SP is the code in `adm`. **Four different `kind` words map to SP** as of 0.54.0 --
+    `subplace` in South Africa, `village` in India, `subzone` in Singapore, `tract` in the United
+    States -- and three of those four were already there in 0.53.0, which is the version the
+    question was asked about. A pack's floor word has not been shared since 0.40.0 put `tract`
+    there. The code is the thing that is comparable; the word never was.
+
+    SP means THE FINEST OFFICIAL CELL OF A PACK WHOSE FLOOR IS SP, not "a subdivision of a
+    settlement" and NOT "the floor of every pack". **Also corrected in 0.54.0, and this one was a
+    plain error rather than a misreading**: ZW'S FLOOR IS ADM3 -- ZIMBABWE'S FLOOR IS ADM3, a ward, not SP. The sentence
+    said SP was the floor of the official stack without qualification and that has been false for
+    one pack of five since Zimbabwe was surveyed.
+
+    AND `ward` IS THE FIRST `kind` WORD WHOSE `adm` LEVEL DIFFERS BY PACK. South Africa's ward is
+    ADM4, served as such today; Zimbabwe's is ADM3 and is that pack's floor. `adm` is the field
+    whose purpose is to be comparable across packs, so this is the more serious of the two and the
+    one that is NOT fixed in 0.54.0: the API would serve ADM4 for a Zimbabwean ward. **It is latent
+    and not live** -- no deployment holds a Zimbabwe pack, measured on 24 December 2026 -- and it is
+    recorded here rather than quietly carried, because a host branching on `adm` is exactly who
+    would be wrong-footed by it. Read `/v1/places/layers` for a pack's floor
+    rather than assuming SP; `cell_kind` on /v1/places/generation names it directly. Both of these
+    corrections came out of a host's question in December 2026 about a third thing entirely, and
+    the question was right to ask even though its own reading was not.
+
+    South Africa has
     two place levels below ADM3, a mainplace and the subplace inside it; India has one, the
-    revenue village, and it is SP because SP is the floor of the official stack — harvest
-    cells are SP, streets merge one row per street per SP, and a LOC cell's official parent
+    revenue village, and it is SP because SP is the floor of ITS official stack — for the packs
+    whose floor is SP, harvest cells are SP, streets merge one row per street per SP, and a LOC
+    cell's official parent
     is the SP containing it. So an Indian village is not the counterpart of a South African
     sub-place despite sharing the code: it hangs directly off ADM3, where a South African
     MAIN place hangs, and its median area is larger than one. Logic of the form "register at
     MP, SP is too fine" inverts between the two packs, because in India MP is empty and SP
     is the settlement.
 
-    AND SP HANGS OFF THREE DIFFERENT PARENTS, which is
-    wider than the two-pack spread above rather than an instance of it: a `mainplace` in South
-    Africa, ADM3 in India, and ADM2 -- a county -- in the United States, higher than either.
-    The code still means the same thing in all three, which is the point of it; what differs is
-    how far below the top of the stack that floor sits. The table in API.md carries the figures.
+    AND SP HANGS OFF THREE DIFFERENT PARENT LEVELS ACROSS FOUR PACKS, which is
+    wider than the two-pack spread above rather than an instance of it: MP in South
+    Africa -- a `mainplace` -- ADM3 in India, ADM2 in the United States -- a county, higher than
+    either -- and MP again in Singapore, where the word is `planning_area` rather than `mainplace`.
+    **The Singapore arm was added in 0.54.0; 0.53.0 put the pack's floor on SP and left this
+    sentence saying three packs.** The code still means the same thing in all four, which is the
+    point of it; what differs is how far below the top of the stack that floor sits, and what each
+    custodian calls it. The table in API.md carries the figures.
     **Corrected in 0.44.2**: this read "WILL HANG ... once the United States pack lands" from
     0.40.0, and the pack landed in 0.44.0.
 
@@ -1576,9 +1607,9 @@ paths:
       tags: [overlay]
       summary: Viewport polygons for one layer
       description: |
-        Bbox is required for ward, mainplace, planning_area, subplace, subzone and tract (400
-        without) — `planning_area` and `subzone` from 0.53.0, with the words themselves. Province,
-        state, region,
+        Bbox is required for ward, mainplace, planning_area, subplace, subzone, tract and village
+        (400 without) — `planning_area` and `subzone` from 0.53.0 and `village` from 0.54.0, each
+        with the words themselves. Province, state, region,
         district, county and municipality may be fetched pack-wide — though `limit` caps at 8,000
         and defaults to 2,500, so a level with more cells than that is truncated rather than
         refused: 4,392 South African wards and 3,144 United States counties both exceed the
@@ -1972,7 +2003,7 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, locality]
+          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, village, locality]
           description: |
             **THIS IS THIS API'S WORD, NOT THE SOURCE'S, AND THIS LINE SAID OTHERWISE
             UNTIL 0.52.0.** It is a fixed vocabulary, so that one word means one level in
@@ -1999,6 +2030,18 @@ components:
             is the whole vocabulary, not one country's; a word a pack does not use simply
             never appears in its rows.
 
+            **AND INDIA'S `SP` SAID `subplace` UNTIL 0.54.0, WHERE THE SURVEY OF INDIA
+            PUBLISHES A VILLAGE.** The fourth and last of the tiers an audit found carrying
+            a word its custodian does not use. `village` is new in the enum above, one
+            release after Singapore's three and deliberately not bundled with them: nothing
+            about India had been re-measured when Singapore moved, so moving it then would
+            have been momentum rather than evidence. **No production deployment held an
+            India pack when this shipped** -- `country=IN` answered 404 on the public API --
+            so this release changed no served pack. As with Singapore, no `area_id` moved: a
+            village is seeded from the custodian's own Local Government Directory code and
+            the seed has never carried `kind`. **`subplace` remains in the enum**, as South
+            Africa's word, and `/v1/places/layers?country=IN` lists it as `held: false`.
+
             **SINGAPORE'S THREE TIERS SAID `province`, `mainplace` AND `subplace` UNTIL
             0.53.0, AND SINGAPORE HAS REGIONS, PLANNING AREAS AND SUBZONES.** Three South
             African words on Singaporean cells, loaded that way in the first place because
@@ -2024,8 +2067,10 @@ components:
             finest official cell a country publishes, not "a subdivision of a settlement".
             South Africa fills two levels below ADM3 — `mainplace`, then `subplace` inside
             it — and India fills one, the revenue village, which is therefore `SP`. An
-            Indian `subplace` hangs directly off ADM3, where a South African *main* place
-            hangs, and is larger than one by median area. A United States `tract` hangs
+            Indian `village` hangs directly off ADM3, where a South African *main* place
+            hangs, and is larger than one by median area -- it was spelt `subplace` until
+            0.54.0, which is what made the comparison read as an equivalence. A United
+            States `tract` hangs
             off ADM2, a county, which is higher than either. A Singapore `subzone` hangs
             off `MP`, a Planning Area, which hangs off a Region at ADM1 — one city-state
             filling three levels where South Africa fills six. Read `/v1/places/layers` for
@@ -2081,7 +2126,7 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, locality]
+          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, village, locality]
         kind_local: { $ref: "#/components/schemas/KindLocal" }
         adm: { type: string, example: SP }
         country: { type: string, example: ZA }

@@ -149,18 +149,21 @@ per tier per pack, and these two custodians use several words at one tier. 145 o
 States ADM2 cells (4.6%) and 8 of South Africa's 52 (15.4%) were described with a word their
 custodian does not use, and still are by `kind`, which is now documented as ours rather than theirs.
 
-**Singapore's three `kind` values were corrected in `0.53.0`; India's one is not, and has no
-date.** Singapore's ADM1, MP and SP now read `region`, `planning_area` and `subzone`, which are
-URA's own words, and no `area_id` changed with them -- the ids hash the custodian's codes and have
-never carried `kind`. India's `SP` is still `subplace` where the Survey of India publishes a
-Village. `kind_local` carries the right word for it today; whether `kind` moves is the last of the
-four and is a decision rather than a doubt.
+**All four per-pack `kind` defects are corrected: Singapore's three in `0.53.0` and India's one
+in `0.54.0`.** Singapore's ADM1, MP and SP read `region`, `planning_area` and `subzone`, which are
+URA's own words; India's SP reads `village`, which is the Survey of India's. **No `area_id` changed
+in either release** -- both packs hash the custodian's own codes into their ids and neither seed has
+ever carried `kind`. What remains is the two defects no vocabulary can reach, because their
+custodians use several words at one tier: the United States' nine ADM2 terms and South Africa's
+eight metros. `kind_local` is the answer to those and is the only answer to them.
 
-**Singapore's row is the one where `kind` and this field now agree, and the field is still not
-redundant there.** From `0.53.0` its `kind` reads `region`, `planning_area` and `subzone`; this
-field reads `Region`, `Planning Area` and `Subzone`. One is a snake_case vocabulary member you
-branch on, the other is the custodian's wording you print. Read this one when you are showing a
-person a word.
+**Singapore's and India's rows are the ones where `kind` and this field now agree, and the field
+is still not redundant there.** From `0.53.0` Singapore's `kind` reads `region`, `planning_area` and
+`subzone`, and from `0.54.0` India's SP reads `village`; this field reads `Region`, `Planning Area`,
+`Subzone` and `Village`. One is a snake_case vocabulary member you branch on, the other is the
+custodian's wording you print. **India's ADM3 is where that distinction is visible**: `kind` says
+`subdistrict` and this field says `Sub District`, two words with a capital on each, which no enum
+member will ever be. Read this one when you are showing a person a word.
 
 **`null` means the source gives no word, and is never `kind` repeated.** Carson City and the
 District of Columbia carry no legal term in the Census Bureau's own data, so both are null.
@@ -181,7 +184,7 @@ than published, so `LOC` is null in every pack).
 | ADM3 | `municipality` | `subdistrict` | — | geoBoundaries / MDB · SOI ABDB | Admin — **the same level, a different thing** |
 | ADM4 | `ward` | — | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider. Which deployments hold that pack is a question for `/v1/places/generations` and not for this table |
 | MP | `mainplace` | — *(none; see below)* | — | Stats SA Census 2022 | Place |
-| SP | `subplace` | `subplace` (a village) | `tract` | Stats SA Census 2022 · SOI ABDB · Census TIGER | **The harvest-cell tier.** South Africa and India declare `subplace`, Singapore declares `subzone` (**it declared `subplace` until `0.53.0`**) and the United States declares `tract`. A declaration is stable; which of them a deployment holds is not, so read `/v1/places/generations` for that and `cell_kind` on `/v1/places/generation` for the word you will get back. Not every pack's floor; read `cell_kind` below |
+| SP | `subplace` | `village` | `tract` | Stats SA Census 2022 · SOI ABDB · Census TIGER | **The harvest-cell tier, and no two packs spell it the same way any more.** South Africa declares `subplace`, India `village` (**`subplace` until `0.54.0`**), Singapore `subzone` (**`subplace` until `0.53.0`**) and the United States `tract`. That is the point of `kind=cell`: four packs, four words, one role. A declaration is stable; which of them a deployment holds is not, so read `/v1/places/generations` for that and `cell_kind` on `/v1/places/generation` for the word you will get back. Not every pack's floor; read `cell_kind` below |
 | GN | `geoname` | — | — | GeoNames (feature class P) | Label / search — **not** a harvest cell. Hits carry `capital_of`: `national`, `province`, `district`, `municipality` or `null` |
 | LOC | — | `locality` | — | OpenStreetMap (ODbL) | **Unofficial cell** — named by OSM, by no government. No polygon, so containment never reaches one and it never answers `/point`; reached by name. **South Africa's pack holds 9,215 of them since 29 October 2026**, 2,134 carrying `codes.same_name_as_parent`; a pack that holds none answers `200` with an empty array rather than `400`, so a fallback onto this tier can still be written and tested against a country that has no localities. A locality carries `lng`/`lat` and **no `bbox`**, and its identity is `codes.osm_type` plus `codes.osm_id`, never its name |
 | ST | `street` | — | — | OpenStreetMap (ODbL) | Label / search — **not** a harvest cell. One row per street per SP |
@@ -189,7 +192,7 @@ than published, so `LOC` is null in every pack).
 
 `kind` query params accept either the code (`SP`) or the name (`subplace`). **An `adm` code resolves to whichever word that country's pack uses**, so `kind=ADM3` finds municipalities in South Africa and sub-districts in India without the caller knowing which. A literal word that the country does not use returns nothing rather than an error, the same as a bbox over the sea.
 
-**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country. **South Africa and India declare `subplace`, Singapore declares `subzone`, the United States declares `tract`, and Zimbabwe declares `ward`** — its finest official tier is ADM3, with nothing below it from any provider. **Singapore declared `subplace` until `0.53.0`**, which is exactly the reason to ask for the role and not the word. Those are declarations, which hold wherever a pack is or is not loaded. A country whose pack a deployment does not hold answers `404` `no_pack_for_country` and never a cell kind, and `/v1/places/generations` is what says which those are. **The United States declaration became a pack in `0.44.0`**, having been declared in `0.40.0`; until 18 December 2026 this paragraph said there was no United States pack anywhere, in production or development. **Corrected in `0.39.2`**, which named four countries as though each answered. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
+**`kind=cell` asks for the harvest cell whatever it is called, and from `0.38.0` that is the one to use.** The harvest cell is not the same `kind` in every country. **South Africa declares `subplace`, India `village`, Singapore `subzone`, the United States `tract`, and Zimbabwe `ward`** — Zimbabwe's finest official tier is ADM3, with nothing below it from any provider. **Three of those five packs have had their floor word change since 3 December 2026** — Singapore's in `0.53.0`, India's in `0.54.0` — which is exactly the reason to ask for the role and not the word. Those are declarations, which hold wherever a pack is or is not loaded. A country whose pack a deployment does not hold answers `404` `no_pack_for_country` and never a cell kind, and `/v1/places/generations` is what says which those are. **The United States declaration became a pack in `0.44.0`**, having been declared in `0.40.0`; until 18 December 2026 this paragraph said there was no United States pack anywhere, in production or development. **Corrected in `0.39.2`**, which named four countries as though each answered. `cell` is the role rather than a tier name, so a client serving more than one country does not have to know which word each pack uses — and **`/v1/places/generation` reports `cell_kind`** so you can read what you will get instead of trusting the alias.
 
 **Until `0.38.0` the default was the literal `subplace` and that was a wrong answer, not a missing one.** `/harvest` and `/geojson` asked without `kind` resolved to `subplace`, so for a pack whose cells are called something else they answered `200` with an empty list — which reads as an empty region rather than as a question that does not fit the pack. The default is now the pack's own floor. `kind=subplace` still works exactly as it did and is simply empty where there is no sub-place tier.
 
@@ -434,7 +437,7 @@ Pin this on the host, with the country. When it changes, refresh cached `area_id
 
 **`attribution` is this country's display duty** — the credits whose sources require acknowledgement, each with the wording that source has approved, and empty where no source asks for one. Build the licence screen from it at boot; see [Attribution is not optional](#attribution-is-not-optional).
 
-**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming. **South Africa and India declare `subplace`, Singapore declares `subzone`, the United States declares `tract` and Zimbabwe declares `ward`** — confirmed on the wire 4 December 2026 for the first group, 18 December 2026 for the United States, and 24 December 2026 for Singapore, whose word moved in `0.53.0`. A pack a deployment does not hold is not readable from here at all, so this path answers for the loaded packs only and `/v1/places/generations` lists which those are. **Corrected in `0.39.2`**, which listed all four countries without saying two of them answer `404`, and **again in `0.44.0`**, which is when the United States stopped being one of the countries that answered `404`. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
+**`cell_kind` is the `kind` this pack's harvest cells are. New in `0.38.0`.** Read it here, at boot, rather than assuming. **South Africa declares `subplace`, India `village`, Singapore `subzone`, the United States `tract` and Zimbabwe `ward`** — confirmed on the wire 4 December 2026 for the first group, 18 December 2026 for the United States, and 24 December 2026 for Singapore and India, whose words moved in `0.53.0` and `0.54.0`. A pack a deployment does not hold is not readable from here at all, so this path answers for the loaded packs only and `/v1/places/generations` lists which those are. **Corrected in `0.39.2`**, which listed all four countries without saying two of them answer `404`, and **again in `0.44.0`**, which is when the United States stopped being one of the countries that answered `404`. It is what makes `kind=cell` safe to depend on — you can see what the alias will give you instead of trusting it to mean what you hope.
 
 `null` means this deployment has no declaration for that country, which is **not** the same as the field being absent: a country can be configured and hold nothing. On `null`, send no `kind` and take the default. **Do not substitute `subplace`** — that is exactly what this API did until `0.38.0`, and it is why `/harvest` answered `200` with an empty list for a country whose cells are called something else.
 
