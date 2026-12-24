@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.50.0
+  version: 0.50.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2168,16 +2168,25 @@ components:
             means choosing one approved `text` and publishing it against a product the rights
             holder approved other words for.
 
-            **AND ONE ENTRY CAN LIST MORE THAN ONE LAYER, which is the other half of the same
-            rule.** The counts entry listed one layer until 24 December 2026 and now lists two:
-            Connecticut's cells answer from the 2020 block file rather than the tract file, and a
-            second product of the same holder under the SAME approved wording merges into one
-            entry carrying two `layers`. That is what the deduplication paragraph at the foot of
-            this description has always said -- dedupe on the whole credit APART FROM `layers` --
-            but no pack had exercised it. **A licence screen keying on the layer strings
-            themselves will meet strings it does not know as packs grow; one keying on the credit
-            sees nothing move.** No credit was added, removed or reworded, and the duty count for
-            the United States is unchanged at four.
+            **AN ENTRY CAN LIST MORE THAN ONE LAYER, AND HAS SINCE THE FIRST PACK.** A second
+            product of the same rights holder under the SAME approved wording deduplicates into
+            one entry carrying several `layers`, rather than becoming a second entry. South
+            Africa's OpenStreetMap entry lists `["lines_streets", "places_osm"]` and its Municipal
+            Demarcation Board entry lists `["polygons_adm", "polygons_ward_mdb"]`; Singapore's
+            OpenStreetMap entry lists three. The first two are in the `examples.v1.json` published
+            at `0.45.0`.
+
+            **`0.50.0` SAID NO PACK HAD EXERCISED THIS AND THAT WAS FALSE WHEN IT WAS WRITTEN**,
+            by five weeks of our own published record, and it is corrected here rather than
+            quietly dropped. The narrower thing that was true of 24 December 2026 is this: the
+            United States counts entry listed one layer and now lists two, because Connecticut's
+            cells answer from the 2020 block file rather than the tract file, and **that is the
+            first time an entry has gained a layer AFTER its pack was loaded** -- every earlier
+            multi-layer entry arrived with the pack. No credit was added, removed or reworded, and
+            the duty count for the United States is unchanged at four.
+
+            **A licence screen keying on the layer strings themselves will meet strings it does
+            not know as packs grow; one keying on the credit sees nothing move.**
 
             **So a card per `source` drops an acknowledgement**, and in this case it drops one of
             two disclaimers that differ in substance — one about counts reported against later
