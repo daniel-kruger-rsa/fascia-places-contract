@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.52.1
+  version: 0.53.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1576,7 +1576,9 @@ paths:
       tags: [overlay]
       summary: Viewport polygons for one layer
       description: |
-        Bbox is required for ward, mainplace, subplace and tract (400 without). Province, state,
+        Bbox is required for ward, mainplace, planning_area, subplace, subzone and tract (400
+        without) — `planning_area` and `subzone` from 0.53.0, with the words themselves. Province,
+        state, region,
         district, county and municipality may be fetched pack-wide — though `limit` caps at 8,000
         and defaults to 2,500, so a level with more cells than that is truncated rather than
         refused: 4,392 South African wards and 3,144 United States counties both exceed the
@@ -1970,7 +1972,7 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
+          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, locality]
           description: |
             **THIS IS THIS API'S WORD, NOT THE SOURCE'S, AND THIS LINE SAID OTHERWISE
             UNTIL 0.52.0.** It is a fixed vocabulary, so that one word means one level in
@@ -1997,6 +1999,19 @@ components:
             is the whole vocabulary, not one country's; a word a pack does not use simply
             never appears in its rows.
 
+            **SINGAPORE'S THREE TIERS SAID `province`, `mainplace` AND `subplace` UNTIL
+            0.53.0, AND SINGAPORE HAS REGIONS, PLANNING AREAS AND SUBZONES.** Three South
+            African words on Singaporean cells, loaded that way in the first place because
+            an ingest demanded the literal `subplace`, and left that way for three weeks
+            on a stated reason -- that moving them would change every Singapore `area_id`
+            -- which was never checked and was false: the ids are a hash of the custodian's
+            own codes and carry no `kind`. `region`, `planning_area` and `subzone` are new
+            in the enum above and every Singapore `area_id` is unchanged. **If you
+            validate `kind` strictly, this release is a re-vendor**; if you branch on
+            `adm`, as this description says to, Singapore's levels are where they were.
+            A request for `kind=subplace&country=SG` is still valid and now answers 200
+            with no cells, which `/v1/places/layers` shows as `held: false`.
+
             **INDIA'S ADM1 SAID `province` UNTIL 0.51.0, AND INDIA HAS STATES.** The word
             was wrong against the rule stated at the top of this description for as long as
             the pack existed, and `state` -- the right word -- was added to the enum above
@@ -2011,7 +2026,9 @@ components:
             it — and India fills one, the revenue village, which is therefore `SP`. An
             Indian `subplace` hangs directly off ADM3, where a South African *main* place
             hangs, and is larger than one by median area. A United States `tract` hangs
-            off ADM2, a county, which is higher than either. Read `/v1/places/layers` for
+            off ADM2, a county, which is higher than either. A Singapore `subzone` hangs
+            off `MP`, a Planning Area, which hangs off a Region at ADM1 — one city-state
+            filling three levels where South Africa fills six. Read `/v1/places/layers` for
             what a country holds.
 
             **A CORRECTION, and it is older than this release.** This paragraph ended
@@ -2064,7 +2081,7 @@ components:
         name: { type: string }
         kind:
           type: string
-          enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
+          enum: [province, state, region, district, county, municipality, subdistrict, ward, mainplace, planning_area, subplace, tract, subzone, locality]
         kind_local: { $ref: "#/components/schemas/KindLocal" }
         adm: { type: string, example: SP }
         country: { type: string, example: ZA }
