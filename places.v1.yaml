@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.54.1
+  version: 0.54.2
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1614,7 +1614,7 @@ paths:
         and defaults to 2,500, so a level with more cells than that is truncated rather than
         refused: 4,392 South African wards and 3,144 United States counties both exceed the
         default. `tract` is on the required list because 84,415 of them cover the United States,
-        which no `limit` this endpoint accepts could return. Feature properties carry area_id, name, kind, adm, generation.
+        which no `limit` this endpoint accepts could return. For Feature properties read the `Feature` schema, which is the authority: where this prose and the schema disagree the schema wins. **Corrected in 0.54.2**: this enumerated five properties and omitted `kind_local`, which the schema declares. A host read the omission as the wire not carrying the field and was a minute from narrowing a correct gate of theirs to excuse it. The list is replaced by a pointer rather than extended, because an incomplete list reads exactly like a complete one.
       parameters:
         - in: query
           name: kind
@@ -2038,19 +2038,24 @@ components:
             published document names no host or operator, which `publish-contract.sh` enforces and
             which refused the first version of this paragraph. The credit is real and the name is
             theirs to give, not ours. One test asks for a word that varies by country; the other asks for
-            a level that varies by country. **Zimbabwe's floor is a `ward` at ADM4 and its pack has
-            no `SP` at all**, so a pack can answer nothing to either test.
+            a level that varies by country. **Zimbabwe's pack has no `SP` at all**, so a pack can
+            answer nothing to either test. **Corrected in 0.54.2**: this read "a ward at ADM4"
+            until a host found that it contradicted this file's own release note, which says ADM3
+            twice, 1,963 lines above. The level was wrong AND surplus -- having no `SP` is the whole
+            of why a level test answers nothing -- and it is simply gone rather than restated.
 
             **The obvious lesson from the paragraph above was the dangerous one.** A host reading
             "branch on `adm`, not on `kind`" and moving a FLOOR read from `kind === 'subplace'` to
             `adm === 'SP'` walks out of a defect we have fixed and into one we had not written down.
             One host did read it that way, found the second test in their own code, and told us.
 
-            **Read the floor as a role, never as a word and never as a level.** Three ways, all of
-            them durable: ask `kind=cell` and get whichever tier it is; read `cell_kind` on
-            /v1/places/generation to know which word that will be; or take the smallest area from
-            /v1/places/point, which the server has already identified. `/v1/places/layers` names a
-            pack's floor directly. A fall-through to the flat shape of a `/point` response is
+            **Read the floor as a role, never as a word and never as a level.** Every one of
+            these is durable: ask `kind=cell` and get whichever tier it is; read `cell_kind` on
+            /v1/places/generation to know which word that will be; take the smallest area from
+            /v1/places/point, which the server has already identified; or read `/v1/places/layers`,
+            which names a pack's floor directly. **This said "three ways" and then gave four**, and
+            the number is gone rather than corrected -- a count written beside the thing it counts
+            is a claim nobody reads back. A fall-through to the flat shape of a `/point` response is
             floor-proof for the same reason, which is how the host above survived the United States
             pack without doing anything for it. **It grew in 0.40.0**: `state` at ADM1,
             `county` at ADM2 and `tract` at `SP`, for a United States pack. The enum above
