@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.51.0
+  version: 0.52.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -201,6 +201,17 @@ paths:
                       bare JSON array and have nowhere to carry a credit at all.
                     items:
                       $ref: "#/components/schemas/Attribution"
+                  cell_kind_local:
+                    type: string
+                    nullable: true
+                    example: Census Tract
+                    description: |
+                      **New in 0.52.0.** The custodian's own word for the tier `cell_kind`
+                      names, for labelling the harvest tier to a person. `Sub Place` for South
+                      Africa, `Census Tract` for the United States, `Village` for India,
+                      `Subzone` for Singapore. Null where `cell_kind` is null, and null for an
+                      unsurveyed pack. See `kind_local`, which is the same field one level down,
+                      for what the word is and is not.
                   cell_kind:
                     type: string
                     nullable: true
@@ -858,6 +869,7 @@ paths:
                       properties:
                         adm: { type: string, example: SP }
                         kind: { type: string, example: subplace }
+                        kind_local: { $ref: "#/components/schemas/KindLocal" }
                         held:
                           type: boolean
                           example: true
@@ -1203,6 +1215,7 @@ paths:
                         area_id: { type: string, format: uuid }
                         name: { type: string }
                         kind: { type: string, example: subplace }
+                        kind_local: { $ref: "#/components/schemas/KindLocal" }
                         adm: { type: string, example: SP }
                         country: { type: string }
                         area_km2: { type: number, nullable: true }
@@ -1385,6 +1398,7 @@ paths:
                               area_id: { type: string, format: uuid }
                               name: { type: string, example: Ennerdale Ext 14 }
                               kind: { type: string, example: subplace }
+                              kind_local: { $ref: "#/components/schemas/KindLocal" }
                               adm: { type: string, example: SP }
                               basis:
                                 type: string
@@ -1958,10 +1972,26 @@ components:
           type: string
           enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
           description: |
-            The word the source itself uses, which differs by country at the same level:
-            South Africa's ADM3 is a `municipality`, India's is a `subdistrict` (a taluk,
-            tehsil or mandal), and the two are nothing alike as things. **Branch on `adm`,
-            not on `kind`** — adm is the comparable level, kind is local vocabulary and the
+            **THIS IS THIS API'S WORD, NOT THE SOURCE'S, AND THIS LINE SAID OTHERWISE
+            UNTIL 0.52.0.** It is a fixed vocabulary, so that one word means one level in
+            every pack and a host can compare packs at all. It is NOT the term the
+            custodian uses, and in several packs it is not even close: the United States
+            Census Bureau uses nine legal terms where this says `county`, and South
+            African law puts eight of the 52 cells this calls `district` in a different
+            category of municipality. **The custodian's own word is `kind_local`, beside
+            this field, and that is the one to show a person.**
+
+            This description opened "The word the source itself uses" from the first pack
+            until 0.52.0. That was a claim about every pack, made when there was one, and
+            it was never audited against a second. A host checked it against the payload
+            and it did not hold. Every tier of all five packs was then checked against
+            the custodian's own published documentation, and the vocabulary here is
+            unchanged by that audit -- what changed is what this field claims to be. The
+            changelog entry for 0.52.0 carries the counts.
+
+            The level a word sits at still differs by country: South Africa's ADM3 is a
+            `municipality`, India's is a `subdistrict` (a taluk, tehsil or mandal), and
+            the two are nothing alike as things. **Branch on `adm`, not on `kind`** — adm is the comparable level, kind is local vocabulary and the
             list grows as countries are added. **It grew in 0.40.0**: `state` at ADM1,
             `county` at ADM2 and `tract` at `SP`, for a United States pack. The enum above
             is the whole vocabulary, not one country's; a word a pack does not use simply
@@ -1993,6 +2023,7 @@ components:
             opposite of a host reading the preamble. `MP` being empty for India is still
             true and is better read off `/v1/places/layers` than off this line, which is why
             the examples are gone rather than updated.
+        kind_local: { $ref: "#/components/schemas/KindLocal" }
         country: { type: string, example: ZA }
         codes: { type: object }
         parent_ids:
@@ -2023,6 +2054,7 @@ components:
         area_id: { type: string, format: uuid }
         name: { type: string }
         kind: { type: string, example: municipality }
+        kind_local: { $ref: "#/components/schemas/KindLocal" }
         adm: { type: string, example: ADM3 }
 
     AreaHit:
@@ -2033,6 +2065,7 @@ components:
         kind:
           type: string
           enum: [province, state, district, county, municipality, subdistrict, ward, mainplace, subplace, tract, locality]
+        kind_local: { $ref: "#/components/schemas/KindLocal" }
         adm: { type: string, example: SP }
         country: { type: string, example: ZA }
         generation: { type: string }
@@ -2355,6 +2388,7 @@ components:
         area_id: { type: string, format: uuid }
         name: { type: string }
         kind: { type: string, example: subplace }
+        kind_local: { $ref: "#/components/schemas/KindLocal" }
         country: { type: string, example: ZA }
         generation: { type: string }
 
@@ -2595,6 +2629,57 @@ components:
           items:
             $ref: "#/components/schemas/Feature"
 
+    KindLocal:
+      type: string
+      nullable: true
+      example: Parish
+      description: |
+        **New in 0.52.0. The custodian's own word for this cell, as that custodian writes
+        it, for showing to a person.** `kind` is this API's vocabulary and is comparable
+        across packs; this is not comparable and is not meant to be. Two cells with the
+        same `kind` can differ here -- that is the point of the field.
+
+        `Parish` in Louisiana, `Borough` and `Census Area` in Alaska, `Planning Region`
+        in Connecticut and `County` in the other 2,999 United States cells, every one of
+        them `kind: county`. `Metropolitan Municipality` for South Africa's eight metros
+        and `District Municipality` for the other 44, every one of them `kind: district`.
+        `Region` for Singapore's ADM1, `Village` for India's `SP`.
+
+        **`null` IS A REAL ANSWER AND NEVER `kind` REPEATED.** Where the source gives no
+        word, this is null -- Carson City and the District of Columbia carry no legal term
+        in the Bureau's own data, so they are null here. Repeating `kind` would re-assert
+        this API's word as the custodian's, which is the defect this field exists to end.
+        A host rendering a label should fall back to its own wording, not to `kind`.
+
+        **Capitalised as the custodian capitalises it**, which is why `city` is lower-case
+        for Virginia's independent cities and `City and Borough` is not.
+
+        **On `/v1/places/layers` it describes a layer, not a cell**, and null there carries
+        three meanings that `held` and the row's own `kind` separate:
+
+        - `held: false` -- this country does not hold this layer at all. The catalogue
+          lists the whole vocabulary, so South Africa's rows include `state`, `county`,
+          `subdistrict` and `tract`, each null and each unheld. Read `held` first.
+        - `held: true` and null -- **the layer holds more than one word**, so read it off
+          each cell. United States ADM2 and South Africa ADM2 today, and no others.
+        - `kind: geoname`, `street` or `locality` -- not a custodian's cell tier, so there
+          is no word to carry. `LOC` is null in every pack: the locality tier is derived
+          here rather than published by a custodian, and no custodian word has been
+          recorded for it.
+
+        A cell's null is a fourth statement again -- the custodian gives that cell no word
+        -- and the two are told apart by which endpoint answered.
+
+        **Cells only.** Streets and geonames are not cells of a custodian's hierarchy and
+        do not carry this field, except as an explicit null in the layers catalogue, which
+        lists them beside the cell layers.
+
+        Derived at serve time from the cell and its pack rather than stored, so a
+        custodian that renames a tier is followed by a release here and not by reloading
+        a pack. Where a custodian's word is read off the cell's name -- the United States
+        ADM2 term is a published suffix convention -- that reading was checked against the
+        source's own code on all 3,144 cells before this shipped.
+
     Feature:
       type: object
       description: |
@@ -2611,6 +2696,7 @@ components:
             area_id: { type: string, format: uuid }
             name: { type: string }
             kind: { type: string }
+            kind_local: { $ref: "#/components/schemas/KindLocal" }
             generation: { type: string }
             stats:
               $ref: "#/components/schemas/CellStats"

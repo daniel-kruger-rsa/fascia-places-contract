@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.51.0",
+  "contract": "0.52.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.51.0",
+        "contract": "0.52.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -81,6 +81,7 @@
           }
         ],
         "cell_kind": "subplace",
+        "cell_kind_local": "Sub Place",
         "geometry_scale": null,
         "no_rights_claimed": [],
         "boundary_provenance": [
@@ -128,14 +129,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.51.0",
+        "contract": "0.52.0",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -178,6 +179,7 @@
           }
         ],
         "cell_kind": "tract",
+        "cell_kind_local": "Census Tract",
         "geometry_scale": null,
         "no_rights_claimed": [
           {
@@ -220,7 +222,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -368,7 +370,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -378,6 +380,7 @@
           {
             "adm": "ADM1",
             "kind": "province",
+            "kind_local": "Province",
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM1 metaData.json at commit 9469f09",
@@ -386,11 +389,13 @@
           {
             "adm": "ADM1",
             "kind": "state",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM2",
             "kind": "district",
+            "kind_local": null,
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM2 metaData.json at commit 9469f09",
@@ -399,11 +404,13 @@
           {
             "adm": "ADM2",
             "kind": "county",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM3",
             "kind": "municipality",
+            "kind_local": "Local Municipality",
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM3 metaData.json at commit 9469f09",
@@ -412,11 +419,13 @@
           {
             "adm": "ADM3",
             "kind": "subdistrict",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM4",
             "kind": "ward",
+            "kind_local": "Ward",
             "held": true,
             "vintage": "2026",
             "vintage_source": "read: the DATE field of the MDB ward shapefile, https://spatialhub-mdb-sa.opendata.arcgis.com/",
@@ -426,6 +435,7 @@
           {
             "adm": "MP",
             "kind": "mainplace",
+            "kind_local": "Main Place",
             "held": true,
             "vintage": "2022",
             "vintage_source": "asserted: the release supplied is Stats SA Census 2022 Placenames (MainPlace2022, SubPlace2022)",
@@ -434,6 +444,7 @@
           {
             "adm": "SP",
             "kind": "subplace",
+            "kind_local": "Sub Place",
             "held": true,
             "vintage": "2022",
             "vintage_source": "asserted: the release supplied is Stats SA Census 2022 Placenames (MainPlace2022, SubPlace2022)",
@@ -442,11 +453,13 @@
           {
             "adm": "SP",
             "kind": "tract",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "LOC",
             "kind": "locality",
+            "kind_local": null,
             "held": true,
             "vintage": "2026-10-19",
             "vintage_source": "read: osmosis_replication_timestamp in the header of south-africa-261019.osm.pbf, cross-checked against this entry by ingest-osm-places.js",
@@ -456,6 +469,7 @@
           {
             "adm": "GN",
             "kind": "geoname",
+            "kind_local": null,
             "held": true,
             "vintage": "2026-09-21",
             "vintage_source": "asserted: the download date of https://download.geonames.org/export/dump/ZA.zip, sha256 04a5e6ac…, retrieved 2026-09-21T11:04:49Z. GeoNames regenerates its country files daily and stamps no version in them, so this is when we took the snapshot and not a date GeoNames published -- accurate to about a day, and the sha256 is what identifies the file exactly",
@@ -465,6 +479,7 @@
           {
             "adm": "ST",
             "kind": "street",
+            "kind_local": null,
             "held": true,
             "vintage": "2026-10-19",
             "vintage_source": "read: osm_replication_timestamp 2026-10-19T20:21:11Z recorded by ingest-streets.js from the header of south-africa-261019.osm.pbf, sha256 12296c46…",
@@ -487,7 +502,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -497,6 +512,7 @@
           {
             "adm": "ADM1",
             "kind": "province",
+            "kind_local": "Province",
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM1 metaData.json at commit 9469f09",
@@ -505,11 +521,13 @@
           {
             "adm": "ADM1",
             "kind": "state",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM2",
             "kind": "district",
+            "kind_local": null,
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM2 metaData.json at commit 9469f09",
@@ -518,11 +536,13 @@
           {
             "adm": "ADM2",
             "kind": "county",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM3",
             "kind": "municipality",
+            "kind_local": "Local Municipality",
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM3 metaData.json at commit 9469f09",
@@ -531,11 +551,13 @@
           {
             "adm": "ADM3",
             "kind": "subdistrict",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "ADM4",
             "kind": "ward",
+            "kind_local": "Ward",
             "held": true,
             "vintage": "2020",
             "vintage_source": "read from geoBoundaries ADM4 metaData.json at commit 9469f09",
@@ -546,6 +568,7 @@
           {
             "adm": "MP",
             "kind": "mainplace",
+            "kind_local": "Main Place",
             "held": true,
             "vintage": "2011",
             "vintage_source": "asserted: the release supplied is Stats SA Census 2011 main place / sub-place",
@@ -555,6 +578,7 @@
           {
             "adm": "SP",
             "kind": "subplace",
+            "kind_local": "Sub Place",
             "held": true,
             "vintage": "2011",
             "vintage_source": "asserted: the release supplied is Stats SA Census 2011 main place / sub-place",
@@ -564,16 +588,19 @@
           {
             "adm": "SP",
             "kind": "tract",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "LOC",
             "kind": "locality",
+            "kind_local": null,
             "held": false
           },
           {
             "adm": "GN",
             "kind": "geoname",
+            "kind_local": null,
             "held": true,
             "vintage": "2026-09-21",
             "vintage_source": "asserted: the download date of https://download.geonames.org/export/dump/ZA.zip, sha256 04a5e6ac…, retrieved 2026-09-21T11:04:49Z. GeoNames regenerates its country files daily and stamps no version in them, so this is when we took the snapshot and not a date GeoNames published -- accurate to about a day, and the sha256 is what identifies the file exactly",
@@ -583,6 +610,7 @@
           {
             "adm": "ST",
             "kind": "street",
+            "kind_local": null,
             "held": true,
             "vintage": "2026-09-21",
             "vintage_source": "read: osm_replication_timestamp 2026-09-21T20:21:51Z recorded by ingest-streets.js from the header of south-africa-latest.osm.pbf, sha256 487ad72e… -- that URL has since moved, so this pack_meta record is the only remaining evidence of which extract it was",
@@ -605,7 +633,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -690,7 +718,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -726,7 +754,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "sg-mp-2019"
       },
       "response": {
@@ -836,12 +864,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "dce1961ff0a5"
+        "build": "06e4b4c2950c"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -858,7 +886,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -883,6 +911,7 @@
         ],
         "country": "ZA",
         "generation": "stats-sa-2022",
+        "kind_local": "Sub Place",
         "lng": 27.9,
         "lat": -33.03,
         "layers": {
@@ -901,7 +930,8 @@
               "047773f0-3d9c-5b68-b8b1-66647e28a5cc"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Metropolitan Municipality"
           },
           "MP": {
             "area_id": "4d434b04-6692-a1f3-2ebf-6b422ac6cf49",
@@ -923,7 +953,8 @@
               "25a371ea-04d5-5103-a2be-4d2e131fd978"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Main Place"
           },
           "ADM3": {
             "area_id": "25a371ea-04d5-5103-a2be-4d2e131fd978",
@@ -940,7 +971,8 @@
               "d626f129-bdaa-53a4-be29-8f937364a633"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Local Municipality"
           },
           "ADM1": {
             "area_id": "047773f0-3d9c-5b68-b8b1-66647e28a5cc",
@@ -955,7 +987,8 @@
             },
             "parent_ids": [],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Province"
           },
           "SP": {
             "area_id": "ca146e27-8221-608f-5f5d-48f192c00339",
@@ -978,7 +1011,8 @@
               "4d434b04-6692-a1f3-2ebf-6b422ac6cf49"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Sub Place"
           },
           "ADM4": {
             "area_id": "6f9965c3-4f40-771e-a890-2fe0972720be",
@@ -1000,7 +1034,8 @@
               "25a371ea-04d5-5103-a2be-4d2e131fd978"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Ward"
           }
         },
         "stack": [
@@ -1018,7 +1053,8 @@
             },
             "parent_ids": [],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Province"
           },
           {
             "adm": "ADM2",
@@ -1036,7 +1072,8 @@
               "047773f0-3d9c-5b68-b8b1-66647e28a5cc"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Metropolitan Municipality"
           },
           {
             "adm": "ADM3",
@@ -1054,7 +1091,8 @@
               "d626f129-bdaa-53a4-be29-8f937364a633"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Local Municipality"
           },
           {
             "adm": "ADM4",
@@ -1077,7 +1115,8 @@
               "25a371ea-04d5-5103-a2be-4d2e131fd978"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Ward"
           },
           {
             "adm": "MP",
@@ -1100,7 +1139,8 @@
               "25a371ea-04d5-5103-a2be-4d2e131fd978"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Main Place"
           },
           {
             "adm": "SP",
@@ -1124,7 +1164,8 @@
               "4d434b04-6692-a1f3-2ebf-6b422ac6cf49"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Sub Place"
           }
         ],
         "place": {
@@ -1265,7 +1306,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1340,7 +1381,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1491,7 +1532,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1516,6 +1557,7 @@
         ],
         "country": "ZA",
         "generation": "stats-sa-2022",
+        "kind_local": "Sub Place",
         "lng": 28.2756,
         "lat": -25.7846,
         "layers": {
@@ -1534,7 +1576,8 @@
               "d459dc1e-bbfc-581d-9aa0-86aa1668b425"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Metropolitan Municipality"
           },
           "MP": {
             "area_id": "389830d9-9a1e-54ce-4afc-ea523b9e7194",
@@ -1556,7 +1599,8 @@
               "c12a423a-bf13-5126-bbfe-a2e4b56af1ea"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Main Place"
           },
           "ADM3": {
             "area_id": "c12a423a-bf13-5126-bbfe-a2e4b56af1ea",
@@ -1573,7 +1617,8 @@
               "29d0adfe-bae1-57d7-a453-2462cda0611e"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Local Municipality"
           },
           "ADM1": {
             "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
@@ -1588,7 +1633,8 @@
             },
             "parent_ids": [],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Province"
           },
           "SP": {
             "area_id": "84c51cdd-ec6d-b48a-d732-60eaec61a175",
@@ -1611,7 +1657,8 @@
               "389830d9-9a1e-54ce-4afc-ea523b9e7194"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Sub Place"
           },
           "ADM4": {
             "area_id": "ad300a8b-aa36-636d-618d-341dc2fd2edb",
@@ -1633,7 +1680,8 @@
               "c12a423a-bf13-5126-bbfe-a2e4b56af1ea"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Ward"
           }
         },
         "stack": [
@@ -1651,7 +1699,8 @@
             },
             "parent_ids": [],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Province"
           },
           {
             "adm": "ADM2",
@@ -1669,7 +1718,8 @@
               "d459dc1e-bbfc-581d-9aa0-86aa1668b425"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Metropolitan Municipality"
           },
           {
             "adm": "ADM3",
@@ -1687,7 +1737,8 @@
               "29d0adfe-bae1-57d7-a453-2462cda0611e"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Local Municipality"
           },
           {
             "adm": "ADM4",
@@ -1710,7 +1761,8 @@
               "c12a423a-bf13-5126-bbfe-a2e4b56af1ea"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Ward"
           },
           {
             "adm": "MP",
@@ -1733,7 +1785,8 @@
               "c12a423a-bf13-5126-bbfe-a2e4b56af1ea"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Main Place"
           },
           {
             "adm": "SP",
@@ -1757,7 +1810,8 @@
               "389830d9-9a1e-54ce-4afc-ea523b9e7194"
             ],
             "country": "ZA",
-            "generation": "stats-sa-2022"
+            "generation": "stats-sa-2022",
+            "kind_local": "Sub Place"
           }
         ],
         "place": {
@@ -1928,7 +1982,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2032,7 +2086,8 @@
               "name": "Parkside",
               "kind": "subplace",
               "adm": "SP",
-              "generation": "stats-sa-2022"
+              "generation": "stats-sa-2022",
+              "kind_local": "Sub Place"
             }
           },
           {
@@ -2146,7 +2201,8 @@
               "name": "Quigney Beach",
               "kind": "subplace",
               "adm": "SP",
-              "generation": "stats-sa-2022"
+              "generation": "stats-sa-2022",
+              "kind_local": "Sub Place"
             }
           },
           {
@@ -2204,7 +2260,8 @@
               "name": "Gately",
               "kind": "subplace",
               "adm": "SP",
-              "generation": "stats-sa-2022"
+              "generation": "stats-sa-2022",
+              "kind_local": "Sub Place"
             }
           },
           {
@@ -2346,7 +2403,8 @@
               "name": "Potters Pass Local Authority Nature Reserve",
               "kind": "subplace",
               "adm": "SP",
-              "generation": "stats-sa-2022"
+              "generation": "stats-sa-2022",
+              "kind_local": "Sub Place"
             }
           },
           {
@@ -2436,7 +2494,8 @@
               "name": "Harbour",
               "kind": "subplace",
               "adm": "SP",
-              "generation": "stats-sa-2022"
+              "generation": "stats-sa-2022",
+              "kind_local": "Sub Place"
             }
           }
         ],
@@ -2504,7 +2563,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2562,7 +2621,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2729,7 +2788,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2745,7 +2804,8 @@
           "area_id": "84c51cdd-ec6d-b48a-d732-60eaec61a175",
           "name": "Menlyn",
           "kind": "subplace",
-          "adm": "SP"
+          "adm": "SP",
+          "kind_local": "Sub Place"
         },
         "attribution": [
           {
@@ -2764,6 +2824,7 @@
         "area.adm",
         "area.area_id",
         "area.kind",
+        "area.kind_local",
         "area.name",
         "area_m2",
         "building_id",
@@ -2781,7 +2842,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2875,7 +2936,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2885,168 +2946,192 @@
           "name": "Berea",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "7963e620-0975-e8c1-5bd6-425d5bb3a8ec",
           "name": "Braamfontein",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "27d1922f-b841-1122-4129-14a16a97ea0d",
           "name": "Braamfontein Werf",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "28d2640f-bfbe-8169-d84c-7aa2ea00e66a",
           "name": "Burghersdorp",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "8f38b486-d521-883d-7d9c-44b01ded5b65",
           "name": "City and Suburban",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "f89e5591-3f3c-c323-f9b9-ae33025c0372",
           "name": "Cottesloe",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "131d0281-48df-e2d6-07c6-7633a3d3f58c",
           "name": "Crown North",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "f0246b69-2062-47ae-f2ec-ae7ddc7ce50d",
           "name": "Doornfontein",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "0cb4bd54-00f1-1035-0620-c9a4381167f5",
           "name": "Ferreirasdorp",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "9669b073-a28b-3c44-a69d-e3b20d6afa35",
           "name": "Fordsburg",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "a1330f5a-7df5-4ae8-40ac-be48ae3b223f",
           "name": "Hillbrow",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "c09815e2-8494-b870-8c91-b81b789348d3",
           "name": "Johannesburg CBD",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "395c18de-888a-8419-4f25-b98bedba0572",
           "name": "Joubert Park",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "1a198438-ff1b-e94c-cfef-9b05b112150a",
           "name": "Marshallstown",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "c099f733-d9e6-aa34-af9c-c88dd8364008",
           "name": "Mayfair",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "27962a5b-5757-889d-27c6-8731b377878b",
           "name": "New Doornfontein",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "6a942f51-bc1e-64e2-eee6-554e46785b90",
           "name": "Newtown",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "b6148e27-ad22-3fdd-6228-cfeba997d782",
           "name": "Salisbury Claims",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "5ea3e100-7c4b-4713-8f2a-fed3f0567919",
           "name": "Selby",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "486a7ff1-a158-2165-7c0a-70f2690b971a",
           "name": "Troyeville",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "249bcdcf-dc77-083f-b53d-72edd30b7f5c",
           "name": "University of Witwatersrand",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "763175d9-1426-586e-8065-b444b7ffda38",
           "name": "Vrededorp",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "3749833a-e11a-d246-03f6-7d86a19baa78",
           "name": "Westgate",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         },
         {
           "area_id": "40be7373-8b20-9865-6387-1cb2a5eddeab",
           "name": "Yeoville",
           "kind": "subplace",
           "country": "ZA",
-          "generation": "stats-sa-2022"
+          "generation": "stats-sa-2022",
+          "kind_local": "Sub Place"
         }
       ],
       "key_paths_unique_to_this_example": []
@@ -3061,7 +3146,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3092,29 +3177,34 @@
               "area_id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
               "name": "Glencoe SP",
               "kind": "subplace",
-              "adm": "SP"
+              "adm": "SP",
+              "kind_local": "Sub Place"
             },
             "parents": [
               {
                 "adm": "ADM1",
+                "kind_local": "Province",
                 "area_id": "4b72d3a6-b51d-563a-a4c3-75b7e0add23f",
                 "name": "KwaZulu-Natal",
                 "kind": "province"
               },
               {
                 "adm": "ADM2",
+                "kind_local": "District Municipality",
                 "area_id": "00820744-59fe-57c1-8d6a-6fb73db697dd",
                 "name": "Umzinyathi",
                 "kind": "district"
               },
               {
                 "adm": "ADM3",
+                "kind_local": "Local Municipality",
                 "area_id": "dc5345a0-b829-5fc4-bb4f-3d444c9458ea",
                 "name": "Endumeni",
                 "kind": "municipality"
               },
               {
                 "adm": "MP",
+                "kind_local": "Main Place",
                 "area_id": "61a1b2fd-a927-dcd3-0825-2dc76fc479a9",
                 "name": "Glencoe",
                 "kind": "mainplace"
@@ -3136,29 +3226,34 @@
               "area_id": "3daadbe3-b9c5-8f57-96aa-c77b90fd2dae",
               "name": "Bonnievale SP1",
               "kind": "subplace",
-              "adm": "SP"
+              "adm": "SP",
+              "kind_local": "Sub Place"
             },
             "parents": [
               {
                 "adm": "ADM1",
+                "kind_local": "Province",
                 "area_id": "afa335d1-378d-57a1-a61e-04eb9298d2e7",
                 "name": "Western Cape",
                 "kind": "province"
               },
               {
                 "adm": "ADM2",
+                "kind_local": "District Municipality",
                 "area_id": "a3dc3d52-aead-5db7-af84-4e000aac6b8c",
                 "name": "Cape Winelands",
                 "kind": "district"
               },
               {
                 "adm": "ADM3",
+                "kind_local": "Local Municipality",
                 "area_id": "04074f8e-7442-5b37-80db-9cb544b85ff5",
                 "name": "Langeberg",
                 "kind": "municipality"
               },
               {
                 "adm": "MP",
+                "kind_local": "Main Place",
                 "area_id": "3d510e35-af08-75c3-9f54-e1e966e89ee3",
                 "name": "Bonnievale",
                 "kind": "mainplace"
@@ -3180,29 +3275,34 @@
               "area_id": "d4950586-e701-ca54-f647-30ed99c23564",
               "name": "Hoedspruit SP",
               "kind": "subplace",
-              "adm": "SP"
+              "adm": "SP",
+              "kind_local": "Sub Place"
             },
             "parents": [
               {
                 "adm": "ADM1",
+                "kind_local": "Province",
                 "area_id": "9b2b49e2-adcc-59bf-8a75-59ec041e771b",
                 "name": "Limpopo",
                 "kind": "province"
               },
               {
                 "adm": "ADM2",
+                "kind_local": "District Municipality",
                 "area_id": "dee86018-6abc-5233-ae41-4d077541d512",
                 "name": "Mopani",
                 "kind": "district"
               },
               {
                 "adm": "ADM3",
+                "kind_local": "Local Municipality",
                 "area_id": "451f0caf-6d27-56b2-8523-85f76f26bc43",
                 "name": "Maruleng",
                 "kind": "municipality"
               },
               {
                 "adm": "MP",
+                "kind_local": "Main Place",
                 "area_id": "0f792801-db71-9e92-b8c0-6e0b39be4a2c",
                 "name": "Hoedspruit",
                 "kind": "mainplace"
@@ -3229,12 +3329,14 @@
         "streets[].parents[].adm",
         "streets[].parents[].area_id",
         "streets[].parents[].kind",
+        "streets[].parents[].kind_local",
         "streets[].parents[].name",
         "streets[].street_id",
         "streets[].subplace",
         "streets[].subplace.adm",
         "streets[].subplace.area_id",
         "streets[].subplace.kind",
+        "streets[].subplace.kind_local",
         "streets[].subplace.name",
         "truncated"
       ]
@@ -3299,7 +3401,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3308,29 +3410,34 @@
           "name": "Parktown",
           "kind": "subplace",
           "adm": "SP",
+          "kind_local": "Sub Place",
           "country": "ZA",
           "generation": "stats-sa-2022",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "Province",
               "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
               "name": "Gauteng",
               "kind": "province"
             },
             {
               "adm": "ADM2",
+              "kind_local": "Metropolitan Municipality",
               "area_id": "812725e2-cd70-53d7-a737-7d74d25e1878",
               "name": "City of Johannesburg",
               "kind": "district"
             },
             {
               "adm": "ADM3",
+              "kind_local": "Local Municipality",
               "area_id": "7f17c035-956e-59f9-86d1-b609305e33fd",
               "name": "City of Johannesburg",
               "kind": "municipality"
             },
             {
               "adm": "MP",
+              "kind_local": "Main Place",
               "area_id": "51c7e7b1-b557-1b58-1ace-23166ae8d574",
               "name": "Johannesburg",
               "kind": "mainplace"
@@ -3360,29 +3467,34 @@
           "name": "Parktown",
           "kind": "subplace",
           "adm": "SP",
+          "kind_local": "Sub Place",
           "country": "ZA",
           "generation": "stats-sa-2022",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "Province",
               "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
               "name": "Gauteng",
               "kind": "province"
             },
             {
               "adm": "ADM2",
+              "kind_local": "Metropolitan Municipality",
               "area_id": "29d0adfe-bae1-57d7-a453-2462cda0611e",
               "name": "City of Tshwane",
               "kind": "district"
             },
             {
               "adm": "ADM3",
+              "kind_local": "Local Municipality",
               "area_id": "c12a423a-bf13-5126-bbfe-a2e4b56af1ea",
               "name": "City of Tshwane",
               "kind": "municipality"
             },
             {
               "adm": "MP",
+              "kind_local": "Main Place",
               "area_id": "b7c83431-ad1a-7eb5-af7b-c819337ba262",
               "name": "Majaneng",
               "kind": "mainplace"
@@ -3412,35 +3524,41 @@
           "name": "Parktown",
           "kind": "locality",
           "adm": "LOC",
+          "kind_local": null,
           "country": "ZA",
           "generation": "stats-sa-2022",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "Province",
               "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
               "name": "Gauteng",
               "kind": "province"
             },
             {
               "adm": "ADM2",
+              "kind_local": "Metropolitan Municipality",
               "area_id": "812725e2-cd70-53d7-a737-7d74d25e1878",
               "name": "City of Johannesburg",
               "kind": "district"
             },
             {
               "adm": "ADM3",
+              "kind_local": "Local Municipality",
               "area_id": "7f17c035-956e-59f9-86d1-b609305e33fd",
               "name": "City of Johannesburg",
               "kind": "municipality"
             },
             {
               "adm": "MP",
+              "kind_local": "Main Place",
               "area_id": "51c7e7b1-b557-1b58-1ace-23166ae8d574",
               "name": "Johannesburg",
               "kind": "mainplace"
             },
             {
               "adm": "SP",
+              "kind_local": "Sub Place",
               "area_id": "10805070-8a0a-aaef-85dc-e103ee73c06e",
               "name": "Parktown",
               "kind": "subplace"
@@ -3479,7 +3597,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3504,6 +3622,7 @@
         ],
         "country": "ZA",
         "generation": "stats-sa-2022",
+        "kind_local": "Sub Place",
         "stats": {
           "road_km": 79.3,
           "named_road_km": 41.2,
@@ -3613,7 +3732,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3775,6 +3894,7 @@
               "name": "Glencoe SP",
               "kind": "subplace",
               "generation": "stats-sa-2022",
+              "kind_local": "Sub Place",
               "stats": {
                 "bases": [
                   "within",
@@ -3942,7 +4062,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4104,6 +4224,7 @@
               "name": "Glencoe SP",
               "kind": "subplace",
               "generation": "stats-sa-2022",
+              "kind_local": "Sub Place",
               "stats": {
                 "bases": [
                   "intersects"
@@ -4183,7 +4304,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4229,6 +4350,7 @@
               "name": "Census Tract 169",
               "kind": "tract",
               "generation": "census-tiger-2026",
+              "kind_local": "Census Tract",
               "stats": {
                 "bases": [
                   "within"
@@ -4310,7 +4432,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4319,35 +4441,41 @@
           "name": "Aeroton",
           "kind": "locality",
           "adm": "LOC",
+          "kind_local": null,
           "country": "ZA",
           "generation": "stats-sa-2022",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "Province",
               "area_id": "d459dc1e-bbfc-581d-9aa0-86aa1668b425",
               "name": "Gauteng",
               "kind": "province"
             },
             {
               "adm": "ADM2",
+              "kind_local": "Metropolitan Municipality",
               "area_id": "812725e2-cd70-53d7-a737-7d74d25e1878",
               "name": "City of Johannesburg",
               "kind": "district"
             },
             {
               "adm": "ADM3",
+              "kind_local": "Local Municipality",
               "area_id": "7f17c035-956e-59f9-86d1-b609305e33fd",
               "name": "City of Johannesburg",
               "kind": "municipality"
             },
             {
               "adm": "MP",
+              "kind_local": "Main Place",
               "area_id": "5a6c042d-4110-c918-7d3f-c811aaa0f939",
               "name": "Johannesburg South",
               "kind": "mainplace"
             },
             {
               "adm": "SP",
+              "kind_local": "Sub Place",
               "area_id": "53e93115-3bc6-b2b9-0d2c-2d7a0b52e43e",
               "name": "Aeroton",
               "kind": "subplace"
@@ -4376,7 +4504,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4385,11 +4513,13 @@
           "name": "Denver County",
           "kind": "county",
           "adm": "ADM2",
+          "kind_local": "County",
           "country": "US",
           "generation": "census-tiger-2026",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "State",
               "area_id": "98b19b5f-317d-7c99-e8d7-3dcfb35523d1",
               "name": "Colorado",
               "kind": "state"
@@ -4451,7 +4581,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4653,7 +4783,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4662,29 +4792,34 @@
           "name": "Sonavade",
           "kind": "locality",
           "adm": "LOC",
+          "kind_local": null,
           "country": "IN",
           "generation": "in-abdb-2025",
           "parents": [
             {
               "adm": "ADM1",
+              "kind_local": "State",
               "area_id": "a753332a-17f4-3f65-3afe-2a2dc3bd35b9",
               "name": "MAHARASHTRA",
               "kind": "state"
             },
             {
               "adm": "ADM2",
+              "kind_local": "District",
               "area_id": "78bcc34e-f0e7-0217-40ca-dccf22827ff1",
               "name": "KOLHĀPUR",
               "kind": "district"
             },
             {
               "adm": "ADM3",
+              "kind_local": "Sub District",
               "area_id": "fd5800a6-6768-964d-34cb-02fbc20eb5da",
               "name": "HATKANANGLE",
               "kind": "subdistrict"
             },
             {
               "adm": "SP",
+              "kind_local": "Village",
               "area_id": "6d6964ee-5e04-117c-b443-0ee6ed725c50",
               "name": "Sonavade",
               "kind": "subplace"
@@ -4713,14 +4848,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.51.0",
+        "contract": "0.52.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4742,6 +4877,7 @@
           }
         ],
         "cell_kind": "subplace",
+        "cell_kind_local": "Village",
         "geometry_scale": {
           "layer": "polygons_soi_abdb",
           "scale": "1:1000000",
@@ -4790,7 +4926,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.51.0",
+        "x-places-contract": "0.52.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4808,6 +4944,7 @@
                 "name": "Mogale City NU",
                 "kind": "subplace",
                 "adm": "SP",
+                "kind_local": "Sub Place",
                 "basis": "overlap",
                 "share": 1
               }
@@ -4825,6 +4962,7 @@
         "results[].to[].area_id",
         "results[].to[].basis",
         "results[].to[].kind",
+        "results[].to[].kind_local",
         "results[].to[].name",
         "results[].to[].share",
         "results[].verdict",
@@ -4844,7 +4982,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.51.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.52.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
@@ -4888,6 +5026,7 @@
     "[].generation",
     "[].geoname_id",
     "[].kind",
+    "[].kind_local",
     "[].lat",
     "[].lng",
     "[].name",
@@ -4895,12 +5034,14 @@
     "[].parents[].adm",
     "[].parents[].area_id",
     "[].parents[].kind",
+    "[].parents[].kind_local",
     "[].parents[].name",
     "adm",
     "area",
     "area.adm",
     "area.area_id",
     "area.kind",
+    "area.kind_local",
     "area.name",
     "area_id",
     "area_m2",
@@ -4928,6 +5069,7 @@
     "building.crowding_10m",
     "building_id",
     "cell_kind",
+    "cell_kind_local",
     "cells_uncovered",
     "cells_uncovered.detail",
     "cells_uncovered.detail.by_parent",
@@ -4985,6 +5127,7 @@
     "features[].properties.generation",
     "features[].properties.geoname_id",
     "features[].properties.kind",
+    "features[].properties.kind_local",
     "features[].properties.name",
     "features[].properties.stats",
     "features[].properties.stats.bases",
@@ -5046,6 +5189,7 @@
     "guidance.entrance_picker",
     "held",
     "kind",
+    "kind_local",
     "lat",
     "layers",
     "layers.ADM1",
@@ -5059,6 +5203,7 @@
     "layers.ADM1.generation",
     "layers.ADM1.geoname_id",
     "layers.ADM1.kind",
+    "layers.ADM1.kind_local",
     "layers.ADM1.name",
     "layers.ADM1.parent_ids",
     "layers.ADM2",
@@ -5072,6 +5217,7 @@
     "layers.ADM2.generation",
     "layers.ADM2.geoname_id",
     "layers.ADM2.kind",
+    "layers.ADM2.kind_local",
     "layers.ADM2.name",
     "layers.ADM2.parent_ids",
     "layers.ADM3",
@@ -5085,6 +5231,7 @@
     "layers.ADM3.generation",
     "layers.ADM3.geoname_id",
     "layers.ADM3.kind",
+    "layers.ADM3.kind_local",
     "layers.ADM3.name",
     "layers.ADM3.parent_ids",
     "layers.ADM4",
@@ -5103,6 +5250,7 @@
     "layers.ADM4.generation",
     "layers.ADM4.geoname_id",
     "layers.ADM4.kind",
+    "layers.ADM4.kind_local",
     "layers.ADM4.name",
     "layers.ADM4.parent_ids",
     "layers.MP",
@@ -5121,6 +5269,7 @@
     "layers.MP.generation",
     "layers.MP.geoname_id",
     "layers.MP.kind",
+    "layers.MP.kind_local",
     "layers.MP.name",
     "layers.MP.parent_ids",
     "layers.SP",
@@ -5140,6 +5289,7 @@
     "layers.SP.generation",
     "layers.SP.geoname_id",
     "layers.SP.kind",
+    "layers.SP.kind_local",
     "layers.SP.name",
     "layers.SP.parent_ids",
     "layers.buildings",
@@ -5155,6 +5305,7 @@
     "layers[].effective_from",
     "layers[].held",
     "layers[].kind",
+    "layers[].kind_local",
     "layers[].superseded_by",
     "layers[].superseded_from",
     "layers[].vintage",
@@ -5234,6 +5385,7 @@
     "results[].to[].area_id",
     "results[].to[].basis",
     "results[].to[].kind",
+    "results[].to[].kind_local",
     "results[].to[].name",
     "results[].to[].share",
     "results[].verdict",
@@ -5269,6 +5421,7 @@
     "stack[].generation",
     "stack[].geoname_id",
     "stack[].kind",
+    "stack[].kind_local",
     "stack[].name",
     "stack[].parent_ids",
     "stats",
@@ -5303,12 +5456,14 @@
     "streets[].parents[].adm",
     "streets[].parents[].area_id",
     "streets[].parents[].kind",
+    "streets[].parents[].kind_local",
     "streets[].parents[].name",
     "streets[].street_id",
     "streets[].subplace",
     "streets[].subplace.adm",
     "streets[].subplace.area_id",
     "streets[].subplace.kind",
+    "streets[].subplace.kind_local",
     "streets[].subplace.name",
     "to",
     "total",
@@ -5326,7 +5481,7 @@
     "x-places-kind-held"
   ],
   "_headers_note": "THIS FILE RECORDS HEADERS AS WELL AS BODIES, FROM 0.47.0, AND A GATE THAT WALKS ONLY THE BODIES NOW HAS A HOLE IN IT. Every example carries `response_headers`: the x-places-* headers that response actually returned, and `header_names_covered` at the foot of this document is their union. Assert them exactly as you assert key paths -- fetch the example's path through your own transport and compare. THEY ARE A SEPARATE ARRAY ON PURPOSE: a gate walking `key_paths_covered` asks of each entry 'is this path in the body I received', and a header name is not a body path, so folding them together would fail a correct transport. WHY THIS BECAME NECESSARY: 0.47.0 added `held`, which says whether the level you asked for is one this pack has, and `GET /v1/places/harvest` without `summary=1` answers a bare JSON array -- which cannot carry a foreign member, so on that one path the answer travels in `x-places-kind-held` and nowhere else. Until this file recorded headers, a proxy that stripped it passed every assertion here while removing the answer in transit. COMPARE PER EXAMPLE AND NOT GLOBALLY: a refusal legitimately carries fewer headers, because a 404 for a country with no pack asserts no generation and never resolved a kind. Expect the headers THIS example shows, not the union.",
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 473 key paths in this file, 174 have exactly one producer and are attributable this way; the other 299 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 490 key paths in this file, 178 have exactly one producer and are attributable this way; the other 312 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "rejected"
   ],

@@ -124,9 +124,47 @@ A country that is **configured but not yet ingested** is a different answer: rea
 
 Polygons (harvest cells and admin stack) and named points (labels/search only).
 
-**`adm` is the level; `kind` is the word the source uses for it.** Compare levels with `adm`, which is the same everywhere. `kind` differs by country at the same level — South Africa's ADM3 is a `municipality`, India's is a `subdistrict`, which is a taluk and not a municipality in any sense — and the list grows as countries are added.
+**`adm` is the level. `kind` is this API's own word for it, NOT the custodian's -- that is `kind_local`, and the distinction is new in `0.52.0`.** Compare levels with `adm`, which is the same everywhere. `kind` is a fixed vocabulary so that one word means one level in every pack; label a cell for a person with `kind_local`. `kind` still differs by country at the same level — South Africa's ADM3 is a `municipality`, India's is a `subdistrict`, which is a taluk and not a municipality in any sense — and the list grows as countries are added.
 
 **It grew in `0.40.0`, by three words**, for a United States pack: `state` at ADM1, `county` at ADM2 and `tract` at `SP`. **Those three words describe served cells from `0.44.0`** — the pack loaded on 18 December 2026 and `country=US` answers. Until then this paragraph said no United States data was served by anything, which was true when written and stayed in the document for the few hours between the load and the correction. The three words also mean **`/v1/places/layers` now returns thirteen entries per country rather than ten**, the three new ones with `held: false` everywhere. Read `held`; do not count entries.
+
+### `kind_local` — the custodian's own word
+
+**New in `0.52.0`, nullable, beside `kind` on every cell and on the `/v1/places/layers` catalogue.**
+`kind` is ours; this is theirs. Two cells with the same `kind` can differ here, and in two packs most
+of the interesting ones do.
+
+| Pack | ADM1 | ADM2 | ADM3 | MP | SP |
+|---|---|---|---|---|---|
+| ZA | Province | **Metropolitan Municipality** (8) / **District Municipality** (44) | Local Municipality | Main Place | Sub Place |
+| IN | State | District | Sub District | — | Village |
+| SG | Region | — | — | Planning Area | Subzone |
+| US | State | **County** (2,999) / **Parish** (64) / **city** (40) / **Borough** (13) / **Census Area** (11) / **Planning Region** (9) / **City and Borough** (4) / **Municipality** (2) / **null** (2) | — | — | Census Tract |
+| ZW | *not surveyed* | *not surveyed* | *not surveyed* | — | — |
+
+**Zimbabwe serves null at every tier, and that is a gap rather than an answer.** Its pack is not deployed anywhere and ZIMSTAT's own vocabulary has not been read against a citation, so no word is asserted for it. A `null` from a surveyed pack means the custodian gives no word; this one means nobody has looked yet, and the two are not distinguishable on the wire. That is the gap the next-country survey's new vocabulary step closes going forward.
+
+**The two bolded cells are why the field exists.** No enum can hold them: an enum carries one word
+per tier per pack, and these two custodians use several words at one tier. 145 of the 3,144 United
+States ADM2 cells (4.6%) and 8 of South Africa's 52 (15.4%) were described with a word their
+custodian does not use, and still are by `kind`, which is now documented as ours rather than theirs.
+
+**Singapore's and India's four wrong `kind` values are not corrected and have no date.** Singapore's
+ADM1 is a Region, not a province; its MP and SP are Planning Area and Subzone. India's `SP` is a
+Village. `kind_local` carries the right word for each today; whether `kind` itself moves is a
+separate decision, deliberately not bundled with this release.
+
+**`null` means the source gives no word, and is never `kind` repeated.** Carson City and the
+District of Columbia carry no legal term in the Census Bureau's own data, so both are null.
+
+On `/v1/places/layers` null is about a layer rather than a cell, and means one of three things that
+`held` and the row's `kind` tell apart: the country does not hold that layer (`held: false` -- the
+catalogue lists the whole vocabulary, so South Africa's rows include `state`, `county`,
+`subdistrict` and `tract`); the layer holds more than one word, so read it off each cell (`held:
+true` and null -- United States ADM2 and South Africa ADM2, and no others); or the row is not a
+custodian's cell tier at all (`geoname`, `street`, and `locality`, which is derived here rather
+than published, so `LOC` is null in every pack).
+
 
 | Code | `kind` (ZA) | `kind` (IN) | `kind` (US) | Source | Role |
 |---|---|---|---|---|---|
