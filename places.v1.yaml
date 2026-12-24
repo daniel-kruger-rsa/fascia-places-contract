@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.49.1
+  version: 0.50.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -503,8 +503,9 @@ paths:
                       **What populates it today:** the United States pack, one entry, for
                       `polygons_tiger`. South Africa and Singapore both serve `[]`, which is the
                       statement that they claim no such layer rather than an absence of data.
-                      `counts_census_dhc_2020` is NOT listed even though its `statement` carries
-                      the same sentence, because the dated public document this array requires in
+                      Neither `counts_census_dhc_2020` nor `counts_census_dhc_2020_ct_blocks` is
+                      listed, even though the credit those two share carries the same sentence in
+                      its `statement`, because the dated public document this array requires in
                       `url` was read for the boundaries product and has not been read for the
                       counts product. An entry here names where it was read; we will not supply
                       that field by pointing it at a page we have not checked.
@@ -2159,12 +2160,24 @@ components:
             **A RIGHTS HOLDER CAN APPEAR MORE THAN ONCE, and until 0.48.7 this paragraph said
             they could not.** It promised one entry per rights holder and invited a licence
             screen to render one card per `source`. The United States pack falsifies both: the
-            U.S. Census Bureau appears TWICE, once with `["counts_census_dhc_2020"]` and once
-            with `["polygons_tiger"]`, because the Bureau approved different wording for the
+            U.S. Census Bureau appears TWICE, once with
+            `["counts_census_dhc_2020", "counts_census_dhc_2020_ct_blocks"]` and once with
+            `["polygons_tiger"]`, because the Bureau approved different wording for the
             decennial counts and for the TIGER/Line boundaries and carries a different `url` and
             a different `statement` for each. Those two entries cannot be merged: merging them
             means choosing one approved `text` and publishing it against a product the rights
             holder approved other words for.
+
+            **AND ONE ENTRY CAN LIST MORE THAN ONE LAYER, which is the other half of the same
+            rule.** The counts entry listed one layer until 24 December 2026 and now lists two:
+            Connecticut's cells answer from the 2020 block file rather than the tract file, and a
+            second product of the same holder under the SAME approved wording merges into one
+            entry carrying two `layers`. That is what the deduplication paragraph at the foot of
+            this description has always said -- dedupe on the whole credit APART FROM `layers` --
+            but no pack had exercised it. **A licence screen keying on the layer strings
+            themselves will meet strings it does not know as packs grow; one keying on the credit
+            sees nothing move.** No credit was added, removed or reworded, and the duty count for
+            the United States is unchanged at four.
 
             **So a card per `source` drops an acknowledgement**, and in this case it drops one of
             two disclaimers that differ in substance — one about counts reported against later
@@ -2352,9 +2365,12 @@ components:
             no count", and those need different code. Where a country does not answer at all,
             `?fields=population` is refused with the reason instead.
 
-            **A ZERO IS A MEASUREMENT AND IS NOT A NULL.** 559 United States tracts have a
-            population of zero -- water, parks, airports, industrial land -- and that is a fact
-            about the tract. `null` is the absence of a count.
+            **A ZERO IS A MEASUREMENT AND IS NOT A NULL.** 559 United States tracts had a
+            population of zero when that was measured on 19 December 2026 -- water, parks,
+            airports, industrial land -- and that is a fact about the tract. Connecticut's 884
+            cells were `null` on that date and carry counts from 24 December 2026, which adds
+            eight more zeros: five water tracts and three with land and nobody living on it.
+            `null` is the absence of a count.
 
             **IT IS NOT A STRUCTURE COUNT AND `buildings` IS NOT A POPULATION PROXY**: the two are
             held by different countries and neither implies the other. See `housing_units`.
@@ -2371,6 +2387,30 @@ components:
             not apportioned. A future value may name an estimate instead -- South Africa's can only
             ever be a ward figure apportioned downward -- and **a host that renders a population
             without reading this field cannot tell a census count from an estimate.**
+
+            **TWO MORE VALUES APPEAR FROM 0.50.0. BOTH ARE CONNECTICUT'S, BOTH COME FROM THE SAME
+            2020 CENSUS, AND ONE OF THEM IS APPORTIONED.** That state replaced its eight counties
+            with nine councils of governments after 2020, so its 2026 tract boundaries have no 2020
+            tract row to join to and all 884 cells were `null` until 24 December 2026. They are now
+            built from 2020 census BLOCKS, which are published on boundaries small enough to nest
+            inside both:
+
+            - `census_dhc_2020_block_sum` -- the cell is the union of whole blocks, so its count is
+              a SUM OF PUBLISHED COUNTS: measured, not apportioned, and in that respect the equal of
+              `census_dhc_2020_tract`. **863 of the 884.**
+            - `census_dhc_2020_block_apportioned` -- the Bureau cut the cell's boundary across a
+              block, and that block's count was divided between the cells it spans by land area,
+              by largest remainder so that every block comes out whole. **21 of the 884, holding
+              101,656 people.** These are **the only apportioned figures this API serves**, which is
+              exactly why they carry a different value here rather than sharing one.
+
+            The state total is exact -- 3,605,944 people and 1,530,197 dwellings, checked against
+            the Bureau's own published figure before a row was written -- but the apportioned 21
+            carry an uncertainty of **about 240 people statewide** by area share, bounded at 4,875
+            if every straddling block's residents sat on the minority side. A host that renders
+            Connecticut without reading this field cannot tell those 21 from the 863. Nothing
+            outside Connecticut is affected and no cell anywhere changes the value it already
+            carried.
         housing_units:
           type: integer
           nullable: true
@@ -2382,7 +2422,9 @@ components:
             /v1/places/coverage says whether a country answers at all.
 
             **IT IS NOT A SUBSTITUTE FOR `population` AND NOT A SUBSTITUTE FOR `buildings`.**
-            Measured on 19 December 2026 across the 83,531 United States tracts that carry both:
+            Measured on 19 December 2026 across the 83,531 United States tracts that carried both
+            on that date -- Connecticut's 884 were `null` then and carry both from 24 December, so
+            the figure today is all 84,415:
             **73 hold people and zero housing units** -- group quarters, which is what prisons,
             dormitories and barracks are -- and **22 hold housing units and zero people**, which is
             vacant or seasonal stock. So each substitution returns a zero where the other measure
