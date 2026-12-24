@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.54.0
+  version: 0.54.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2025,7 +2025,34 @@ components:
             The level a word sits at still differs by country: South Africa's ADM3 is a
             `municipality`, India's is a `subdistrict` (a taluk, tehsil or mandal), and
             the two are nothing alike as things. **Branch on `adm`, not on `kind`** — adm is the comparable level, kind is local vocabulary and the
-            list grows as countries are added. **It grew in 0.40.0**: `state` at ADM1,
+            list grows as countries are added.
+
+            **BUT THAT RULE DOES NOT EXTEND TO THE FLOOR, AND THIS SENTENCE USED TO IMPLY IT DID.**
+
+            > Branching on `adm === 'SP'` breaks on Zimbabwe exactly as branching on
+            > `kind === 'subplace'` broke on the United States.
+
+            That sentence is a host's, written on 24 December 2026 after we told them `SP` is an
+            `adm` code and not a `kind` value, and it is quoted here because they put it better than
+            we had. **The host is not named**, here or anywhere else this file is published: a
+            published document names no host or operator, which `publish-contract.sh` enforces and
+            which refused the first version of this paragraph. The credit is real and the name is
+            theirs to give, not ours. One test asks for a word that varies by country; the other asks for
+            a level that varies by country. **Zimbabwe's floor is a `ward` at ADM4 and its pack has
+            no `SP` at all**, so a pack can answer nothing to either test.
+
+            **The obvious lesson from the paragraph above was the dangerous one.** A host reading
+            "branch on `adm`, not on `kind`" and moving a FLOOR read from `kind === 'subplace'` to
+            `adm === 'SP'` walks out of a defect we have fixed and into one we had not written down.
+            One host did read it that way, found the second test in their own code, and told us.
+
+            **Read the floor as a role, never as a word and never as a level.** Three ways, all of
+            them durable: ask `kind=cell` and get whichever tier it is; read `cell_kind` on
+            /v1/places/generation to know which word that will be; or take the smallest area from
+            /v1/places/point, which the server has already identified. `/v1/places/layers` names a
+            pack's floor directly. A fall-through to the flat shape of a `/point` response is
+            floor-proof for the same reason, which is how the host above survived the United States
+            pack without doing anything for it. **It grew in 0.40.0**: `state` at ADM1,
             `county` at ADM2 and `tract` at `SP`, for a United States pack. The enum above
             is the whole vocabulary, not one country's; a word a pack does not use simply
             never appears in its rows.
