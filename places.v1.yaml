@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.50.1
+  version: 0.51.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1966,6 +1966,14 @@ components:
             `county` at ADM2 and `tract` at `SP`, for a United States pack. The enum above
             is the whole vocabulary, not one country's; a word a pack does not use simply
             never appears in its rows.
+
+            **INDIA'S ADM1 SAID `province` UNTIL 0.51.0, AND INDIA HAS STATES.** The word
+            was wrong against the rule stated at the top of this description for as long as
+            the pack existed, and `state` -- the right word -- was added to the enum above
+            in 0.40.0 for a different country while India kept the wrong one. A host that
+            branched on `kind` at ADM1 for India got a word no Indian source uses; a host
+            that branched on `adm`, as this description says to, was unaffected. Reported by
+            a host reading the published examples, not caught by anything here.
 
             **And `adm` being comparable does not make the tiers equivalent.** `SP` is the
             finest official cell a country publishes, not "a subdivision of a settlement".

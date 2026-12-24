@@ -130,7 +130,7 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 
 | Code | `kind` (ZA) | `kind` (IN) | `kind` (US) | Source | Role |
 |---|---|---|---|---|---|
-| ADM1 | `province` | `province` | `state` | geoBoundaries / MDB · SOI ABDB · Census TIGER | Admin |
+| ADM1 | `province` | `state` | `state` | geoBoundaries / MDB · SOI ABDB · Census TIGER | Admin — **India said `province` until 24 December 2026**, which is not a word any Indian source uses for a State; corrected after a host reported it |
 | ADM2 | `district` | `district` | `county` | geoBoundaries / MDB · SOI ABDB · Census TIGER | Admin — **and the parent of the United States harvest cell**, which no other pack does at this level |
 | ADM3 | `municipality` | `subdistrict` | — | geoBoundaries / MDB · SOI ABDB | Admin — **the same level, a different thing** |
 | ADM4 | `ward` | — | — | geoBoundaries / MDB · OCHA COD | Admin — **and Zimbabwe's harvest cell**, because the ward is its finest official tier and nothing below it is published by any provider. Which deployments hold that pack is a question for `/v1/places/generations` and not for this table |
@@ -1158,7 +1158,7 @@ A measure comes back on each requested basis that can produce it. `named_road_km
 
 | | `population` | `housing_units` | `buildings` |
 | --- | --- | --- | --- |
-| **United States** | yes, a census count (21 cells apportioned) | yes, a census count (21 cells apportioned) | **no source at all** |
+| **United States** | yes, a 2020 census count, **noise-infused by design** (21 cells apportioned) | yes, a 2020 census count (21 cells apportioned) | **no source at all** |
 | **South Africa** | **no, ward level only** | **no** | yes, measured |
 
 **These three are complements, not a ladder, and that is the trap.** "No `buildings`? estimate from `population`" and "no `population`? estimate from `buildings`" are each **exactly inverted in one of the two countries**. The United States has no footprint source because the layer behind `buildings` does not cover the country. South Africa cannot have a per-cell population because Census 2022 is published above the harvest cell. **Neither absence is a pending ingest.**
@@ -1170,6 +1170,16 @@ A measure comes back on each requested basis that can produce it. `named_road_km
 **Connecticut's 884 cells answered `null` until 24 December 2026, and they now carry a count built a different way.** Its eight counties were replaced by nine councils of governments after 2020, so the 2026 boundaries this pack carries have no 2020 census *tract* row to join to. The counts are built from 2020 census **blocks** instead, which are published on boundaries small enough to nest inside both, and `population_method` says which of two ways each cell was arrived at: `census_dhc_2020_block_sum` where the cell is the union of whole blocks (863 of the 884, a sum of published counts, measured), and `census_dhc_2020_block_apportioned` where the Bureau cut a block across the cell's boundary (21 of the 884, 101,656 people, divided by land area). **Those 21 are the only apportioned figures this API serves** — the state total is exact, 3,605,944 people and 1,530,197 dwellings against the Bureau's own published figure, but the split between two cells sharing a cut block is not, by about 240 people statewide. With that, **every one of the pack's 84,415 cells carries a population.**
 
 An ACS estimate covers all 884 exactly and is still not served, because it is a survey estimate for a different period and would arrive under the same field name as a census count. `null` was never a guess and is not recorded as one.
+
+**EVERY UNITED STATES FIGURE HERE BELOW STATE LEVEL HAS NOISE IN IT BY DESIGN, AND "a census count" ABOVE DOES NOT MEAN "the number of people counted".** The 2020 Census is published through the Census Bureau's TopDown Algorithm, which adds calibrated noise under differential privacy. Three statistics bypass it: the total population of each state, the total number of **housing units** in each census block, and the number and type of occupied group quarters in each block. Everything else, in the Bureau's words, has "had noise introduced" -- **including population counts for every geography below the state level**, which is every cell this API serves. This is not an ingest defect, a rounding artefact, or something a later vintage fixes; it is the published data.
+
+**What that is worth in persons, measured by the Bureau.** Mean absolute error in total population at production settings: **1.94 at tract level**, 1.75 at county, 0.00 at state. For scale, the Bureau's own simulations of the census's ordinary operational and coverage error put county-level error at **117 and 964 persons** against the algorithm's 1.75. **At the level this API serves, the deliberate noise is far smaller than the error a census has always carried and never quantified.** Do not treat these figures as exact, and do not treat them as unusable -- the disclosure noise is the smaller of the two problems in a tract-level population figure.
+
+**`housing_units` and `population` are not protected the same way, and we believe the difference favours `housing_units`.** Block-level **total** housing units are invariant -- published exactly as enumerated -- and the Bureau enforces counts to be consistent across geographies, so a tract total is the sum of exact block values. **That conclusion is ours, not a statement the Bureau publishes**: we derive it from two facts it does state, and we flag it rather than assert it. `population` carries no such argument at any level below state. If your use needs a figure you can treat as exact, `housing_units` has a case and `population` does not.
+
+**Two consequences for what you build on these.** A ratio of the two -- persons per dwelling -- is reliable in well-populated cells and is not in sparse ones; the Bureau says so itself about this exact division. And the 73 cells holding people with zero housing units, and the 22 holding housing units with zero people, are **not necessarily errors in the source**: nationally, 4.80% of census blocks are published with a population and no occupied dwellings, as a direct consequence of counts being forced non-negative. At tract level that falls to 0.11%, which is the order of what this pack shows.
+
+**Sources, so you need not take ours:** the 2020 Census disclosure-avoidance handbook; Abowd et al., *The 2020 Census Disclosure Avoidance System TopDown Algorithm*, Harvard Data Science Review, June 2022; and the 2020 Census Demographic and Housing Characteristics File technical documentation, April 2023. The first two describe the redistricting file and say so -- the third is the one that governs the data served here, and it states the same three invariants.
 
 Where a pack does **not** hold the measure, the reason depends on the country:
 
