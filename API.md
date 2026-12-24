@@ -140,9 +140,9 @@ of the interesting ones do.
 | IN | State | District | Sub District | — | Village |
 | SG | Region | — | — | Planning Area | Subzone |
 | US | State | **County** (2,999) / **Parish** (64) / **city** (40) / **Borough** (13) / **Census Area** (11) / **Planning Region** (9) / **City and Borough** (4) / **Municipality** (2) / **null** (2) | — | — | Census Tract |
-| ZW | *not surveyed* | *not surveyed* | *not surveyed* | — | — |
+| ZW | Province | District | Ward *(ADM3, its floor)* | — | — |
 
-**Zimbabwe serves null at every tier, and that is a gap rather than an answer.** Its pack is not deployed anywhere and ZIMSTAT's own vocabulary has not been read against a citation, so no word is asserted for it. A `null` from a surveyed pack means the custodian gives no word; this one means nobody has looked yet, and the two are not distinguishable on the wire. That is the gap the next-country survey's new vocabulary step closes going forward.
+**Zimbabwe was surveyed on 24 December 2026, before its pack loads anywhere**, and its words come from the custodian: the OCHA dataset sourced from ZIMSTAT says "Admin 1: 10 Province, Admin 2: 91 District, Admin 3: 1961 Ward", counts that check against its own workbook exactly, and ZIMSTAT's 2022 census report heads its sections "Bulawayo Province" and "Harare Province" and its tables "Ward". Its ward is ADM3 and is the pack's floor, so `MP` and `SP` are empty for it rather than null. **One thing Zimbabwe does not tell you through this field:** section 267(1) of its Constitution names two of the ten provinces "Bulawayo Metropolitan Province" and "Harare Metropolitan Province", and ZIMSTAT writes neither -- its boundary rows are "Bulawayo" and "Harare" with an empty type column, and "metropolitan" appears nowhere in its census report. This field carries the custodian's wording, so it reads `Province` for all ten. If you need the constitutional category, this is not where to read it.
 
 **The two bolded cells are why the field exists.** No enum can hold them: an enum carries one word
 per tier per pack, and these two custodians use several words at one tier. 145 of the 3,144 United
