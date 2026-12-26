@@ -1,6 +1,6 @@
 # Pack provenance
 
-**Generated for contract `0.54.3`.** One row per credit the API can attach to a response. It is generated from the same objects the deployment serves credits from, so it cannot disagree with the wire: if a credit moves, this file moves with it or the build fails.
+**Generated for contract `0.55.0`.** One row per credit the API can attach to a response. It is generated from the same objects the deployment serves credits from, so it cannot disagree with the wire: if a credit moves, this file moves with it or the build fails.
 
 **A host matches a credit on `source` or on `text`.** Both are pinned: neither moves without a changelog entry and a note to the hosts who match on them. `license` and `url` are recorded for your own compliance reading and are not matched on.
 

@@ -8,7 +8,7 @@ A **host** is a platform that builds Places into its own product. Its members us
 - **Base:** `https://places.fascia.network` (production), `http://localhost:8080` (local compose)
 - **Version prefix:** `/v1/places`
 - **Pack generation (ZA):** `stats-sa-2022` — the default. `mdb-zaf-2020` is still loaded and is the only route from a 2020 ward id to its 2026 successor; ask for either by name with `?generation=`, and read `/v1/places/generations` rather than this line.
-- **Every response** carries the header `x-places-generation: <generation>`; polygon rows and FeatureCollections also carry `generation` in the body.
+- **Every response** carries the header `x-places-generation: <generation>`; polygon rows and FeatureCollections also carry `generation` in the body. **The header names the pack that answered, and on three paths it named the wrong one until 0.55.0.** `/v1/places/search`, `/v1/places/areas/search` and `/v1/places/harvest` without `summary=1` answer with a bare JSON array; the server read the served generation off the body, an array has no such property, and the fallback was this deployment's default country. Measured on production on 26 December 2026: a `country=US` area search answered `200` with `x-places-generation: stats-sa-2022` while every element of its own body said `census-tiger-2026`. **If you persisted an `area_id` against that header rather than against the `generation` field in the body, the pairing is wrong for every non-default country you searched.** The body's field was correct throughout and is the one to persist -- which is what the refusal paragraph further down has always said, for the case where we expected the fault.
 - **Machine contract:** [`places.v1.yaml`](places.v1.yaml) — where this prose and the contract disagree, the contract wins. Published at [fascia-places-contract](https://github.com/daniel-kruger-rsa/fascia-places-contract), tagged per version so a vendored copy can pin one
 
 ## Auth
@@ -138,10 +138,13 @@ ones do.
 **Corrected in `0.54.3`. This heading read "the custodian's own word" and the line above read
 "`kind` is ours; this is theirs" with nothing after it.** Since 24 December 2026 a build step
 refuses to ship a word that does not appear inside a passage published by the custodian of that
-level. Of the 30 words below, **11 are served exactly as published, 17 are quoted from a published
+level. Of the 30 words below, **10 are served exactly as published, 18 are quoted from a published
 passage and then re-cased or re-numbered by us** — `Province` is title case and singular where
 section 103 of the Constitution is lower case and plural — and **2 are quoted from nothing at
-all**, marked in the table. For those two, everything held is a column heading or a layer name
+all**, marked in the table. **The first two figures read 11 and 17 in `0.54.3`**: `Subzone` moved
+between the groups in `0.54.4` when a sentence of URA's prose replaced the dataset title it had
+been resting on, and because that sentence is lower case and plural the better evidence made the
+exact-match count go down. Read neither figure as a score. For those two, everything held is a column heading or a layer name
 (`MP_NAME`, `SP_NAME`, `MainPlace2022`, `SubPlace2022`), which is data rather than prose. A letter
 to Statistics South Africa is outstanding.
 

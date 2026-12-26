@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.54.3
+  version: 0.55.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -115,6 +115,24 @@ info:
     Every response carries the header x-places-generation, except the two that assert no
     generation because none applies: a 404 for a country with no pack, and a 404 for a path that
     does not exist. Persist area_id with generation, and the country with it.
+
+    THE HEADER NAMES THE PACK THAT ANSWERED, AND IN 0.55.0 IT STARTED DOING SO ON THREE PATHS
+    WHERE IT DID NOT. This document has always said a refusal is never stamped with another
+    country's generation. It said nothing about a 200, because nobody thought a 200 could be --
+    and three of them were. /v1/places/search, /v1/places/areas/search and /v1/places/harvest
+    without summary=1 answer with a bare JSON array. The server read the served generation off
+    the body, an array has no such property, and the fallback is this deployment's DEFAULT
+    country. So a United States area search answered 200 with x-places-generation:
+    stats-sa-2022 while every element of its own body carried generation: census-tiger-2026,
+    and a Singapore one did the same. Measured on production on 26 December 2026.
+
+    IF YOU COMPARE THAT HEADER, READ THIS. Before 0.55.0 the value was a valid generation of
+    this deployment -- just not the one that answered -- so a check asserting it is one of the
+    generations served PASSED, and a check pinning it to the recorded value passed too. Neither
+    could see it. The check that sees it compares the header against the country in the body,
+    and on these three paths nothing did. The value you receive on them CHANGES in 0.55.0 for
+    every country that is not the default. It was wrong and is now right, which is still a
+    change: a client that recorded the old value as expected will see a difference.
 
     Switch on error.code, never on the status alone. Two 404s mean different things:
     no_pack_for_country is a settled answer about a country, while not_found is a path this
@@ -2740,13 +2758,14 @@ components:
 
         **HOW FAR EACH WORD IS ACTUALLY SOURCED, MEASURED RATHER THAN ASSERTED. Corrected
         in 0.54.3: until then this description opened by claiming the custodian's own word
-        of every value, without qualification.** Since 24 December 2026 a build step
+        of every value, without qualification. The figures below were re-measured in
+        0.54.4, when one of them moved.** Since 24 December 2026 a build step
         refuses to ship a word that does not appear inside a passage published by the
         custodian of that level, recorded with the passage, who stated it, where it was
         read and on what date. Of the 30 words served across the five packs:
 
-        - **11 are served exactly as the custodian published them.**
-        - **17 are quoted from a published passage and then re-cased or re-numbered
+        - **10 are served exactly as the custodian published them.**
+        - **18 are quoted from a published passage and then re-cased or re-numbered
           here.** South Africa's `Province` is title case and singular where section 103
           of the Constitution is lower case and plural; `District Municipality` is title
           case where Act 117 of 1998 is lower case. The word is the custodian's; that
@@ -2760,9 +2779,17 @@ components:
 
         **So do not place this field beside a credit naming the custodian and let the
         arrangement do the attributing.** For those two South African words there is
-        nothing behind it yet, and for the seventeen the word is theirs while its
+        nothing behind it yet, and for the eighteen the word is theirs while its
         capitalisation is this API's. A host that renders the word under a line crediting
         the custodian is making a claim this field cannot yet support everywhere.
+
+        **WHAT MOVED IN 0.54.4, AND IT MOVED THE RIGHT WAY FOR THE WRONG REASON TO BE
+        COMFORTABLE.** Singapore's `Subzone` was filed as served exactly as published, on
+        the strength of a dataset title. It is now filed against a sentence of URA's prose,
+        which is better evidence -- and because that sentence is lower case and plural, the
+        word moved out of the first group and into the second. So the first figure went
+        DOWN by one on a finding that improved the record. A count of exact matches is not
+        a score, and anyone reading it as one will read an improvement as a regression.
 
         **This is the same fault `kind` carried until 0.52.0, one field along.** That
         description opened "The word the source itself uses" -- a claim about every pack,
@@ -2785,7 +2812,7 @@ components:
 
         **Capitalised as the custodian capitalises it WHERE THAT WAS RECORDED**, which is
         why `city` is lower-case for Virginia's independent cities and `City and Borough`
-        is not. Where it departs, the departure is one of the seventeen above and is
+        is not. Where it departs, the departure is one of the eighteen above and is
         recorded against the passage it departs from. This line read "Capitalised as the
         custodian capitalises it" unqualified until 0.54.3, which was true of the two
         examples it gives and false of more than half the field.
