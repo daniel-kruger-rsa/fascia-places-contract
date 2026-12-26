@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.55.1
+  version: 0.55.2
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -75,7 +75,7 @@ info:
 
     SP means THE FINEST OFFICIAL CELL OF A PACK WHOSE FLOOR IS SP, not "a subdivision of a
     settlement" and NOT "the floor of every pack". **Also corrected in 0.54.0, and this one was a
-    plain error rather than a misreading**: ZW'S FLOOR IS ADM3 -- ZIMBABWE'S FLOOR IS ADM3, a ward, not SP. The sentence
+    plain error rather than a misreading**: ZIMBABWE'S FLOOR IS ADM3, a ward, not SP. The sentence
     said SP was the floor of the official stack without qualification and that has been false for
     one pack of five since Zimbabwe was surveyed.
 
@@ -2118,7 +2118,12 @@ components:
             a host reading the published examples, not caught by anything here.
 
             **And `adm` being comparable does not make the tiers equivalent.** `SP` is the
-            finest official cell a country publishes, not "a subdivision of a settlement".
+            finest official cell OF A PACK WHOSE FLOOR IS SP, not "a subdivision of a
+            settlement" and NOT "the floor of every pack" -- Zimbabwe's floor is its ADM3
+            ward. **This sentence carried the uncorrected form until 0.55.2 while the
+            top-level description carried the correction from 0.54.0, so the two
+            contradicted each other in six published tags.** Reported by a host who vendors
+            this file and greps it.
             South Africa fills two levels below ADM3 — `mainplace`, then `subplace` inside
             it — and India fills one, the revenue village, which is therefore `SP`. An
             Indian `village` hangs directly off ADM3, where a South African *main* place
