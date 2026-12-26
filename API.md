@@ -128,15 +128,30 @@ Polygons (harvest cells and admin stack) and named points (labels/search only).
 
 **It grew in `0.40.0`, by three words**, for a United States pack: `state` at ADM1, `county` at ADM2 and `tract` at `SP`. **Those three words describe served cells from `0.44.0`** — the pack loaded on 18 December 2026 and `country=US` answers. Until then this paragraph said no United States data was served by anything, which was true when written and stayed in the document for the few hours between the load and the correction. The three words also mean **`/v1/places/layers` now returns thirteen entries per country rather than ten**, the three new ones with `held: false` everywhere. Read `held`; do not count entries.
 
-### `kind_local` — the custodian's own word
+### `kind_local` — the custodian's word, and how far each one is sourced
 
 **New in `0.52.0`, nullable, beside `kind` on every cell and on the `/v1/places/layers` catalogue.**
-`kind` is ours; this is theirs. Two cells with the same `kind` can differ here, and in two packs most
-of the interesting ones do.
+`kind` is ours; this is theirs — **to the extent we can show it, which is measured and is not
+uniform.** Two cells with the same `kind` can differ here, and in two packs most of the interesting
+ones do.
+
+**Corrected in `0.54.3`. This heading read "the custodian's own word" and the line above read
+"`kind` is ours; this is theirs" with nothing after it.** Since 24 December 2026 a build step
+refuses to ship a word that does not appear inside a passage published by the custodian of that
+level. Of the 30 words below, **11 are served exactly as published, 17 are quoted from a published
+passage and then re-cased or re-numbered by us** — `Province` is title case and singular where
+section 103 of the Constitution is lower case and plural — and **2 are quoted from nothing at
+all**, marked in the table. For those two, everything held is a column heading or a layer name
+(`MP_NAME`, `SP_NAME`, `MainPlace2022`, `SubPlace2022`), which is data rather than prose. A letter
+to Statistics South Africa is outstanding.
+
+**If you print this beside a credit naming the custodian, the arrangement attributes the word to
+them.** Do not do that for the two marked words, and remember for the other seventeen that the word
+is theirs while its capitalisation is ours.
 
 | Pack | ADM1 | ADM2 | ADM3 | MP | SP |
 |---|---|---|---|---|---|
-| ZA | Province | **Metropolitan Municipality** (8) / **District Municipality** (44) | Local Municipality | Main Place | Sub Place |
+| ZA | Province | **Metropolitan Municipality** (8) / **District Municipality** (44) | Local Municipality | Main Place *(sourced by nothing)* | Sub Place *(sourced by nothing)* |
 | IN | State | District | Sub District | — | Village |
 | SG | Region | — | — | Planning Area | Subzone |
 | US | State | **County** (2,999) / **Parish** (64) / **city** (40) / **Borough** (13) / **Census Area** (11) / **Planning Region** (9) / **City and Borough** (4) / **Municipality** (2) / **null** (2) | — | — | Census Tract |
@@ -161,7 +176,7 @@ eight metros. `kind_local` is the answer to those and is the only answer to them
 is still not redundant there.** From `0.53.0` Singapore's `kind` reads `region`, `planning_area` and
 `subzone`, and from `0.54.0` India's SP reads `village`; this field reads `Region`, `Planning Area`,
 `Subzone` and `Village`. One is a snake_case vocabulary member you branch on, the other is the
-custodian's wording you print. **India's ADM3 is where that distinction is visible**: `kind` says
+word you print -- the custodian's, to the extent recorded above. **India's ADM3 is where that distinction is visible**: `kind` says
 `subdistrict` and this field says `Sub District`, two words with a capital on each, which no enum
 member will ever be. Read this one when you are showing a person a word.
 

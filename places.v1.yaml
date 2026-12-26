@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.54.2
+  version: 0.54.3
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -237,12 +237,14 @@ paths:
                     nullable: true
                     example: Census Tract
                     description: |
-                      **New in 0.52.0.** The custodian's own word for the tier `cell_kind`
-                      names, for labelling the harvest tier to a person. `Sub Place` for South
-                      Africa, `Census Tract` for the United States, `Village` for India,
+                      **New in 0.52.0.** The word the custodian of the tier `cell_kind` names
+                      uses for it, for labelling the harvest tier to a person. `Sub Place` for
+                      South Africa, `Census Tract` for the United States, `Village` for India,
                       `Subzone` for Singapore. Null where `cell_kind` is null, and null for an
                       unsurveyed pack. See `kind_local`, which is the same field one level down,
-                      for what the word is and is not.
+                      for what the word is and is not -- **including, from 0.54.3, how far each
+                      word is sourced, which is not uniform. `Sub Place`, the first example
+                      above, is one of the two this project cannot source at all.**
                   cell_kind:
                     type: string
                     nullable: true
@@ -2011,8 +2013,10 @@ components:
             custodian uses, and in several packs it is not even close: the United States
             Census Bureau uses nine legal terms where this says `county`, and South
             African law puts eight of the 52 cells this calls `district` in a different
-            category of municipality. **The custodian's own word is `kind_local`, beside
-            this field, and that is the one to show a person.**
+            category of municipality. **The custodian's word is `kind_local`, beside this
+            field, and that is the one to show a person -- read its own description first
+            for how far each of its words is sourced, because that is not uniform and two
+            of them are not sourced at all.**
 
             This description opened "The word the source itself uses" from the first pack
             until 0.52.0. That was a claim about every pack, made when there was one, and
@@ -2728,10 +2732,44 @@ components:
       nullable: true
       example: Parish
       description: |
-        **New in 0.52.0. The custodian's own word for this cell, as that custodian writes
-        it, for showing to a person.** `kind` is this API's vocabulary and is comparable
-        across packs; this is not comparable and is not meant to be. Two cells with the
-        same `kind` can differ here -- that is the point of the field.
+        **New in 0.52.0. The word the custodian of this cell's level uses for it, for
+        showing to a person -- held to a standard this project can show, and graded
+        below.** `kind` is this API's vocabulary and is comparable across packs; this is
+        not comparable and is not meant to be. Two cells with the same `kind` can differ
+        here -- that is the point of the field.
+
+        **HOW FAR EACH WORD IS ACTUALLY SOURCED, MEASURED RATHER THAN ASSERTED. Corrected
+        in 0.54.3: until then this description opened by claiming the custodian's own word
+        of every value, without qualification.** Since 24 December 2026 a build step
+        refuses to ship a word that does not appear inside a passage published by the
+        custodian of that level, recorded with the passage, who stated it, where it was
+        read and on what date. Of the 30 words served across the five packs:
+
+        - **11 are served exactly as the custodian published them.**
+        - **17 are quoted from a published passage and then re-cased or re-numbered
+          here.** South Africa's `Province` is title case and singular where section 103
+          of the Constitution is lower case and plural; `District Municipality` is title
+          case where Act 117 of 1998 is lower case. The word is the custodian's; that
+          shape of it is this API's.
+        - **2 are quoted from nothing at all.** `Main Place` and `Sub Place`, South
+          Africa's two place levels, and the lower of them is the level that pack serves
+          as its floor. Everything held for those two is a column heading or a layer
+          name -- `MP_NAME`, `SP_NAME`, `MainPlace2022`, `SubPlace2022` -- which is data
+          rather than prose and does not contain either word as served. A letter to
+          Statistics South Africa asking what those two levels are called is outstanding.
+
+        **So do not place this field beside a credit naming the custodian and let the
+        arrangement do the attributing.** For those two South African words there is
+        nothing behind it yet, and for the seventeen the word is theirs while its
+        capitalisation is this API's. A host that renders the word under a line crediting
+        the custodian is making a claim this field cannot yet support everywhere.
+
+        **This is the same fault `kind` carried until 0.52.0, one field along.** That
+        description opened "The word the source itself uses" -- a claim about every pack,
+        made when there was one, never audited against a second, and found false by a
+        host. This field was built to end that and then made the identical claim about
+        thirty words on the strength of having checked them into a table. The measurement
+        above is what the claim was missing both times.
 
         `Parish` in Louisiana, `Borough` and `Census Area` in Alaska, `Planning Region`
         in Connecticut and `County` in the other 2,999 United States cells, every one of
@@ -2745,8 +2783,12 @@ components:
         this API's word as the custodian's, which is the defect this field exists to end.
         A host rendering a label should fall back to its own wording, not to `kind`.
 
-        **Capitalised as the custodian capitalises it**, which is why `city` is lower-case
-        for Virginia's independent cities and `City and Borough` is not.
+        **Capitalised as the custodian capitalises it WHERE THAT WAS RECORDED**, which is
+        why `city` is lower-case for Virginia's independent cities and `City and Borough`
+        is not. Where it departs, the departure is one of the seventeen above and is
+        recorded against the passage it departs from. This line read "Capitalised as the
+        custodian capitalises it" unqualified until 0.54.3, which was true of the two
+        examples it gives and false of more than half the field.
 
         **On `/v1/places/layers` it describes a layer, not a cell**, and null there carries
         three meanings that `held` and the row's own `kind` separate:
