@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.55.2
+  version: 0.56.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -112,14 +112,25 @@ info:
     **Corrected in 0.44.2**: this read "WILL HANG ... once the United States pack lands" from
     0.40.0, and the pack landed in 0.44.0.
 
-    Every response carries the header x-places-generation, except the two that assert no
-    generation because none applies: a 404 for a country with no pack, and a 404 for a path that
-    does not exist. Persist area_id with generation, and the country with it.
+    Every response carries the header x-places-generation, except those that resolve no
+    generation to name: a 404 for a country with no pack, a 404 for a path that does not exist,
+    a refusal whose country is not two letters, and any response for a country that has
+    generations loaded and no default configured. From 0.56.0 both this header and x-places-contract are
+    DECLARED, on every response that serves them, rather than named in prose and declared
+    nowhere. Persist area_id with generation, and the country with it.
 
     THE HEADER NAMES THE PACK THAT ANSWERED, AND IN 0.55.0 IT STARTED DOING SO ON THREE PATHS
-    WHERE IT DID NOT. This document has always said a refusal is never stamped with another
-    country's generation. It said nothing about a 200, because nobody thought a 200 could be --
-    and three of them were. /v1/places/search, /v1/places/areas/search and /v1/places/harvest
+    WHERE IT DID NOT -- AND IN 0.56.0 ON EVERY REFUSAL, WHERE IT ALSO DID NOT. This document
+    said a refusal is never stamped with another country's generation. That sentence was false
+    when it was written and stayed false through 0.55.0, which is the correction 0.56.0 carries:
+    a refusal has no generation in its body either, so every refusal fell through the same
+    fallback the three paths fell through, to the DEPLOYMENT'S DEFAULT COUNTRY'S generation.
+    Measured on the dev stack on 26 December 2026: a 403 refusing India's geometry, a 400 for a
+    missing bbox on India and a 401 on an Indian path all answered stats-sa-2022, while a 200 on
+    the same country answered in-abdb-2025. 0.55.0 fixed the paths that had been measured and
+    left the fallback they shared in place. 0.56.0 removes the fallback: a response now names
+    the generation it resolved or names none. It said nothing about a 200, because nobody
+    thought a 200 could be -- and three of them were. /v1/places/search, /v1/places/areas/search and /v1/places/harvest
     without summary=1 answer with a bare JSON array. The server read the served generation off
     the body, an array has no such property, and the fallback is this deployment's DEFAULT
     country. So a United States area search answered 200 with x-places-generation:
@@ -164,6 +175,11 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -216,6 +232,11 @@ paths:
       responses:
         "200":
           description: Generation id hosts must pin, with the country it belongs to
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -618,6 +639,11 @@ paths:
       responses:
         "200":
           description: The structure, or {} when the id is unknown
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -663,6 +689,11 @@ paths:
       responses:
         "200":
           description: Measures and guidance
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -805,10 +836,23 @@ paths:
       responses:
         "200":
           description: Default generation and everything loaded
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
+                # EVERY FIELD HERE IS REQUIRED, AND NONE OF THEM SAID SO UNTIL 0.56.0. The server
+                # has always written all four keys of this object, all four of every `countries`
+                # entry and all four of every generation row, unconditionally -- and this schema
+                # promised not one of them. A host reading it could not tell a field that is
+                # always there from a field that happens to be there in the example. Measured
+                # before declaring: 8 `countries` entries across production and the dev stack
+                # carried all four keys, and 11 generation rows carried all four of theirs.
                 type: object
+                required: [default_country, default, countries, generations]
                 properties:
                   default_country: { type: string, example: ZA }
                   default: { type: string, example: stats-sa-2022, description: "The default country's generation; the single-country shape, kept for hosts written against it. Read it, never assume it: this example said `mdb-zaf-2020` through 0.33.0 while the served default was `stats-sa-2022`." }
@@ -817,24 +861,47 @@ paths:
                     description: Every country this deployment serves, each with its own default and generations.
                     items:
                       type: object
+                      required: [country, default, loaded, generations]
                       properties:
                         country: { type: string, example: ZA }
-                        default: { type: string }
-                        loaded: { type: boolean, description: "False when a country is configured but not yet ingested." }
+                        default:
+                          type: string
+                          nullable: true
+                          example: stats-sa-2022
+                          description: |
+                            This country's default generation -- the one a read without
+                            `?generation=` resolves to. **Null when the country has packs
+                            loaded but no default configured**, and then every read that does
+                            not name a generation is refused `400 unknown generation for
+                            country <CC>`, while a read naming one of its loaded generations
+                            answers `200`. Measured on a dev stack on 26 December 2026, where
+                            Zimbabwe served `loaded: true`, `default: null` and one loaded
+                            generation that answered only when named -- the pair read on the
+                            26th and the refusal measured on both days. **Branch on this,
+                            not on `loaded`**, to decide whether you must pass `?generation=`.
+                        loaded:
+                          type: boolean
+                          description: |
+                            Whether this country has at least one generation ingested. False
+                            when a country is configured but not yet ingested. **True does not
+                            mean readable without `?generation=`** -- see `default`, which is
+                            null in exactly the case where it is not. This said only "False
+                            when a country is configured but not yet ingested" through 0.55.2,
+                            which described one of its two values and left a host to assume the
+                            other meant the pack was ready to read.
                         generations:
                           type: array
-                          items: { type: object }
+                          description: >-
+                            This country's generations, in the same shape as the top-level
+                            `generations`. Declared as a bare `type: object` -- promising
+                            nothing at all -- through 0.55.2, while the identical rows at the
+                            top level declared four properties. One shape described twice, once
+                            fully and once not; now described once, here and there.
+                          items: { $ref: "#/components/schemas/GenerationRow" }
                   generations:
                     type: array
-                    items:
-                      type: object
-                      properties:
-                        generation: { type: string }
-                        loaded_at: { type: string, format: date-time }
-                        layers:
-                          type: array
-                          items: { type: string }
-                        default: { type: boolean }
+                    description: The default country's generations, kept for hosts written against the single-country shape.
+                    items: { $ref: "#/components/schemas/GenerationRow" }
 
   /v1/places/layers:
     get:
@@ -906,6 +973,11 @@ paths:
       responses:
         "200":
           description: All thirteen levels, each with `held`, and with its vintage where the pack records one
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1096,6 +1168,11 @@ paths:
             response carries `no_cell` saying why, alongside the coordinates, `place`, `nearby`,
             `street` and the credits — read that rather than inferring a miss from a missing
             `area_id`.
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1131,6 +1208,11 @@ paths:
       responses:
         "200":
           description: Up to 20 name hits
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1179,6 +1261,11 @@ paths:
       responses:
         "200":
           description: Area hits
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1226,6 +1313,11 @@ paths:
       responses:
         "200":
           description: Street hits with attribution
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1250,6 +1342,11 @@ paths:
       responses:
         "200":
           description: Neighbouring cells, each with its own measures
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1290,6 +1387,11 @@ paths:
       responses:
         "200":
           description: MultiLineString FeatureCollection with attribution; unknown id gives an empty collection
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1319,6 +1421,11 @@ paths:
             Point FeatureCollection (generation, kind geoname, adm GN, count), and from
             0.32.0 `attribution`. This response carried no `attribution` member at all until
             then — not an empty one — while the GeoNames layer it serves is CC BY 4.0.
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1402,6 +1509,11 @@ paths:
       responses:
         "200":
           description: One result per area_id asked for, in the order asked
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1564,7 +1676,17 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404":
-          description: No pack for this country, or no crosswalk computed for this generation pair
+          description: |
+            No pack for this country, or no crosswalk computed for this generation pair.
+            **The two halves differ in their headers, which is why they are named separately
+            here.** `crosswalk_not_loaded` carries `x-places-generation` and
+            `x-places-contract`; `no_pack_for_country` carries neither, because no generation
+            resolves for a country no pack covers. Both measured 27 December 2026.
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
@@ -1608,6 +1730,10 @@ paths:
             x-places-kind-held header only: a JSON array cannot hold a foreign member, and
             wrapping it would break every client reading it as a list.
           headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
             x-places-kind-held:
               $ref: "#/components/headers/KindHeld"
           content:
@@ -1659,6 +1785,10 @@ paths:
         "200":
           description: FeatureCollection with count, total and held
           headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
             x-places-kind-held:
               $ref: "#/components/headers/KindHeld"
           content:
@@ -1692,6 +1822,11 @@ paths:
       responses:
         "200":
           description: Area or empty object
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1720,6 +1855,11 @@ paths:
       responses:
         "200":
           description: FeatureCollection with 0 or 1 feature
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1729,6 +1869,11 @@ paths:
             `stats` named no basis or a word that is not one, or `stats=intersects` was asked
             for an area with more streets in it than that basis will clip. The message says
             which, and the figure it refused on.
+          headers:
+            x-places-generation:
+              $ref: "#/components/headers/Generation"
+            x-places-contract:
+              $ref: "#/components/headers/Contract"
           content:
             application/json:
               schema:
@@ -1749,6 +1894,57 @@ components:
         type: string
         enum: ["true", "false"]
       example: "false"
+
+    Generation:
+      description: |
+        **The generation this response was served from.** Declared here from 0.56.0; served on
+        every response since long before, and named in prose on five lines of this document
+        while being declared on none of them. A host read it, this document promised it
+        nowhere, and nothing on either side could tell that the promise was missing.
+
+        **On a refusal it names the DEFAULT GENERATION OF THE COUNTRY ASKED ABOUT**, which is
+        the pack the refusal is about: a 403 for a licence that forbids handing over geometry, a
+        400 for a missing bbox, a 400 for a generation that pack does not hold, a 401 for a key.
+        It does not assert that whatever was asked for exists -- the body refuses that in words.
+        **This was wrong until 0.56.0 and wrong in the one direction that misleads**: a refusal carries no generation in its body, so every
+        refusal fell through to the DEPLOYMENT'S DEFAULT COUNTRY'S generation, which for any
+        other country is another pack's name. Measured 26 December 2026: a 403 refusing India's
+        geometry answered `stats-sa-2022`, as did a 400 for a missing bbox and a 401, while a
+        200 on the same country answered `in-abdb-2025`. The same fault 0.55.0 fixed for three
+        bare-array paths, left standing on every refusal because that fix was written against
+        the paths that had been measured rather than against the fallback they shared.
+
+        **Absent, rather than guessed, when no generation resolves.** Three cases, and each is
+        a sentence worth reading: `country` was not two letters, so there is nothing to resolve
+        against; no pack covers the country, and `no_pack_for_country` is the body that says so;
+        or the country has generations loaded and **no default configured**, so this deployment
+        cannot say which of them a request without `?generation=` means -- read `default` on
+        `GET /v1/places/generations`, which is null in exactly that case. And the path does not
+        exist. **Both 404s carry neither this header nor `x-places-contract`.**
+
+        Compare it against the `country` in the body rather than against a list of generations
+        this deployment serves. A check asserting only that the value is one of the served
+        generations passed throughout the 0.55.0 fault and would pass throughout this one.
+      schema:
+        type: string
+        example: stats-sa-2022
+
+    Contract:
+      description: |
+        **The contract version this deployment implements**, the same value as the `contract`
+        field on `GET /v1/places/generation`. Declared here from 0.56.0; before that it
+        appeared exactly once in this document, in lower case, inside the description of
+        another field -- which is how a note of ours came to say it appears zero times, from a
+        case-sensitive search of a document that writes header names in lower case.
+
+        **Served on exactly the responses that carry `x-places-generation`, and absent from
+        exactly the same ones.** The two are written together, so a refusal with no resolvable
+        generation also carries no contract version. If you need the version on a path that may
+        refuse, read it from `GET /v1/places/generation` at boot, which is where the field
+        exists to be read.
+      schema:
+        type: string
+        example: 0.56.0
 
   securitySchemes:
     hostKey:
@@ -2006,6 +2202,32 @@ components:
       schema: { type: string, format: uuid }
 
   schemas:
+    GenerationRow:
+      type: object
+      description: |
+        One loaded generation. **The same shape in both arrays on GET /v1/places/generations**,
+        which is why it is a component: through 0.55.2 the top-level array declared these four
+        properties and the per-country array declared `type: object` and nothing else, so the
+        weaker of the two descriptions was the one a host writing per-country code would read.
+      required: [generation, loaded_at, layers, default]
+      properties:
+        generation: { type: string, example: stats-sa-2022 }
+        loaded_at:
+          type: string
+          format: date-time
+          description: >-
+            When the ingest recorded this generation. Never null -- the column is NOT NULL with
+            a default -- and required for that reason rather than by assumption.
+        layers:
+          type: array
+          description: >-
+            The pack's own source-layer names, sorted. These are the keys this pack records in
+            `pack_meta.sources`, not the geography levels on GET /v1/places/layers: the two
+            vocabularies do not overlap, and the words are not interchangeable.
+          items: { type: string }
+        default:
+          type: boolean
+          description: Whether this is its country's default generation.
     Area:
       type: object
       properties:
@@ -3038,16 +3260,31 @@ components:
   responses:
     BadRequest:
       description: Missing or invalid query
+      headers:
+        x-places-generation:
+          $ref: "#/components/headers/Generation"
+        x-places-contract:
+          $ref: "#/components/headers/Contract"
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
     Unauthorized:
       description: Missing or unknown host key
+      headers:
+        x-places-generation:
+          $ref: "#/components/headers/Generation"
+        x-places-contract:
+          $ref: "#/components/headers/Contract"
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
     Unavailable:
       description: Server / database error
+      headers:
+        x-places-generation:
+          $ref: "#/components/headers/Generation"
+        x-places-contract:
+          $ref: "#/components/headers/Contract"
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
@@ -3061,6 +3298,11 @@ components:
         /v1/places/areas/search still returns cells with their parents; only the polygons are
         withheld. Affects /v1/places/geojson, /area/{area_id}/geojson and
         /street/{street_id}/geojson.
+      headers:
+        x-places-generation:
+          $ref: "#/components/headers/Generation"
+        x-places-contract:
+          $ref: "#/components/headers/Contract"
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
@@ -3070,14 +3312,23 @@ components:
         and nothing claims it as a parent. error.code is within_unsupported and error.within
         names the target. Refused rather than answered with an empty list, which a host cannot
         tell from "no matches" — the distinction this pack's geometry-free cells exist inside.
+      headers:
+        x-places-generation:
+          $ref: "#/components/headers/Generation"
+        x-places-contract:
+          $ref: "#/components/headers/Contract"
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
     NotFound:
       description: |
         No such path. Returned with or without a host key, and carries error.code not_found,
-        which is what distinguishes it from no_pack_for_country. The header
-        x-places-generation is absent. Every path this deployment has is in this document.
+        which is what distinguishes it from no_pack_for_country. **Neither x-places-generation
+        nor x-places-contract is on it** -- this is one of the two responses that declare no
+        headers at all, and from 0.56.0 that absence is deliberate rather than incidental: the
+        two are written together, so a response that resolves no generation carries no contract
+        version either. Read the version from GET /v1/places/generation instead. Every path
+        this deployment has is in this document.
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
@@ -3085,7 +3336,9 @@ components:
       description: |
         No pack covers the country asked for. Refused by name rather than answered with an empty
         200, which a host cannot tell apart from a coordinate in the sea, and never stamped with
-        another country's generation. The header x-places-generation is absent.
+        another country's generation. **Neither x-places-generation nor x-places-contract is on
+        it**, for the reason the body gives: generation is null because none applies. This and
+        the not_found 404 are the only two responses in this document that declare no headers.
       content:
         application/json:
           schema: { $ref: "#/components/schemas/NoPackForCountry" }
