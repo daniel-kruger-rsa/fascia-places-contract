@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.56.0
+  version: 0.57.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -2605,6 +2605,74 @@ components:
             therefore not a safe deduplication key for a licence card — use the whole credit
             apart from `layers`, which is what this API does. One host deduplicated on the name
             and silently drew only the first of two statements.
+        repackaging_statement:
+          type: string
+          description: |
+            **THE NOTICE A REDISTRIBUTOR OF THIS LAYER MUST DISPLAY, IN THE WORDING ITS RIGHTS
+            HOLDER APPROVED. New in 0.57.0.** Present only on a credit whose holder's terms
+            require a redistribution notice AND whose approved wording we hold. Absent
+            everywhere else, which is most credits: absence here means no such notice is owed
+            for that layer, not that one is owed and missing.
+
+            **IT IS NOT `statement`, AND THE DIFFERENCE IS THE WHOLE REASON IT HAS ITS OWN
+            FIELD.** `statement` above is the acknowledgement in the rights holder's OWN words.
+            This is a notice the rights holder APPROVED but did not author: we drafted it, they
+            confirmed it satisfies their terms. Approved by them is not written by them. Do not
+            present this as a quotation from the rights holder, and do not merge it into
+            `statement` on a licence screen. Both may be present on one credit, and where they
+            are, both are owed.
+
+            **SHOW IT VERBATIM.** Do not trim it, reword it, summarise it, translate it or
+            reconstruct it from the duty described in `license`. The approval attaches to these
+            words. A notice that says the same thing in different words has not been approved by
+            anyone, and the rights holder's confirmation does not reach it.
+
+            **MATCH ON THE CREDIT, NOT ON `source`.** One rights holder can appear in a response
+            more than once for different products, and the notice can be owed for one and not
+            the other -- the U.S. Census Bureau is credited for boundaries and for counts, and
+            only the boundaries credit carries this. A screen keyed on the holder's name prints
+            the notice under a credit that does not owe it, which misstates what the notice
+            covers. Read this field on each credit and print it where you find it.
+
+            **WHY IT IS A FIELD AT ALL, which is a correction rather than a feature.** The first
+            such wording was approved on 18 December 2026 and, until 0.57.0, was served on
+            nothing: it was in no published contract, no published reference and no published
+            source record. `license` told a host the notice existed and to ask us for the words.
+            A host built their licence screen, could not find the wording, wrote their own notice
+            from the duty, and shipped it -- correctly reasoned and not the approved text. "Ask
+            us" published nothing; it only recorded, afterwards, who had not asked. The field
+            exists so that no host has to ask again.
+
+            **THE EXAMPLE BELOW IS THE WHOLE NOTICE, NOT A SAMPLE OF ONE**, and it is here so
+            that a host reading this document can see the wording without making a call. It was
+            briefly written as the first four sentences, which would have been the same defect
+            this field exists to fix: a host who pasted an abbreviated example would display an
+            unapproved notice believing it approved. A build step asserts that this example, the
+            string the server serves, and the letter the rights holder answered are the same text.
+
+            **TWO CHARACTERS OF IT ARE OUR CHOICE AND NOT THE BUREAU'S, AND YOU SHOULD KNOW WHICH.**
+            The letter the Geography Division answered writes the registered-trademark mark as
+            `(R)`; this field writes it as the mark itself, twice. Our record of what a recipient
+            received is written in ASCII and deliberately not transformed when it is sent, so
+            *"This statement is complete"* was said about a string containing `(R)`. The Bureau's
+            own publications use the mark, and the `statement` field on this same credit -- quoted
+            from their documentation rather than drafted by us -- carries `TIGER/Line` with the
+            mark, so printing `(R)` here would render one holder's mark two ways in one response.
+            The substitution is very probably immaterial. It is recorded rather than assumed
+            because very probably is not a standard this field can be published to, and a letter
+            asking the Bureau which form the approval covers is owed. **If you have already built
+            this notice from our letter rather than from this field, the two differ in exactly
+            those two places and nowhere else** -- measured by the host who found it, across all
+            644 characters.
+          example: >-
+            This service redistributes data derived from the U.S. Census Bureau's TIGER/Line®
+            Shapefiles. TIGER/Line® is a registered trademark of the U.S. Census Bureau.
+            Fascia Places is not a Census Bureau product, and the Census Bureau has not reviewed
+            or approved it. The boundary information is for statistical data collection and
+            tabulation purposes only; its depiction and designation for statistical purposes does
+            not constitute a determination of jurisdictional authority or rights of ownership or
+            entitlement, and it is not a legal land description. No warranty is made by the Census
+            Bureau as to the positional or attribute accuracy of the data.
 
     StreetHit:
       type: object

@@ -612,10 +612,39 @@ ask about a question already settled. **Nothing is outstanding with the Census B
 
 **What remains is yours rather than ours, and it is a duty rather than a question.** Section 1.1
 asks a repackager to display a conspicuously placed statement. The Bureau approved the wording we
-proposed; the credits say so and tell you to ask us for it. It is deliberately not in `statement`,
-because that field carries the rights holder's own words and this text includes a sentence of ours
-that the Bureau asked us to keep -- approved by them is not written by them, and that distinction
-is why the question was asked in the first place.
+proposed. It is deliberately not in `statement`, because that field carries the rights holder's own
+words and this text includes a sentence of ours that the Bureau asked us to keep -- approved by
+them is not written by them, and that distinction is why the question was asked in the first place.
+
+**From `0.57.0` the wording is on the credit, in `repackaging_statement`, and you no longer have
+to ask.** Read it from the credit for `polygons_tiger` in `/v1/places/generation` and display it
+verbatim. The whole notice is also written out as that field's `example` in `places.v1.yaml`, so
+you can read it before you integrate; a build step asserts that the example, the served string and
+the letter the Bureau answered are the same text. Three rules come with it, and the first is the
+one that catches people:
+
+- **Match on the credit, not on `source`.** The Census Bureau is credited twice in a US response
+  -- boundaries and counts -- and only the boundaries credit carries this notice. A screen keyed
+  on the holder's name prints it under the Decennial counts too, which misstates what it covers.
+- **Display it verbatim**, and do not reconstruct it from the duty described in `license`. The
+  approval attaches to these words, not to their gist.
+- **Do not attribute it to the Census Bureau.** The sentence *"Fascia Places is not a Census Bureau
+  product, and the Census Bureau has not reviewed or approved it"* is ours. We offered to drop it
+  and the Bureau asked us to keep it, for their own reason -- they do not want people coming to
+  them to ask about our product. It is in the approved notice because they asked for it, which is
+  not the same as their having written it.
+
+*Why this paragraph used to end "the credits say so and tell you to ask us for it", and why that
+was not good enough. Between `0.49.0` and `0.56.0` the approved wording appeared nowhere a host
+could fetch: measured on 27 December 2026 against the published tree, zero occurrences in
+`places.v1.yaml`, zero in this file, zero in the published source record, zero in the examples, and
+served on no response. Its only copy outside our own correspondence file was in one note to one
+host -- and that was the note that went missing for eight days at the host's end. They built their
+licence screen, searched their tree for the wording, could not find it, wrote their own notice from
+the duty instead, and shipped it. Their reasoning was sound and their text was not the approved
+text. Nobody asked us in those eight days because nothing they could fetch recorded that anything
+was outstanding. "Ask us" is not a way of publishing something; it is a way of finding out
+afterwards who did not ask.*
 
 *What this paragraph said between `0.40.0` and `0.48.1`, and why it is worth a note. It told you
 to read our internal provenance record and linked it in a repository hosts cannot open: a 404 to
