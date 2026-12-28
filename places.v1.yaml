@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.57.0
+  version: 0.57.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -769,10 +769,26 @@ paths:
                       measured and found none reports `km2: 0`. Those are different facts and only
                       one of them is reassuring.
 
-                      Singapore is the case: its cells are Master Plan 2019 subzones, Master Plan
-                      2025 publishes no subzone layer to move to, and 12.13 km² of the land MP2025
-                      delineates falls inside none of our 332 subzones. A coordinate there answers
+                      Singapore is the case: its cells are Master Plan 2019 subzones, and
+                      12.13 km² of the land MP2025 delineates falls inside none of our 332
+                      subzones. A coordinate there answers
                       `no_cell: { reason: "outside_all_layers" }` on /v1/places/point.
+
+                      **What that figure is measured against, and what it is not.** Its
+                      denominator is MP2025's **planning area** boundary — `compared_with` names
+                      the dataset — measured on 2 December 2026. **A Master Plan 2025 SUBZONE
+                      layer now exists**: URA published it on 11 December 2026, this pack has not
+                      moved to it, and the figure above has not been re-measured against it. So
+                      read `cells_uncovered` as the gap against the 2025 planning areas, which is
+                      what it was computed from, and not as a comparison with the newest subzone
+                      edition.
+
+                      Until `0.57.1` this paragraph said that Master Plan 2025 published no
+                      subzone layer to move to. That was true when it was written on 2 December
+                      2026 and false from 11 December. **The vintage attestation this pack serves
+                      still carries the same claim**, and correcting it changes what the API
+                      serves rather than what this document says, so it is not corrected here —
+                      see the changelog row for `0.57.1`.
                     properties:
                       km2:
                         type: number
