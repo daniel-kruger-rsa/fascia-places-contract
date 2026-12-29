@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.57.1",
+  "contract": "0.58.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.57.1",
+        "contract": "0.58.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -129,14 +129,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.57.1",
+        "contract": "0.58.0",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -223,7 +223,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -264,9 +264,22 @@
         "countries": [
           {
             "country": "SG",
-            "default": "sg-mp-2019",
+            "default": "sg-mp-2025",
             "loaded": true,
             "generations": [
+              {
+                "generation": "sg-mp-2025",
+                "loaded_at": "2026-12-29T10:41:08.939Z",
+                "layers": [
+                  "counts_buildings",
+                  "derived",
+                  "lines_streets",
+                  "places_osm",
+                  "points_geonames",
+                  "polygons_ura_mp"
+                ],
+                "default": true
+              },
               {
                 "generation": "sg-mp-2019",
                 "loaded_at": "2026-12-13T15:45:43.723Z",
@@ -279,7 +292,7 @@
                   "points_geonames",
                   "polygons_ura_mp"
                 ],
-                "default": true
+                "default": false
               }
             ]
           },
@@ -371,7 +384,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -527,7 +540,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -682,7 +695,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -767,7 +780,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -799,11 +812,79 @@
         "path": "/v1/places/coverage?country=SG",
         "needs_host_key": false
       },
-      "why": "THE ONLY EXAMPLE THAT FILLS `cells_uncovered`, which is null on the two above and on every other pack. It reports the land a NEWER edition of the source has that this generation has no cell for -- 12.13 km2 against URA Master Plan 2025, 1.5% of the country -- so a host can see how stale its ground is in square kilometres rather than inferring it from a vintage date. READ `by_parent` AND `km2` TOGETHER AND EXPECT THEM NOT TO AGREE: the breakdown names the four largest pieces, 12.08 of the 12.13 km2, and `by_parent_note` says so in prose. A gate that reconciles the breakdown against `km2` will fail on a correct response; reconcile against `by_parent_km2` instead. `compared_with` names the edition, `method` names the operation, so the figure can be argued with rather than only believed. THE OTHER TWO PACKS SERVE `cells_uncovered: null` AND THAT IS NOT A SMALLER NUMBER -- it is the absence of a measurement, and the operator step that produces one is not a deploy.",
+      "why": "SINGAPORE'S DEFAULT SERVES `cells_uncovered: null`, AND THIS ENTRY CLAIMED THE OPPOSITE UNTIL 29 DECEMBER 2026. It did fill the block, for as long as `sg-mp-2019` was the default. The cutover to `sg-mp-2025` moved the default onto a generation nothing has measured against a newer edition, so the block is null HERE and the populated one is `coverage_sg_superseded` below. THAT IS NOT A SMALLER NUMBER -- it is the absence of a measurement, and the operator step that produces one is not a deploy. Kept as its own example because null is now what EVERY current default answers, Singapore included, so this is the shape a host meets first.",
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
+        "x-places-generation": "sg-mp-2025"
+      },
+      "response": {
+        "country": "SG",
+        "generation": "sg-mp-2025",
+        "measured": true,
+        "layers": {
+          "cells": true,
+          "geonames": true,
+          "streets": true,
+          "cell_stats": true,
+          "neighbours": true,
+          "buildings": true,
+          "population": false,
+          "housing_units": false
+        },
+        "measures": {
+          "buildings_any": {
+            "value": 0.9909638554216867,
+            "detail": {
+              "cells": 332,
+              "source": "google_open_buildings",
+              "structures": 124899,
+              "cells_with_any": 329
+            }
+          },
+          "osm_entrance_ref": {
+            "value": 0.014186389493644216,
+            "detail": {
+              "note": "an entrance picker is only worth building where this is high",
+              "with_ref": 202,
+              "entrances": 14239
+            }
+          },
+          "osm_housenumber": {
+            "value": 0.14854028156379695,
+            "detail": {
+              "with": 260306,
+              "buildings": 1752427
+            }
+          },
+          "osm_levels": {
+            "value": 0.12146012358860027,
+            "detail": {
+              "with": 212850,
+              "buildings": 1752427
+            }
+          }
+        },
+        "cells_uncovered": null,
+        "guidance": {
+          "building_candidates": null,
+          "entrance_picker": false
+        }
+      },
+      "key_paths_unique_to_this_example": []
+    },
+    "coverage_sg_superseded": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/coverage?country=SG&generation=sg-mp-2019",
+        "needs_host_key": false
+      },
+      "why": "THE ONLY EXAMPLE THAT FILLS `cells_uncovered`, PINNED TO A SUPERSEDED GENERATION ON PURPOSE. `sg-mp-2019` stopped being Singapore's default on 29 December 2026 and is the only generation in production measured against a newer edition of its source -- 12.13 km2 against URA Master Plan 2025, 1.5% of the country. Without this call the seven fields under the block are exercised by NOTHING and `key_paths_covered` silently shrinks, which is the single failure this file exists to prevent: a host asserting its transport against a shortened set passes on exactly the fields it is not carrying. A host pinning a generation through a grace window reads this exact response, so it is not a museum piece. READ `by_parent` AND `km2` TOGETHER AND EXPECT THEM NOT TO AGREE: the breakdown names the four largest pieces, 12.08 of the 12.13 km2, and `by_parent_note` says so in prose. A gate that reconciles the breakdown against `km2` will fail on a correct response; reconcile against `by_parent_km2` instead. `compared_with` names the edition, `method` names the operation, so the figure can be argued with rather than only believed. WHAT IT IS NOT, since the number invites the reading: 12.13 km2 is MP2025 planning areas against THIS generation's subzones. It is not a measurement of the MP2025 subzone layer, which is now the default and has never been compared against anything.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.58.0",
         "x-places-generation": "sg-mp-2019"
       },
       "response": {
@@ -913,12 +994,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "8f623a2e2efc"
+        "build": "0d3a3517214e"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -935,7 +1016,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1355,7 +1436,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1430,7 +1511,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1581,7 +1662,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2031,7 +2112,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2612,7 +2693,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2671,7 +2752,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2838,7 +2919,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2892,7 +2973,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2986,7 +3067,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -3196,7 +3277,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3451,7 +3532,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3647,7 +3728,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3782,7 +3863,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4112,7 +4193,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4354,7 +4435,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4483,7 +4564,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4555,7 +4636,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4632,7 +4713,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4834,7 +4915,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": [
@@ -4899,14 +4980,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.57.1",
+        "contract": "0.58.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -4977,7 +5058,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.57.1",
+        "x-places-contract": "0.58.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -5033,7 +5114,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.57.1, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.58.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
@@ -5538,6 +5619,6 @@
     "rejected"
   ],
   "_not_covered_why": {
-    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of ONE country. **THE REASON PUBLISHED HERE UNTIL 24 DECEMBER 2026 SAID \"no locality layer is in production at all today\", AND THAT HAD BEEN FALSE FOR ABOUT EIGHT WEEKS.** South Africa has served localities since 29 October 2026 and Singapore since its own extract; measured on production, 24 December 2026, /v1/places/layers reports the locality layer held and current for both, vintage 2026-10-19 for ZA on `stats-sa-2022` and 2026-11-29 for SG, and not held for the United States. The conclusion was right and the argument under it was wrong, which is the harder kind to notice. THE SURVIVING REASON IS NARROWER AND IS THE WHOLE OF IT: no country has a SECOND locality vintage to cross against. South Africa's other generation, `mdb-zaf-2020`, carries no `places_osm` layer at all, so its two generations cannot be crossed at this tier; Singapore has one generation. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. **EARLIEST IT CAN BE COVERED, restated because the old condition has already happened and covered nothing:** not \"one extract after a locality layer goes public\" -- that passed in October -- but the first regeneration after some ONE country holds two locality vintages at once, WITH a crosswalk call between them added to CALLS. A second vintage alone will not do it: this list is computed from the examples, so nothing a deployment does can cover a field by itself. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
+    "rejected": "New in 0.30.0, and not reachable from any public deployment -- a named gap, not an oversight. `rejected` is written only by the LOCALITY crosswalk, and a locality crosswalk needs TWO locality vintages of ONE country. **THE REASON PUBLISHED HERE UNTIL 24 DECEMBER 2026 SAID \"no locality layer is in production at all today\", AND THAT HAD BEEN FALSE FOR ABOUT EIGHT WEEKS.** South Africa has served localities since 29 October 2026 and Singapore since its own extract; measured on production, 24 December 2026, /v1/places/layers reports the locality layer held and current for both, vintage 2026-10-19 for ZA on `stats-sa-2022` and 2026-11-29 for SG, and not held for the United States. The conclusion was right and the argument under it was wrong, which is the harder kind to notice. THE SURVIVING REASON IS NARROWER AND IS THE WHOLE OF IT: no country has a SECOND locality vintage to cross against. South Africa's other generation, `mdb-zaf-2020`, carries no `places_osm` layer at all, so its two generations cannot be crossed at this tier. **SINGAPORE HAD ONE GENERATION UNTIL 29 DECEMBER 2026 AND NOW HAS TWO, WHICH DOES NOT HELP -- said here because the count is the first thing a reader checks and it now points the wrong way.** `sg-mp-2019` and `sg-mp-2025` carry THE SAME locality layer, not two vintages of one: measured on production, both report vintage 2026-11-29 read from a single OpenStreetMap extract, sha256 dcdb92af..., and all 1,227 locality cells share an `area_id` across the pair. The locality crosswalk was run against that pair on 29 December 2026 and REFUSED, naming those shared ids. So the surviving condition is unchanged and is narrower than any generation count: no country holds two locality VINTAGES. The `crosswalk` example above is sub-place ground computed from polygon overlap, which refuses nothing and so carries no `rejected`. MEASURED rather than argued: on 4 November 2026 the full ward crosswalk was run over all 4,392 retired cells and `rejected` appeared on none of them -- so a polygon crosswalk omits it rather than sending `[]`, and a host reported reaching the same conclusion from this document alone. **EARLIEST IT CAN BE COVERED, restated because the old condition has already happened and covered nothing:** not \"one extract after a locality layer goes public\" -- that passed in October -- but the first regeneration after some ONE country holds two locality vintages at once, WITH a crosswalk call between them added to CALLS. A second vintage alone will not do it: this list is computed from the examples, so nothing a deployment does can cover a field by itself. Until then, assert nothing on `rejected` through this file and treat your transport as unverified for it. **ITS CHILD `rejected[].reason` IS EQUALLY UNEXERCISED AND NO LONGER APPEARS ON THE LIST ABOVE, which is a property of the list and not of the data.** That list is keyed by bare property NAME, and `0.36.0` added `no_cell.reason` to /point -- a different field entirely, which two examples now cover. So `reason` became 'covered' and dropped off, taking with it the only published statement that the crosswalk's own `reason` is untested. It is untested. Treat it exactly as you treat `rejected`, and read a bare name on that list as 'some field of this name is covered', never as 'every field of this name is'."
   }
 }

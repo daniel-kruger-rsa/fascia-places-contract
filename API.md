@@ -361,7 +361,9 @@ What this pack can and cannot answer for a country, as **data a host reads** rat
 }
 ```
 
-- **`cells_uncovered` is land we have no cell for at all, and it is deliberately not a measure.** Every entry in `measures` is a fraction of *our* cells or structures; this is square kilometres of land a **newer edition of the same custodian's boundary** delineates and our cells do not cover. Its denominator is not ours, which is why it sits outside `measures` — a km² figure run through a formatter built for fractions renders `12.13` as `1213%`. **`null` means not measured; it never means there is no gap.** A pack that measured and found none reports `km2: 0`.
+- **`cells_uncovered` is land we have no cell for at all, and it is deliberately not a measure.** Every entry in `measures` is a fraction of *our* cells or structures; this is square kilometres of land a **newer edition of the same custodian's boundary** delineates and our cells do not cover. Its denominator is not ours, which is why it sits outside `measures` — a km² figure run through a formatter built for fractions renders `12.13` as `1213%`. **`null` means not measured; it never means there is no gap.** A pack that measured and found none reports `km2: 0`. **SINGAPORE'S DEFAULT REPORTS `null` SINCE 29 DECEMBER 2026 and is now this rule's own example rather than its counter-example**: the default moved to `sg-mp-2025`, whose cells are Master Plan 2025 subzones, and nobody has compared those against MP2025's planning areas. The measurement below is unchanged and still served, on `?generation=sg-mp-2019`.
+
+As served on `/v1/places/coverage?country=SG&generation=sg-mp-2019` — **not** on the default:
 
 ```json
 "cells_uncovered": {
@@ -381,7 +383,7 @@ What this pack can and cannot answer for a country, as **data a host reads** rat
 
   **`by_parent` does not sum to `km2` and is not meant to** — it names the largest pieces, and `by_parent_km2` (12.08 of 12.13) is what they account for. Reconcile against that, never against `km2`.
 
-  **Read `by_parent`, not the national `share`.** Singapore's 1.52% hides the shape: 9.66 of the 12.13 km² is Changi Bay, a planning area we hold as 1.97 km² with a single subzone — so the land Master Plan 2025 assigns to it that we cannot answer for is nearly five times what we have. The other three are fringes. A coordinate in any of it answers `no_cell: { "reason": "outside_all_layers" }` on `/v1/places/point`.
+  **Read `by_parent`, not the national `share`.** Singapore's 1.52% hides the shape: 9.66 of the 12.13 km² is Changi Bay, a planning area `sg-mp-2019` holds as 1.97 km² with a single subzone — so the land Master Plan 2025 assigns to it that that generation cannot answer for is nearly five times what it has. The other three are fringes. A coordinate in any of it answers `no_cell: { "reason": "outside_all_layers" }` **on that generation**. **On the default it has not been re-measured**: `sg-mp-2025` holds a CHANGI BAY subzone of its own, so the land is probably answered for now — probably, which is not a measurement, which is why the default reports `null` rather than `km2: 0`.
 
 - **`buildings_any`** is the structural number: can a building be identified *at all*. **`osm_*`** are the quality-of-life numbers: entrances, floors, house numbers. They are reported separately on purpose — conflating them builds a feature that works in one country and is absent in another.
 - **`crowding_10m`** is the mean number of **other** structures whose centroid lies within 10 m of a structure's centroid, averaged over a sample per cell. It sizes a picker. It is **measured, not derived from density** — settlements cluster, so a density estimate understates a township threefold. Measured for ZA: median 0.47 across cells, 2.25 in Khayelitsha, 0.43 in Faerie Glen, 0.23 in the Johannesburg CBD.

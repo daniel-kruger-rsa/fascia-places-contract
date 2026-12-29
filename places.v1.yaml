@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.57.1
+  version: 0.58.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -769,26 +769,33 @@ paths:
                       measured and found none reports `km2: 0`. Those are different facts and only
                       one of them is reassuring.
 
-                      Singapore is the case: its cells are Master Plan 2019 subzones, and
-                      12.13 km² of the land MP2025 delineates falls inside none of our 332
-                      subzones. A coordinate there answers
-                      `no_cell: { reason: "outside_all_layers" }` on /v1/places/point.
+                      **Singapore WAS this field's worked example and stopped being it on
+                      29 December 2026.** Until that day its default cells were Master Plan 2019
+                      subzones, and this paragraph reported 12.13 km² of the land MP2025
+                      delineates falling inside none of our 332 subzones. Singapore's default is
+                      now `sg-mp-2025`, whose cells ARE Master Plan 2025 subzones, and it reports
+                      `cells_uncovered: null`.
 
-                      **What that figure is measured against, and what it is not.** Its
-                      denominator is MP2025's **planning area** boundary — `compared_with` names
-                      the dataset — measured on 2 December 2026. **A Master Plan 2025 SUBZONE
-                      layer now exists**: URA published it on 11 December 2026, this pack has not
-                      moved to it, and the figure above has not been re-measured against it. So
-                      read `cells_uncovered` as the gap against the 2025 planning areas, which is
-                      what it was computed from, and not as a comparison with the newest subzone
-                      edition.
+                      **Read that null by the rule two paragraphs up — Singapore is now an example
+                      OF it rather than the counter-example to it: null means not measured.** The
+                      12.13 km² figure is unchanged and still served on `?generation=sg-mp-2019`,
+                      where it remains what it always was: MP2025 planning areas against MP2019
+                      subzones, `compared_with` naming the dataset, measured on 2 December 2026.
+                      Nobody has compared MP2025 subzones against MP2025 planning areas. **So do
+                      not read the null as a gap that closed.** The land is probably covered —
+                      CHANGI BAY, 9.66 km² of the old figure, is a subzone of both editions — but
+                      probably is not measured, and this field reports measurements.
 
-                      Until `0.57.1` this paragraph said that Master Plan 2025 published no
-                      subzone layer to move to. That was true when it was written on 2 December
-                      2026 and false from 11 December. **The vintage attestation this pack serves
-                      still carries the same claim**, and correcting it changes what the API
-                      serves rather than what this document says, so it is not corrected here —
-                      see the changelog row for `0.57.1`.
+                      **The supersession attestation is correct on both generations, and no longer
+                      needs the warning this paragraph carried until `0.58.0`.** `sg-mp-2019`'s
+                      subzone, planning_area and region layers report `superseded_by` naming the
+                      Master Plan 2025 Subzone Boundary (No Sea), dataset
+                      `d_704b5fbe9ee060fee8c73287ea023668`, published by URA through data.gov.sg
+                      on 11 December 2026; `sg-mp-2025` reports that no later edition exists.
+                      Until `0.57.1` this paragraph said MP2025 published no subzone layer to move
+                      to — true when written on 2 December 2026, false from 11 December — and
+                      `0.57.1` recorded that the pack's own attestation still carried the same
+                      claim. It no longer does: the pack moved, and the attestation moved with it.
                     properties:
                       km2:
                         type: number
