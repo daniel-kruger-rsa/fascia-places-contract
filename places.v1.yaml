@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.58.0
+  version: 0.59.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -26,8 +26,12 @@ info:
     A generation example elsewhere in this document is an example of the parameter, never a
     claim about what is loaded.
     HARVEST CELLS ARE NOT ALWAYS SUBPLACES, and this line said they were until 0.38.0. Which
-    `kind` a pack's harvest cells are is per country and is reported as `cell_kind` on
-    /v1/places/generation. **TO LEARN WHICH PACKS A DEPLOYMENT HOLDS, READ /v1/places/generations, WHICH ANSWERS FROM
+    `kind` a pack's harvest cells are is per country **and per generation**, and is reported as
+    `cell_kind` on /v1/places/generation. **"Per country" was this sentence's claim until 0.59.0
+    and it is the reason the dimension matters more than the roster**: South Africa now serves two
+    generations whose floors are different levels, `stats-sa-2022` at `subplace`/`SP` and
+    `mdb-zaf-2020-gazetted` at `ward`/`ADM4`, so one read of `cell_kind` per country is no longer
+    one read per answer. Ask per generation. **TO LEARN WHICH PACKS A DEPLOYMENT HOLDS, READ /v1/places/generations, WHICH ANSWERS FROM
     THE DATA. THIS DOCUMENT DOES NOT CARRY THAT LIST.** A country it does not list is
     `404` `no_pack_for_country`, and that is the only reliable way to ask. A pack declares which
     `kind` its harvest cells are, that declaration is a property of the pack and not of any
@@ -291,6 +295,14 @@ paths:
                     description: |
                       Which `kind` this pack's harvest cells are. **New in 0.38.0.** Read it at
                       boot instead of assuming.
+
+                      **READ IT PER GENERATION, NOT PER COUNTRY, which is new in 0.59.0 and is a
+                      correction to how this field was described rather than to the field.** This
+                      endpoint has always been keyed by country AND generation and has always
+                      answered for the one you named; what changed is that two generations of one
+                      country now answer differently. South Africa's `stats-sa-2022` says
+                      `subplace` and its `mdb-zaf-2020-gazetted` says `ward`. A host that cached
+                      one answer per country was right until 31 December 2026.
 
                       **READ /v1/places/generations FOR WHICH PACKS A DEPLOYMENT HOLDS. THIS DOCUMENT DOES
                       NOT CARRY THAT LIST.** A country that endpoint does not list answers
@@ -1728,7 +1740,9 @@ paths:
           schema: { type: string, example: cell }
           description: |
             One layer, or `cell` for this pack's harvest-cell level whatever it is called.
-            **Omitted, you get the pack's own floor**, which differs by country. **Read
+            **Omitted, you get the pack's own floor**, which differs by country **and by
+            generation** -- "by country" until 0.59.0, when a second South African generation
+            arrived whose floor is a `ward` where the default generation's is a `subplace`. **Read
             /v1/places/generations for which packs a deployment holds; it is not listed here**,
             and read `cell_kind` on /v1/places/generation for the floor you will actually get.
             **Corrected in 0.39.2**, the roster it left behind removed in **0.41.1** from one
@@ -2306,7 +2320,15 @@ components:
             which refused the first version of this paragraph. The credit is real and the name is
             theirs to give, not ours. One test asks for a word that varies by country; the other asks for
             a level that varies by country. **Zimbabwe's pack has no `SP` at all**, so a pack can
-            answer nothing to either test. **Corrected in 0.54.2**: this read "a ward at ADM4"
+            answer nothing to either test.
+
+            **AND FROM 0.59.0 BOTH TESTS BREAK WITHIN ONE COUNTRY, WHICH IS THE SHARPER CASE.** The
+            example above needs a host to serve two countries before either test bites. South
+            Africa now serves two generations: `stats-sa-2022`, whose floor is a `subplace` at `SP`,
+            and `mdb-zaf-2020-gazetted`, whose floor is a `ward` at `ADM4`. A client hard-coding
+            either `kind === 'subplace'` or `adm === 'SP'` for South Africa is correct against one
+            of them and draws an empty map over the other. The country is not the unit the floor
+            belongs to; the generation is. **Corrected in 0.54.2**: this read "a ward at ADM4"
             until a host found that it contradicted this file's own release note, which says ADM3
             twice, 1,963 lines above. The level was wrong AND surplus -- having no `SP` is the whole
             of why a level test answers nothing -- and it is simply gone rather than restated.
@@ -2673,20 +2695,25 @@ components:
             unapproved notice believing it approved. A build step asserts that this example, the
             string the server serves, and the letter the rights holder answered are the same text.
 
-            **TWO CHARACTERS OF IT ARE OUR CHOICE AND NOT THE BUREAU'S, AND YOU SHOULD KNOW WHICH.**
-            The letter the Geography Division answered writes the registered-trademark mark as
-            `(R)`; this field writes it as the mark itself, twice. Our record of what a recipient
-            received is written in ASCII and deliberately not transformed when it is sent, so
-            *"This statement is complete"* was said about a string containing `(R)`. The Bureau's
-            own publications use the mark, and the `statement` field on this same credit -- quoted
-            from their documentation rather than drafted by us -- carries `TIGER/Line` with the
-            mark, so printing `(R)` here would render one holder's mark two ways in one response.
-            The substitution is very probably immaterial. It is recorded rather than assumed
-            because very probably is not a standard this field can be published to, and a letter
-            asking the Bureau which form the approval covers is owed. **If you have already built
-            this notice from our letter rather than from this field, the two differ in exactly
-            those two places and nowhere else** -- measured by the host who found it, across all
-            644 characters.
+            **THE MARK IS WRITTEN TWO WAYS AND THE BUREAU HAS APPROVED BOTH.** The letter the
+            Geography Division answered writes the registered-trademark mark as `(R)`; this field
+            writes it as the mark itself, twice. Our record of what a recipient received is written
+            in ASCII and deliberately not transformed when it is sent, so *"This statement is
+            complete"*, on 18 December 2026, was said about a string containing `(R)`. We asked
+            them which form that approval covered rather than deciding it ourselves, and on
+            **29 December 2026** they answered: *"Yes; either form is acceptable -- parenthesis-R
+            or the single registered sign character."* **If you have already built this notice from
+            our letter rather than from this field, the two differ in exactly those two places and
+            nowhere else, and both are approved** -- so you need not change anything, in either
+            direction.
+
+            **UNTIL THAT ANSWER THIS FIELD SAID THE TWO CHARACTERS WERE OUR CHOICE, AND THAT A
+            LETTER WAS OWED.** Both were true when written and stopped being true on 29 December.
+            It is recorded here rather than quietly replaced because the host who raised it did the
+            right thing with the old wording -- they diffed their displayed notice against our
+            letter, found the mark was the only difference, and declined to change two characters
+            on a guess about which form was approved. That refusal is what produced the question,
+            and the question is what produced the answer.
           example: >-
             This service redistributes data derived from the U.S. Census Bureau's TIGER/Line®
             Shapefiles. TIGER/Line® is a registered trademark of the U.S. Census Bureau.

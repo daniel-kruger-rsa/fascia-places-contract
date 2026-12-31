@@ -7,10 +7,17 @@
 # untagged commit for six minutes and thirty-nine seconds, and nothing on either side was watching.
 # This file is the watching.
 #
-# THE RETRY IS THE PUBLISHER'S OWN RACE, NOT TIMIDITY. publish-contract.sh pushes main and THEN
-# tags that commit, so for a few seconds of every legitimate release HEAD is untagged and this
-# check would be correctly but uselessly red. Three minutes is long enough for the tag push to
-# land and short enough to catch a breach of the length actually measured.
+# THE RETRY IS NO LONGER THE PUBLISHER'S RACE. It was: publish-contract.sh pushed main and THEN
+# tagged that commit, so for a few seconds of every legitimate release HEAD was untagged and this
+# check would have been correctly but uselessly red, and three minutes was the grace that bought.
+# Since 30 December 2026 the publisher creates the tag first and pushes main and the tag in one
+# --atomic push, so there is no release during which HEAD is legitimately untagged.
+#
+# WHAT IS LEFT TO WAIT OUT IS THE REMOTE'S OWN PROPAGATION between the push event firing and a
+# fresh clone seeing both refs. Both went in one transaction, so that should be nothing; it is not
+# measured here and a check that asks once would be betting on that. Forty-five seconds leaves an
+# order of magnitude of margin over anything plausible and still names a breach inside a minute,
+# where three minutes was two and a half minutes of not looking.
 name: main is a published version
 
 on:
@@ -38,7 +45,7 @@ jobs:
           set -uo pipefail
           head="$(git rev-parse HEAD)"
           tag=""
-          for attempt in $(seq 1 13); do
+          for attempt in $(seq 1 4); do
             git fetch -q --tags --force origin 2>/dev/null || true
             # rev-list RATHER THAN A PEELED ls-remote LINE. In a clone with tags fetched,
             # `git rev-list -n 1` yields the COMMIT for an annotated tag and for a lightweight one
@@ -50,11 +57,11 @@ jobs:
               echo "     main is the newest published version; the promise holds."
               exit 0
             fi
-            [ "$attempt" = 13 ] && break
+            [ "$attempt" = 4 ] && break
             sleep 15
           done
           {
-            echo "main IS NOT A PUBLISHED VERSION on this repository, three minutes after a push."
+            echo "main IS NOT A PUBLISHED VERSION on this repository, 45 seconds after a push."
             echo
             echo "  refs/heads/main   $head"
             echo "  newest v* tag     ${tag:-NONE FOUND}"
@@ -70,8 +77,13 @@ jobs:
             echo
             echo "  something was committed here by hand   publish the next version, or reset main"
             echo "                                         onto the newest tag. Do not leave it ahead."
-            echo "  a tag was pushed without main moving   finish the publish. The publisher pushes"
-            echo "                                         main first and tags that same commit."
+            echo "  a tag was pushed without main moving   that is no longer something the publisher"
+            echo "                                         can do: since 30 December 2026 it pushes"
+            echo "                                         main and the tag in one --atomic push, so"
+            echo "                                         the remote takes both refs or neither."
+            echo "                                         A tag alone means somebody pushed one by"
+            echo "                                         hand. Find out who and why before moving"
+            echo "                                         anything."
             echo
             echo "Do not silence this by deleting the workflow. The branch is a promise to a host,"
             echo "and this file is only written by a publish, so deleting it here comes back."

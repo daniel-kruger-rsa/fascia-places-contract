@@ -126,7 +126,7 @@ A country that is **configured but not yet ingested** is a different answer: rea
 
 Polygons (harvest cells and admin stack) and named points (labels/search only).
 
-**`adm` is the level. `kind` is this API's own word for it, NOT the custodian's -- that is `kind_local`, and the distinction is new in `0.52.0`.** Compare levels with `adm`. `kind` is a fixed vocabulary, so a word means the same KIND OF THING in every pack; label a cell for a person with `kind_local`. **This read "one word means one level in every pack" until `0.54.1`, and that was false:** `ward` is ADM4 in South Africa and ADM3 in Zimbabwe, where it is the pack's floor, and the map from `kind` to `adm` holds one level per word -- so a Zimbabwe pack would be served ADM4 for its wards. Latent, since no deployment holds that pack. **AND `adm` IS NOT A FLOOR TEST EITHER.** Branching on `adm === 'SP'` breaks on Zimbabwe exactly as branching on `kind === 'subplace'` broke on the United States -- a host's sentence, 24 December 2026, after they moved a floor read from the word to the level on the strength of the advice above. Read the floor as a ROLE: `kind=cell`, or `cell_kind` on `/v1/places/generation`, or `/v1/places/layers`, or the smallest area in a `/v1/places/point` response. `kind` still differs by country at the same level — South Africa's ADM3 is a `municipality`, India's is a `subdistrict`, which is a taluk and not a municipality in any sense — and the list grows as countries are added.
+**`adm` is the level. `kind` is this API's own word for it, NOT the custodian's -- that is `kind_local`, and the distinction is new in `0.52.0`.** Compare levels with `adm`. `kind` is a fixed vocabulary, so a word means the same KIND OF THING in every pack; label a cell for a person with `kind_local`. **This read "one word means one level in every pack" until `0.54.1`, and that was false:** `ward` is ADM4 in South Africa and ADM3 in Zimbabwe, where it is the pack's floor, and the map from `kind` to `adm` holds one level per word -- so a Zimbabwe pack would be served ADM4 for its wards. Latent, since no deployment holds that pack. **AND `adm` IS NOT A FLOOR TEST EITHER.** Branching on `adm === 'SP'` breaks on Zimbabwe exactly as branching on `kind === 'subplace'` broke on the United States -- a host's sentence, 24 December 2026, after they moved a floor read from the word to the level on the strength of the advice above. Read the floor as a ROLE: `kind=cell`, or `cell_kind` on `/v1/places/generation`, or `/v1/places/layers`, or the smallest area in a `/v1/places/point` response. **From `0.59.0` both tests break WITHIN one country**, which needs no second pack to bite: South Africa serves `stats-sa-2022`, floor `subplace` at `SP`, and `mdb-zaf-2020-gazetted`, floor `ward` at `ADM4`. Hard-code either for South Africa and you are right about one generation and draw an empty map over the other. **The floor belongs to the generation, not to the country.** `kind` still differs by country at the same level — South Africa's ADM3 is a `municipality`, India's is a `subdistrict`, which is a taluk and not a municipality in any sense — and the list grows as countries are added.
 
 **It grew in `0.40.0`, by three words**, for a United States pack: `state` at ADM1, `county` at ADM2 and `tract` at `SP`. **Those three words describe served cells from `0.44.0`** — the pack loaded on 18 December 2026 and `country=US` answers. Until then this paragraph said no United States data was served by anything, which was true when written and stayed in the document for the few hours between the load and the correction. The three words also mean **`/v1/places/layers` now returns thirteen entries per country rather than ten**, the three new ones with `held: false` everywhere. Read `held`; do not count entries.
 
@@ -1118,7 +1118,7 @@ Feature `properties` carry `area_id`, `name`, `kind`, `adm`, `generation`.
 
 **THE ROSTER IS DATA, AND THIS TABLE RESTATED IT FOR EIGHT PUBLISHED VERSIONS.** The `kind`
 default is whatever this pack calls its harvest cell, and the deployment serves that word from
-`cell_kind` on `/v1/places/generation` — three calls, one per country, and no document needs to
+`cell_kind` on `/v1/places/generation` — **one call per generation**, and no document needs to
 know the answer. This cell listed it anyway, and so listed a roster taken when there were four
 declared packs and three served countries. The United States pack was declared in `0.40.0` and
 loaded in `0.44.0`; this cell never gained it, and from `0.44.0` to `0.46.2` it named four
@@ -1129,6 +1129,13 @@ countries while the deployment answered for a fifth it did not mention. It read,
 empty map over New York; the row would not have saved them, because they never read it, but the
 next reader would have been told that the United States is not a country this parameter has an
 answer for.
+
+**AND THE UNIT OUTLIVED THE ROSTER. This read "three calls, one per country" until
+31 December 2026**, in the very paragraph that is about a count going stale beside a list that
+grows. South Africa now serves two generations whose floors differ — `subplace` in
+`stats-sa-2022`, `ward` in `mdb-zaf-2020-gazetted` — so a read taken once per country returns one
+of two right answers and cannot tell you which. The count is gone as well as the unit: **one call
+per generation.**
 
 **WHAT MAKES THIS WORTH A PARAGRAPH IS WHICH SWEEP MISSED IT.** `0.46.2` corrected the `country`
 row of **this table** — the last row above — and left this one, the first row above, naming a
