@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.59.0",
+  "contract": "0.60.0",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.59.0",
+        "contract": "0.60.0",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -129,14 +129,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.59.0",
+        "contract": "0.60.0",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -223,7 +223,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -402,7 +402,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -558,7 +558,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -713,7 +713,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -798,7 +798,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -834,7 +834,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "sg-mp-2025"
       },
       "response": {
@@ -902,7 +902,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "sg-mp-2019"
       },
       "response": {
@@ -1012,12 +1012,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "6845de6f2c81"
+        "build": "da3f9a5965f5"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -1034,7 +1034,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1454,7 +1454,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1529,7 +1529,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1680,7 +1680,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2130,7 +2130,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2711,7 +2711,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2770,7 +2770,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2937,7 +2937,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2991,7 +2991,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -3085,7 +3085,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -3295,7 +3295,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3550,7 +3550,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3746,7 +3746,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3881,7 +3881,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4211,7 +4211,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4453,7 +4453,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4582,7 +4582,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4654,7 +4654,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4731,7 +4731,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4933,7 +4933,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": [
@@ -4998,14 +4998,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.59.0",
+        "contract": "0.60.0",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -5076,7 +5076,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.59.0",
+        "x-places-contract": "0.60.0",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -5103,9 +5103,6 @@
         ]
       },
       "key_paths_unique_to_this_example": [
-        "from",
-        "results",
-        "results[].area_id",
         "results[].from_name",
         "results[].to",
         "results[].to[].adm",
@@ -5115,8 +5112,144 @@
         "results[].to[].kind_local",
         "results[].to[].name",
         "results[].to[].share",
-        "results[].verdict",
-        "to"
+        "results[].verdict"
+      ]
+    },
+    "crosswalk_reverse": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/crosswalk?country=ZA&from=mdb-zaf-2020&to=stats-sa-2022&to_area_id=0260a038-0307-c809-39f1-e49b93d6e0cf",
+        "needs_host_key": true
+      },
+      "why": "The same crosswalk asked the other way: what fed INTO a cell you hold in `to`, each predecessor carrying its own `verdict`. New in 0.60.0, and not a convenience -- for some layers the forward question cannot be asked at all, because a host's ids are not on the `from` side. Measured 1 January 2027: 0 of 4,485 South African ward ids in the default generation appear as a `from_area_id` in either South African ward crosswalk. Derived from the forward example's own successor, so the two describe one mapping from both ends and the pair is computed by construction.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.60.0",
+        "x-places-generation": "stats-sa-2022"
+      },
+      "response": {
+        "country": "ZA",
+        "from": "mdb-zaf-2020",
+        "to": "stats-sa-2022",
+        "results": [
+          {
+            "area_id": "0260a038-0307-c809-39f1-e49b93d6e0cf",
+            "from": [
+              {
+                "area_id": "defa9792-f7c6-96bf-8ad2-7855c632f4cd",
+                "name": "New Thorndale AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "94cc093a-8117-e29e-5e9a-6bd1306c18b5",
+                "name": "Doornkloof AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "bb9095a1-d46b-9ced-9846-8ee875131ae5",
+                "name": "Rietpoort AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "ab010953-7d4c-a040-d671-98a8d3351607",
+                "name": "Broederstroom AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "64d65282-4f03-8be4-bb6d-27694489d6c5",
+                "name": "Reydal AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "3d07a8cb-d2f3-3a9b-08f2-06d5741db351",
+                "name": "Delarey AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 1,
+                "verdict": "same"
+              },
+              {
+                "area_id": "e2c9e9f6-959e-29cb-41e3-7627574f6c71",
+                "name": "Seekoeihoek AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 0.986,
+                "verdict": "same"
+              },
+              {
+                "area_id": "f772dffa-ad2d-6e2b-e89d-f253921ca398",
+                "name": "Zwartkop AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 0.826,
+                "verdict": "split"
+              },
+              {
+                "area_id": "7d6c8621-947b-b7f8-ef21-698ab32cd0bc",
+                "name": "Mogale City NU",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 0.775,
+                "verdict": "split"
+              },
+              {
+                "area_id": "c57c9fcd-dbde-6f7f-0bef-bfbf5e991dd1",
+                "name": "Hillside AH",
+                "kind": "subplace",
+                "adm": "SP",
+                "kind_local": "Sub Place",
+                "basis": "overlap",
+                "share": 0.526,
+                "verdict": "split"
+              }
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "results[].from",
+        "results[].from[].adm",
+        "results[].from[].area_id",
+        "results[].from[].basis",
+        "results[].from[].kind",
+        "results[].from[].kind_local",
+        "results[].from[].name",
+        "results[].from[].share",
+        "results[].from[].verdict"
       ]
     }
   },
@@ -5132,7 +5265,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.59.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.60.0, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
@@ -5530,6 +5663,15 @@
     "place.name",
     "results",
     "results[].area_id",
+    "results[].from",
+    "results[].from[].adm",
+    "results[].from[].area_id",
+    "results[].from[].basis",
+    "results[].from[].kind",
+    "results[].from[].kind_local",
+    "results[].from[].name",
+    "results[].from[].share",
+    "results[].from[].verdict",
     "results[].from_name",
     "results[].to",
     "results[].to[].adm",
@@ -5632,7 +5774,7 @@
     "x-places-kind-held"
   ],
   "_headers_note": "THIS FILE RECORDS HEADERS AS WELL AS BODIES, FROM 0.47.0, AND A GATE THAT WALKS ONLY THE BODIES NOW HAS A HOLE IN IT. Every example carries `response_headers`: the x-places-* headers that response actually returned, and `header_names_covered` at the foot of this document is their union. Assert them exactly as you assert key paths -- fetch the example's path through your own transport and compare. THEY ARE A SEPARATE ARRAY ON PURPOSE: a gate walking `key_paths_covered` asks of each entry 'is this path in the body I received', and a header name is not a body path, so folding them together would fail a correct transport. WHY THIS BECAME NECESSARY: 0.47.0 added `held`, which says whether the level you asked for is one this pack has, and `GET /v1/places/harvest` without `summary=1` answers a bare JSON array -- which cannot carry a foreign member, so on that one path the answer travels in `x-places-kind-held` and nowhere else. Until this file recorded headers, a proxy that stripped it passed every assertion here while removing the answer in transit. COMPARE PER EXAMPLE AND NOT GLOBALLY: a refusal legitimately carries fewer headers, because a 404 for a country with no pack asserts no generation and never resolved a kind. Expect the headers THIS example shows, not the union.",
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 491 key paths in this file, 178 have exactly one producer and are attributable this way; the other 313 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 500 key paths in this file, 183 have exactly one producer and are attributable this way; the other 317 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop.",
   "documented_properties_not_covered": [
     "rejected"
   ],

@@ -347,19 +347,74 @@ What this pack can and cannot answer for a country, as **data a host reads** rat
 | `country` | no | Omitted, falls to the deployment's default country, read from `default_country` on `/v1/places/generations`. The contract declares no default |
 | `generation` | no | Default the pack's |
 
+As served on `/v1/places/coverage?country=ZA` — the default generation, `stats-sa-2022`:
+
 ```json
 {
-  "country": "ZA", "generation": "mdb-zaf-2020", "measured": true,
+  "country": "ZA",
+  "generation": "stats-sa-2022",
+  "measured": true,
+  "layers": {
+    "cells": true,
+    "geonames": true,
+    "streets": true,
+    "cell_stats": true,
+    "neighbours": true,
+    "buildings": true,
+    "population": false,
+    "housing_units": false
+  },
   "measures": {
-    "buildings_any":    { "value": 0.998, "detail": { "cells": 22151, "cells_with_any": 22117, "structures": 29766029 } },
-    "crowding_10m":     { "value": 1.2,   "detail": { "p50": 1.2, "p90": 2.6, "measured_cells": 22117 } },
-    "osm_housenumber":  { "value": 0.04,  "detail": { "buildings": 1200000, "with": 48000 } },
-    "osm_entrance_ref": { "value": 0.001, "detail": { "entrances": 4200, "with_ref": 5 } }
+    "buildings_any": {
+      "value": 0.9966455159034878,
+      "detail": {
+        "cells": 24743,
+        "source": "google_open_buildings",
+        "structures": 29766025,
+        "cells_with_any": 24660
+      }
+    },
+    "crowding_10m": {
+      "value": 0.44999998807907104,
+      "detail": {
+        "p50": 0.44999998807907104,
+        "p90": 0.949999988079071,
+        "note": "mean other structures within 10 m; sizes a building picker, per cell on /area/{id}",
+        "measured_cells": 24660
+      }
+    },
+    "osm_entrance_ref": {
+      "value": 0.015839041095890412,
+      "detail": {
+        "note": "an entrance picker is only worth building where this is high",
+        "with_ref": 74,
+        "entrances": 4672
+      }
+    },
+    "osm_housenumber": {
+      "value": 0.019473931722990247,
+      "detail": {
+        "with": 78720,
+        "buildings": 4042327
+      }
+    },
+    "osm_levels": {
+      "value": 0.014981469831609367,
+      "detail": {
+        "with": 60560,
+        "buildings": 4042327
+      }
+    }
   },
   "cells_uncovered": null,
-  "guidance": { "building_candidates": 3, "entrance_picker": false }
+  "guidance": {
+    "building_candidates": 2,
+    "entrance_picker": false
+  }
 }
 ```
+
+- **This example carried no `layers` object at all until 1 January 2027, and named `mdb-zaf-2020` — a generation that stopped being the default on 4 November 2026.** Every figure in it was a vintage behind as well. It is reproduced above exactly as `/v1/places/coverage?country=ZA` answers in production, which is the only form worth publishing: a reader comparing this block against a live response should see the same bytes. **Read `population: false` and `housing_units: false` here by the rule three paragraphs down** — South Africa's are permanent, Census 2022 being published at ward level and the harvest cell being the sub-place, not an ingest that has yet to run.
 
 - **`cells_uncovered` is land we have no cell for at all, and it is deliberately not a measure.** Every entry in `measures` is a fraction of *our* cells or structures; this is square kilometres of land a **newer edition of the same custodian's boundary** delineates and our cells do not cover. Its denominator is not ours, which is why it sits outside `measures` — a km² figure run through a formatter built for fractions renders `12.13` as `1213%`. **`null` means not measured; it never means there is no gap.** A pack that measured and found none reports `km2: 0`. **SINGAPORE'S DEFAULT REPORTS `null` SINCE 29 DECEMBER 2026 and is now this rule's own example rather than its counter-example**: the default moved to `sg-mp-2025`, whose cells are Master Plan 2025 subzones, and nobody has compared those against MP2025's planning areas. The measurement below is unchanged and still served, on `?generation=sg-mp-2019`.
 
@@ -984,6 +1039,8 @@ Street data is OpenStreetMap under ODbL. Every response carrying streets carries
 
 What became of a cell when the geography changed. For re-linking stored `area_id`s after a cutover, and for nothing else.
 
+**Two directions since `0.60.0`.** `area_id` asks what your old cell became; `to_area_id` asks what fed into a cell you hold now. For some layers only the reverse works — see [Asking the other way round](#asking-the-other-way-round) below.
+
 ```
 GET /v1/places/crosswalk?country=ZA&from=mdb-zaf-2020&to=stats-sa-2022&area_id=<uuid>,<uuid>
 ```
@@ -1038,6 +1095,39 @@ Up to **200** `area_id`s per call; re-link in batches. Results come back in the 
 **Neither generation has to still be loaded.** A crosswalk outlives the generations it maps between, and that is the point: once we drop the old generation, a host still holding its ids needs this answer more than it did before. A successor's `name` and `kind` are omitted if the target generation is gone; `area_id` and `basis` are always there.
 
 **Names change too, and the crosswalk does not carry them.** 35% of 2011 sub-places have a differently-spelled or differently-named 2022 successor. If you stored a name string rather than reading it from us, re-read it.
+
+### Asking the other way round
+
+**New in `0.60.0`.** Everything above answers one question: *my stored id is from `from` — what did it become?* Send `to_area_id` instead of `area_id` to ask the opposite: *my id is from `to` — what fed into it?* The answer carries **`from`** instead of `to`. Exactly one of the two parameters is required, and **sending both is a 400**.
+
+```
+GET /v1/places/crosswalk?country=ZA&from=mdb-zaf-2020&to=stats-sa-2022&to_area_id=<uuid>
+```
+
+```json
+{ "country": "ZA", "from": "mdb-zaf-2020", "to": "stats-sa-2022",
+  "results": [
+    { "area_id": "0260a038-…",
+      "from": [
+        { "area_id": "…", "name": "New Thorndale AH", "kind": "subplace", "adm": "SP",
+          "basis": "overlap", "share": 1, "verdict": "same" },
+        { "area_id": "…", "name": "Doornkloof AH",    "share": 1,     "verdict": "same",  "…": "…" },
+        { "area_id": "…", "name": "Rietpoort AH",     "share": 1,     "verdict": "same",  "…": "…" },
+        { "area_id": "…", "name": "Seekoeihoek AH",   "share": 0.986, "verdict": "same",  "…": "…" },
+        { "area_id": "…", "name": "Zwartkop AH",      "share": 0.826, "verdict": "split", "…": "…" },
+        { "area_id": "…", "name": "Mogale City NU",   "share": 0.775, "verdict": "split", "…": "…" },
+        { "area_id": "…", "name": "Hillside AH",      "share": 0.526, "verdict": "split", "…": "…" } ] } ] }
+```
+
+That is the published `crosswalk_reverse` example, abridged from ten predecessors to seven. It is a **merge**: ten 2020 sub-places became one 2022 cell.
+
+**For some layers this is the only direction that works, and that is why it exists.** A forward lookup assumes your stored ids exist on the `from` side. That holds where a layer seeds `area_id` from a source key both generations share, and fails where each generation's source mints its own. Measured 1 January 2027: **0 of 4,485 South African ward ids in the default generation appear as a `from_area_id`** in either South African ward crosswalk, because no South African ward generation shares a single `area_id` with any other — three generations, three sources, three mintings. Before this parameter, an id you read from us could not query those crosswalks at all.
+
+**`verdict` is inside each predecessor, not beside `area_id`.** A verdict says what became of an *old* cell, and the example above shows why that cannot be collapsed: from each of those six cells' point of view **nothing changed** — which is exactly what `same` says — while the cell you asked about gained ten predecessors. Both statements are true, and they are facts about different cells. A result-level verdict would have had to hold one of them, and whichever it held would read as an answer and mean nothing. The only result-level verdict in a reverse answer is `unknown`, for an id this crosswalk does not hold.
+
+**Do not sum `share` across `from` and expect 1.** Each `share` is the fraction of **its own** old cell that the new cell covers — not the fraction of the new cell that the old one supplied. **Six of the ten above carry `share: 1`**, because each of those old cells was absorbed whole, and the ten sum to **9.113**. That answer is correct. The crosswalk measures each old cell's fate; it does not measure how a new cell was composed, and nothing here claims to. If you need that, you need the areas, not this endpoint.
+
+**`from_name` and `from` are different things and never appear together.** `from_name` is the old name of the cell you asked about, in a forward answer. `from` is the predecessor array, in a reverse answer. The older key keeps its name because renaming it would break every client that reads it.
 
 ---
 

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.59.0
+  version: 0.60.0
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -1477,6 +1477,18 @@ paths:
         Maps `area_id`s from one generation to another, for a host re-linking stored ids after
         a cutover.
 
+        **Two directions since `0.60.0`, and you pick one per call.** Send `area_id` for ids you
+        hold in `from` and the answer carries `to`, the successors. Send `to_area_id` for ids you
+        hold in `to` and the answer carries `from`, the predecessors. Sending both is a 400.
+        Which one you need is decided by where your stored ids came from, and for some layers
+        only the reverse works: a crosswalk's `from_area_id`s exist in your store only if that
+        layer seeds `area_id` from a key both generations share, which several do not.
+
+        **`from_name` and `from` are different things and never appear together.** `from_name` is
+        the old name of the cell you asked about, in a forward answer. `from` is the array of
+        predecessors, in a reverse answer. The older key keeps its name because renaming it would
+        break every client that reads it.
+
         **It returns every successor with its share, not one id**, because one id is always
         available and often wrong. Measured on Census 2011 against Census 2022 sub-places:
         86.2% of old cells have exactly one successor, 13.8% split into two or more, and every
@@ -1538,9 +1550,31 @@ paths:
           description: The generation to map them into
         - name: area_id
           in: query
-          required: true
+          required: false
           schema: { type: string }
-          description: One area_id, or up to 200 comma-separated
+          description: |
+            One area_id, or up to 200 comma-separated, **held in `from`**. Maps them forward
+            into `to`.
+
+            **Was `required: true` until `0.60.0`**, when `to_area_id` became the other way to
+            ask. Exactly one of the two is required, and sending both is a 400: they ask
+            opposite questions and a request carrying both has not said which it wants.
+        - name: to_area_id
+          in: query
+          required: false
+          schema: { type: string }
+          description: |
+            **New in `0.60.0`.** One area_id, or up to 200 comma-separated, **held in `to`**.
+            Asks the reverse question: not what your old cell became, but what fed into the
+            cell you hold now. The answer is `from`, never `to`.
+
+            **Why it exists.** A forward-only lookup assumes your ids exist on the `from` side,
+            which is true of layers that seed `area_id` from a source key both generations
+            share and false of layers that do not. Measured on 1 January 2027: **0 of 4,485**
+            South African ward ids in the default generation appear as a `from_area_id` in
+            either South African ward crosswalk, because no South African ward generation
+            shares a single `area_id` with any other. Until this parameter, an id read from
+            this API could not be used to query those crosswalks at all.
       responses:
         "200":
           description: One result per area_id asked for, in the order asked
@@ -1624,6 +1658,77 @@ paths:
                                   Distance from the old cell's point to this successor, in whole
                                   meters. Present only when `basis` is `proximity`. Spelt
                                   `meters`, as on a GeoNames hit.
+                        from:
+                          type: array
+                          description: |
+                            **New in `0.60.0`, and present only when you asked with
+                            `to_area_id`.** The cells of `from` that fed into this cell of `to`,
+                            largest `share` first. A forward answer carries `to` and never this;
+                            a reverse answer carries this and never `to`. They are separate keys
+                            rather than one reversible key so that a client's loop over
+                            successors can never be handed predecessors.
+
+                            **`verdict` is inside each entry here, not beside `area_id`.** A
+                            verdict describes what became of an OLD cell, which is a fact about
+                            that cell and not about this one. A cell of `to` assembled from five
+                            old wards has five verdicts; there is no single verdict for the cell
+                            you asked about, and inventing one would be a field that reads as an
+                            answer and means nothing.
+
+                            **Do not sum `share` across these entries and expect 1.** Each
+                            `share` is the fraction of ITS OWN old cell that this new cell
+                            covers -- not the fraction of this new cell that the old one
+                            supplied. The published `crosswalk_reverse` example is a merge of
+                            ten 2020 sub-places into one 2022 cell: **six of them carry
+                            `share: 1` and `verdict: same`**, because each was absorbed whole,
+                            and the ten sum to **9.113**. Nothing is wrong with that answer. The
+                            crosswalk measures each old cell's fate; it does not measure how a
+                            new cell was composed, and no field here claims to.
+
+                            That example also shows why `verdict` cannot sit beside `area_id`:
+                            from each old cell's point of view nothing changed, which is what
+                            `same` says, while the cell you asked about gained ten predecessors.
+                            Both are true and they are facts about different cells.
+
+                            Empty, with `verdict: unknown` beside it, when this crosswalk does
+                            not hold the id.
+                          items:
+                            type: object
+                            properties:
+                              area_id: { type: string, format: uuid }
+                              name: { type: string, example: Ethekwini Ward 54 }
+                              kind: { type: string, example: ward }
+                              kind_local: { $ref: "#/components/schemas/KindLocal" }
+                              adm: { type: string, example: ADM4 }
+                              basis:
+                                type: string
+                                enum: [overlap, feature, proximity]
+                                example: overlap
+                                description: |
+                                  HOW this predecessor was found, on the same rule as a
+                                  successor's `basis`: `overlap` carries `share`, `proximity`
+                                  carries `meters`, `feature` carries neither.
+                              share:
+                                type: number
+                                example: 0.587
+                                description: |
+                                  Fraction of THIS PREDECESSOR's area that the cell you asked
+                                  about holds. Read the paragraph above before summing these.
+                              meters:
+                                type: number
+                                example: 413
+                                description: |
+                                  Distance from this predecessor's point to the cell you asked
+                                  about, in whole meters. Present only when `basis` is
+                                  `proximity`.
+                              verdict:
+                                type: string
+                                enum: [same, moved, split, unresolved]
+                                example: split
+                                description: |
+                                  What became of THIS PREDECESSOR, on the same four values the
+                                  forward answer uses. `unknown` cannot appear here: a
+                                  predecessor is in the crosswalk by definition.
                         rejected:
                           type: array
                           description: |
