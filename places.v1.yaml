@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Fascia Places
-  version: 0.60.0
+  version: 0.60.1
   description: |
     Host-facing geography rail for platforms that organise people by place.
 
@@ -3001,9 +3001,27 @@ components:
 
             `census_dhc_2020_tract` is a published count from the 2020 Decennial Census
             Demographic and Housing Characteristics file, joined to the cell by GEOID: measured,
-            not apportioned. A future value may name an estimate instead -- South Africa's can only
-            ever be a ward figure apportioned downward -- and **a host that renders a population
-            without reading this field cannot tell a census count from an estimate.**
+            not apportioned. A future value may name an estimate instead, and **a host that renders
+            a population without reading this field cannot tell a census count from an estimate.**
+
+            **THERE ARE THREE KINDS OF FIGURE HERE AND NOT TWO. Until `0.60.1` this paragraph
+            collapsed the last two, and a host acting on it would have refused a figure it should
+            accept.** It said South Africa's "can only ever be a ward figure apportioned downward".
+            That is false. Statistics South Africa **publishes** population estimates at ward level,
+            one for each ward of the 2020 delimitation, so a figure served on one of those wards is
+            the custodian's own published estimate and is apportioned by nobody. What can only ever
+            be apportioned downward is the **sub-place** figure derived from it. The three:
+
+            - a published **count** -- the United States values above;
+            - a published **estimate**, at whatever tier the custodian publishes one. The
+              custodian's own modelling, not ours, and not apportioned by us;
+            - an **apportioned** figure, which this API produced by dividing one of the other two
+              across cells the custodian does not publish.
+
+            The second and third are different claims about how much is known, and a host may
+            reasonably treat them differently -- which is precisely what the old sentence prevented.
+            Reported by a host, who read it as barring a published ward count and said their own
+            renderer would have refused one on the strength of it.
 
             **TWO MORE VALUES APPEAR FROM 0.50.0. BOTH ARE CONNECTICUT'S, BOTH COME FROM THE SAME
             2020 CENSUS, AND ONE OF THEM IS APPORTIONED.** That state replaced its eight counties
