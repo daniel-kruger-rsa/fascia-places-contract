@@ -1,6 +1,6 @@
 {
   "_read_me": "A complete real response per path, generated from a live deployment rather than written by hand. Assert that every key path here survives your transport, recursively. If this file cannot be fetched, report that you could not check -- never pass.",
-  "contract": "0.60.2",
+  "contract": "0.60.3",
   "generated_from": "https://places.fascia.network",
   "examples": {
     "generation": {
@@ -13,14 +13,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "country": "ZA",
         "generation": "stats-sa-2022",
         "loaded": true,
-        "contract": "0.60.2",
+        "contract": "0.60.3",
         "attribution": [
           {
             "url": "https://sites.research.google/gr/open-buildings/",
@@ -129,14 +129,14 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
         "country": "US",
         "generation": "census-tiger-2026",
         "loaded": true,
-        "contract": "0.60.2",
+        "contract": "0.60.3",
         "attribution": [
           {
             "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
@@ -223,7 +223,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -402,7 +402,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -558,7 +558,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "mdb-zaf-2020"
       },
       "response": {
@@ -713,7 +713,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -798,7 +798,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -834,7 +834,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "sg-mp-2025"
       },
       "response": {
@@ -902,7 +902,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "sg-mp-2019"
       },
       "response": {
@@ -1012,12 +1012,12 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
         "ok": true,
-        "build": "c2f446654667"
+        "build": "afbf47e7d00a"
       },
       "key_paths_unique_to_this_example": [
         "build",
@@ -1034,7 +1034,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1454,7 +1454,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1529,7 +1529,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -1680,7 +1680,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2130,7 +2130,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -2697,9 +2697,7 @@
           }
         ]
       },
-      "key_paths_unique_to_this_example": [
-        "features[].properties.adm"
-      ]
+      "key_paths_unique_to_this_example": []
     },
     "geojson_level_not_held": {
       "request": {
@@ -2711,7 +2709,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026",
         "x-places-kind-held": "false"
       },
@@ -2770,7 +2768,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2937,7 +2935,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -2991,7 +2989,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -3085,7 +3083,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022",
         "x-places-kind-held": "true"
       },
@@ -3295,7 +3293,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3490,6 +3488,382 @@
         "truncated"
       ]
     },
+    "street_geojson": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/street/5111107e-4a59-8fd8-0c39-4a49844a304a/geojson",
+        "needs_host_key": true
+      },
+      "why": "THE ONLY GEOMETRY ENDPOINT FOR A STREET, and the one place `properties.sp_area_id` appears -- the sub-place a line was ASSIGNED to, which is what makes the collection on `/area/{id}/geojson?include=streets` and this response two views of one assignment rather than two independent answers. A host rendering a street layer reads geometry here and nowhere else.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.60.3",
+        "x-places-generation": "stats-sa-2022"
+      },
+      "response": {
+        "type": "FeatureCollection",
+        "generation": "stats-sa-2022",
+        "attribution": [
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "lines_streets"
+            ]
+          }
+        ],
+        "features": [
+          {
+            "type": "Feature",
+            "id": "5111107e-4a59-8fd8-0c39-4a49844a304a",
+            "geometry": {
+              "type": "MultiLineString",
+              "coordinates": [
+                [
+                  [
+                    30.153547,
+                    -28.191846
+                  ],
+                  [
+                    30.154003,
+                    -28.191506
+                  ],
+                  [
+                    30.154266,
+                    -28.191336
+                  ],
+                  [
+                    30.154724,
+                    -28.191071
+                  ],
+                  [
+                    30.155419,
+                    -28.190709
+                  ],
+                  [
+                    30.155966,
+                    -28.190473
+                  ],
+                  [
+                    30.156398,
+                    -28.190254
+                  ]
+                ],
+                [
+                  [
+                    30.156828,
+                    -28.190027
+                  ],
+                  [
+                    30.157213,
+                    -28.189811
+                  ],
+                  [
+                    30.157916,
+                    -28.189449
+                  ],
+                  [
+                    30.158654,
+                    -28.189062
+                  ],
+                  [
+                    30.159356,
+                    -28.188783
+                  ],
+                  [
+                    30.159941,
+                    -28.188549
+                  ],
+                  [
+                    30.160459,
+                    -28.188341
+                  ],
+                  [
+                    30.161138,
+                    -28.188104
+                  ]
+                ],
+                [
+                  [
+                    30.161647,
+                    -28.187869
+                  ],
+                  [
+                    30.161752,
+                    -28.18782
+                  ],
+                  [
+                    30.162046,
+                    -28.187674
+                  ],
+                  [
+                    30.162384,
+                    -28.187485
+                  ],
+                  [
+                    30.162848,
+                    -28.187151
+                  ],
+                  [
+                    30.163119,
+                    -28.18692
+                  ],
+                  [
+                    30.163524,
+                    -28.186565
+                  ],
+                  [
+                    30.163828,
+                    -28.186206
+                  ],
+                  [
+                    30.164305,
+                    -28.185556
+                  ],
+                  [
+                    30.165152,
+                    -28.184338
+                  ],
+                  [
+                    30.16581,
+                    -28.183385
+                  ],
+                  [
+                    30.166327,
+                    -28.182643
+                  ],
+                  [
+                    30.167044,
+                    -28.181617
+                  ],
+                  [
+                    30.167623,
+                    -28.180851
+                  ],
+                  [
+                    30.167939,
+                    -28.180428
+                  ],
+                  [
+                    30.168484,
+                    -28.179799
+                  ],
+                  [
+                    30.168934,
+                    -28.179371
+                  ],
+                  [
+                    30.169393,
+                    -28.178952
+                  ],
+                  [
+                    30.169924,
+                    -28.178567
+                  ],
+                  [
+                    30.170348,
+                    -28.178283
+                  ],
+                  [
+                    30.171222,
+                    -28.177713
+                  ],
+                  [
+                    30.172022,
+                    -28.177203
+                  ],
+                  [
+                    30.172952,
+                    -28.17663
+                  ],
+                  [
+                    30.179414,
+                    -28.172651
+                  ],
+                  [
+                    30.18263,
+                    -28.17063
+                  ],
+                  [
+                    30.18466,
+                    -28.169365
+                  ],
+                  [
+                    30.185338,
+                    -28.168959
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "street_id": "5111107e-4a59-8fd8-0c39-4a49844a304a",
+              "name": "Main",
+              "highway": "secondary",
+              "kind": "street",
+              "adm": "ST",
+              "sp_area_id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+              "generation": "stats-sa-2022"
+            }
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "features[].properties.highway",
+        "features[].properties.sp_area_id",
+        "features[].properties.street_id"
+      ]
+    },
+    "area_neighbours": {
+      "request": {
+        "method": "GET",
+        "path": "/v1/places/area/beebf07f-fb11-cd92-7c66-0cd5b8b073f3/neighbours",
+        "needs_host_key": true
+      },
+      "why": "ADJACENCY, which `/v1/places/coverage` advertises as a layer and no example exercised. Read `buildings` on each neighbour beside the `neighbours` boolean in coverage: an absent layer and an empty one are identical here, which is the distinction that response exists to let a host draw. THE CELL IS TAKEN FROM THE STREET HIT rather than the area search, and the call FAILS rather than skips when the cell turns out to have no neighbour -- an example whose list is `[]` documents the key and none of the shape, which is how this endpoint came to have no example for sixty releases.",
+      "generated_from": "https://places.fascia.network",
+      "generated_from_public": true,
+      "response_headers": {
+        "x-places-contract": "0.60.3",
+        "x-places-generation": "stats-sa-2022"
+      },
+      "response": {
+        "area_id": "beebf07f-fb11-cd92-7c66-0cd5b8b073f3",
+        "generation": "stats-sa-2022",
+        "count": 6,
+        "neighbours": [
+          {
+            "area_id": "2d7c5b43-7f49-58f1-184e-8e8c3cf60737",
+            "name": "Dannhauser NU",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 1137.4,
+            "land_class": "non_urban",
+            "buildings": 4665
+          },
+          {
+            "area_id": "8988a826-3041-2209-0f2a-8c9e88eeee56",
+            "name": "Dundee SP1",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 37.9,
+            "land_class": "urban",
+            "buildings": 4180
+          },
+          {
+            "area_id": "ff7199b4-c71d-2568-4679-4675edc190ac",
+            "name": "Endumeni NU",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 1287,
+            "land_class": "non_urban",
+            "buildings": 5549
+          },
+          {
+            "area_id": "07d7ad9a-e91f-67ce-71f6-8e1f48d6be4e",
+            "name": "Pyne's Farm",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 1.7,
+            "land_class": "urban",
+            "buildings": 399
+          },
+          {
+            "area_id": "c45a9acb-f612-dbfa-b78c-521449345bdf",
+            "name": "Sithembile SP",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 2,
+            "land_class": "urban",
+            "buildings": 3665
+          },
+          {
+            "area_id": "78894e43-18bd-202e-f2b1-60e4746b1830",
+            "name": "Valley View",
+            "kind": "subplace",
+            "adm": "SP",
+            "kind_local": "Sub Place",
+            "country": "ZA",
+            "area_km2": 4.7,
+            "land_class": "urban",
+            "buildings": 858
+          }
+        ],
+        "attribution": [
+          {
+            "url": "https://www.statssa.gov.za/",
+            "text": "Boundaries © Statistics South Africa, Census 2022 main place / sub-place framework",
+            "source": "Statistics South Africa",
+            "license": "Stats SA copyright and licensing terms; not resold as a standalone product",
+            "statement": "Fascia uses the official Statistics South Africa (\"Stats SA\") 2022 placename geographic framework as the underlying spatial reference layer, acknowledges Stats SA as the source and rights holder of that placename framework, and confirms that the placename boundaries are not supplied, sold, or charged for as a standalone product but are made available only in accordance with Stats SA's applicable copyright and licensing terms; any fees charged by Fascia relate solely to Fascia's proprietary data, analysis, outputs, or other value-added commercial content created by Fascia and spatially linked to the placename boundary framework.",
+            "layers": [
+              "places_census"
+            ]
+          },
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "text": "© OpenStreetMap contributors",
+            "source": "OpenStreetMap contributors",
+            "license": "Open Database License (ODbL) 1.0",
+            "layers": [
+              "places_osm"
+            ]
+          },
+          {
+            "url": "https://www.geonames.org/",
+            "text": "© GeoNames",
+            "source": "GeoNames",
+            "license": "CC BY 4.0",
+            "layers": [
+              "points_geonames"
+            ]
+          },
+          {
+            "url": "https://www.demarcation.org.za/",
+            "text": "Administrative boundaries: Municipal Demarcation Board, South Africa",
+            "source": "Municipal Demarcation Board",
+            "license": "MDB open data; attribute the Municipal Demarcation Board",
+            "layers": [
+              "polygons_adm",
+              "polygons_ward_mdb"
+            ]
+          },
+          {
+            "url": "https://www.geoboundaries.org/",
+            "text": "Boundaries via geoBoundaries (gbOpen), after OCHA ROSEA",
+            "source": "geoBoundaries",
+            "license": "CC BY 3.0 IGO",
+            "layers": [
+              "polygons_adm"
+            ]
+          }
+        ]
+      },
+      "key_paths_unique_to_this_example": [
+        "neighbours",
+        "neighbours[].adm",
+        "neighbours[].area_id",
+        "neighbours[].area_km2",
+        "neighbours[].buildings",
+        "neighbours[].country",
+        "neighbours[].kind",
+        "neighbours[].kind_local",
+        "neighbours[].land_class",
+        "neighbours[].name"
+      ]
+    },
     "refused_no_pack": {
       "request": {
         "method": "GET",
@@ -3550,7 +3924,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -3746,7 +4120,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -3881,7 +4255,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4211,7 +4585,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -4453,7 +4827,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026"
       },
       "response": {
@@ -4582,7 +4956,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": [
@@ -4654,7 +5028,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4731,7 +5105,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "census-tiger-2026"
       },
       "response": [
@@ -4933,7 +5307,7 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "in-abdb-2025"
       },
       "response": [
@@ -4998,14 +5372,14 @@
       "generated_from": "not published -- a deployment you have no route to",
       "generated_from_public": false,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "in-abdb-2025"
       },
       "response": {
         "country": "IN",
         "generation": "in-abdb-2025",
         "loaded": true,
-        "contract": "0.60.2",
+        "contract": "0.60.3",
         "attribution": [
           {
             "url": "https://www.openstreetmap.org/copyright",
@@ -5076,7 +5450,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -5125,7 +5499,7 @@
       "generated_from": "https://places.fascia.network",
       "generated_from_public": true,
       "response_headers": {
-        "x-places-contract": "0.60.2",
+        "x-places-contract": "0.60.3",
         "x-places-generation": "stats-sa-2022"
       },
       "response": {
@@ -5265,7 +5639,7 @@
       "generation": "in-abdb-2025"
     }
   ],
-  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.60.2, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
+  "_generated_elsewhere_why": "These examples come from a non-production deployment, because the field they exercise exists only where a pack exists and that pack is not in production. Both deployments serve contract 0.60.3, asserted at generation time. The response shape is the shape production returns for the same path; the DATA in these examples is not fetchable from https://places.fascia.network, so assert their key paths and not their values. Every example carries `generated_from_public`: branch on that boolean. NO ADDRESS IS PUBLISHED for a non-public deployment -- `generated_from` reads \"not published -- a deployment you have no route to\" -- because an address on our network identifies nothing to you and may identify something on yours. Earlier versions published it and described it as a loopback address; for `0.36.0` through `0.37.1` it was not one. The `generation` in `generated_elsewhere` is what identifies the deployment. Do not send these paths through your transport and expect a match.",
   "key_paths_covered": [
     "[].adm",
     "[].admin1",
@@ -5410,9 +5784,11 @@
     "features[].properties.feature_code",
     "features[].properties.generation",
     "features[].properties.geoname_id",
+    "features[].properties.highway",
     "features[].properties.kind",
     "features[].properties.kind_local",
     "features[].properties.name",
+    "features[].properties.sp_area_id",
     "features[].properties.stats",
     "features[].properties.stats.bases",
     "features[].properties.stats.fields",
@@ -5437,6 +5813,7 @@
     "features[].properties.stats.within.population",
     "features[].properties.stats.within.population_method",
     "features[].properties.stats.within.road_km",
+    "features[].properties.street_id",
     "features[].properties.streets",
     "features[].properties.streets.basis",
     "features[].properties.streets.items",
@@ -5640,6 +6017,16 @@
     "nearby[].lng",
     "nearby[].meters",
     "nearby[].name",
+    "neighbours",
+    "neighbours[].adm",
+    "neighbours[].area_id",
+    "neighbours[].area_km2",
+    "neighbours[].buildings",
+    "neighbours[].country",
+    "neighbours[].kind",
+    "neighbours[].kind_local",
+    "neighbours[].land_class",
+    "neighbours[].name",
     "no_cell",
     "no_cell.kind",
     "no_cell.reason",
@@ -5774,7 +6161,7 @@
     "x-places-kind-held"
   ],
   "_headers_note": "THIS FILE RECORDS HEADERS AS WELL AS BODIES, FROM 0.47.0, AND A GATE THAT WALKS ONLY THE BODIES NOW HAS A HOLE IN IT. Every example carries `response_headers`: the x-places-* headers that response actually returned, and `header_names_covered` at the foot of this document is their union. Assert them exactly as you assert key paths -- fetch the example's path through your own transport and compare. THEY ARE A SEPARATE ARRAY ON PURPOSE: a gate walking `key_paths_covered` asks of each entry 'is this path in the body I received', and a header name is not a body path, so folding them together would fail a correct transport. WHY THIS BECAME NECESSARY: 0.47.0 added `held`, which says whether the level you asked for is one this pack has, and `GET /v1/places/harvest` without `summary=1` answers a bare JSON array -- which cannot carry a foreign member, so on that one path the answer travels in `x-places-kind-held` and nowhere else. Until this file recorded headers, a proxy that stripped it passed every assertion here while removing the answer in transit. COMPARE PER EXAMPLE AND NOT GLOBALLY: a refusal legitimately carries fewer headers, because a 404 for a country with no pack asserts no generation and never resolved a kind. Expect the headers THIS example shows, not the union.",
-  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 500 key paths in this file, 183 have exactly one producer and are attributable this way; the other 317 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop. AND `documented_properties_not_covered` BELOW IS A FLOOR, NOT A CEILING, because it is keyed on bare property names: a name covered at any one path reads as covered at every path. `results[].from[].meters` was absent from that list while no example contained it, on the strength of `street.meters` being covered. 90 of the 198 distinct names across these key paths occur at more than one path, so the understatement is general and not a quirk of one field. Read the list as the names covered NOWHERE, which is what it measures. To know whether a particular path is exercised, look it up in `key_paths_covered`, which is keyed on paths and is exact.",
+  "_not_covered_note": "Fields no example here exercises are not protected by this file. An optional field only appears when the data warrants it, so coverage is a property of the calls above. And coverage is a property of the calls you actually RUN: every example carries `key_paths_unique_to_this_example`, the key paths produced by that example and no other. If your gate skips an example -- because your own layer will not forward its path, or because `generated_from_public` is false and you have no route to the deployment it came from -- those paths stop being tested at that moment. Print them beside the reason for the skip. AN EMPTY LIST DOES NOT MEAN THE SKIP IS FREE. It means no key path is lost by skipping this example ALONE: a path produced by two examples is unique to neither, so it sits on neither list, and skipping both loses it with no warning from either. Of the 513 key paths in this file, 195 have exactly one producer and are attributable this way; the other 318 have two or more and are named by nobody. To price a SET of skips, assert against the key paths of the examples you KEEP, rather than summing the unique lists of the ones you drop. AND `documented_properties_not_covered` BELOW IS A FLOOR, NOT A CEILING, because it is keyed on bare property names: a name covered at any one path reads as covered at every path. `results[].from[].meters` was absent from that list while no example contained it, on the strength of `street.meters` being covered. 90 of the 198 distinct names across these key paths occur at more than one path, so the understatement is general and not a quirk of one field. Read the list as the names covered NOWHERE, which is what it measures. To know whether a particular path is exercised, look it up in `key_paths_covered`, which is keyed on paths and exactly records what these examples produced. BUT A PATH IN THAT LIST IS NOT THE SAME AS A PROPERTY IN THIS CONTRACT, and until 0.60.3 this sentence ended at \"exact\" and let you believe otherwise. 162 of the 513 paths here contain at least one segment that is a key read from SOURCE DATA rather than a property declared anywhere in the document: 102 beneath `codes.<key>`, 100 beneath `layers.<layer>`, 40 beneath both, such as `layers.ADM4.codes.ward_no`. `codes` is an open map and the cell schema says so in as many words -- \"Keys vary by country and layer, so treat it as an open map and read only what you need\" -- while the keys under `layers` are the geography levels a pack holds. Two shapes come out of that, and only one looks wrong at a glance: a path whose LEAF is a map key, like `codes.sp_code`, and a path whose leaf is a genuine declared property sitting BENEATH a map key, like `layers.ADM1.area_id` -- where everything a reviewer recognises is correct. How country-specific are they? Of the 42 distinct `codes` key names these examples produce, 36 appear under exactly one country. So an assertion on `codes.statefp` is an assertion that the area is American, and one on `codes.sp_code` that it is a South African sub-place. A source that renames a column at its next vintage REMOVES THAT PATH WITH NO SCHEMA CHANGE AND NO VERSION BUMP: this document's version governs the schema, and has never promised key stability inside an open map. So assert against the 351 contract-shaped paths as the sentence above describes, and for the rest assert that `codes` is an object rather than that a named key is in it. If you need specific keys, ask us and we will say what we can about each one.",
   "documented_properties_not_covered": [
     "rejected"
   ],
